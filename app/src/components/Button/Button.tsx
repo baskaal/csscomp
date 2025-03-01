@@ -1,6 +1,6 @@
 import { comp } from "@/core"
 
-export const SButton = comp.button(
+export const Button = comp.button(
   {
     d: 'inline-flex',
     ai: 'center',
@@ -22,33 +22,16 @@ export const SButton = comp.button(
     '> * + *': {
       ml: 'xxs'
     }
-  },
-  {
-    outline: {
-      bgc: 'transparent',
-      bd: 'main',
-      bdc: 'green',
-      c: 'green',
-
-      '&:hover': {
-        bgc: 'greenDark',
-        bdc: 'greenDark',
-        c: 'white'
-      }
-    },
-    coral: {
-      bgc: 'coral',
-      bdc: 'coral',
-
-      '&:hover': {
-        bgc: 'coralDark',
-        bdc: 'coralDark'
-      }
-    }
-  },
-  'Button'
+  }
 )
 
-export const Button = ({ ...props }) => {
-  return <SButton {...props} />
-}
+export const ButtonOutline = comp(Button)({
+  bgc: 'transparent',
+  c: 'green',
+  bd: 'main',
+  bdc: 'green',
+
+  '&:hover': {
+    bgc: 'transparent'
+  }
+})

@@ -1,12 +1,13 @@
 ## Creating Components
 
-Creating components works just like any other big CSS-in-JS framework, but with a few benefits:
+Create components by calling a property on the component constructor and pass a styling object to it. This component constructor is equipped with a few useful features:
+
 - **CSS shorthand** properties are supported
 - **Theme variables** are accessible by passing keys as string values
 - **Responsive styles** are defined by passing arrays of values
 - **Color manipulation** can be done by passing strings that follow a certain pattern
 
-Use plain objects with theme variables:
+Use plain objects:
 
 ```tsx
 import { comp } from 'csscomp'
@@ -30,29 +31,27 @@ const Title = comp.h1({
 })
 ```
 
-Use functions when you need them:
+Use functions when needed:
 
 ```tsx
-const theme = {
-  ...,
-  presets: {
-    disabled: {
-      cursor: 'disabled',
-      opacity: .4
-    }
+import { comp } from 'csscomp'
+
+const Checkbox = comp.input(({ theme, checked }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '2rem',
+  height: '2rem',
+  border: 'main',
+  borderColor: 'green',
+
+  '&:after': {
+    content: '""',
+    display: checked ? 'block' : 'none',
+    width: '80%',
+    height: '80%',
+    bgc: 'green'
   }
-}
-
-const Input = comp.input(({ theme, disabled }) => ({
-  bgc: 'white',
-  c: 'green',
-  bd: 'main',
-  bdc: 'green',
-  bdrs: 's',
-  p: ['xs', 's', 'm'],
-  mb: ['12px', '24px', '36px'],
-
-  ...(disabled && theme.presets.disabled)
 }))
 ```
 

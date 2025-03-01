@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Logo, Container, Spacer, Title, Button } from '../../components'
+import { Logo, Container, Spacer, Title, Button, Button2, ButtonOutline } from '../../components'
 import { SHome } from './Home.styled'
 
 export const HomeView = () => {

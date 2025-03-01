@@ -1,7 +1,7 @@
 import { get, isArray, isFunction, isObject, merge } from 'lodash'
 import { mutateValue } from './mutations/mutate'
 import { SHORTHANDS, VALUES } from './constants'
-import type { Style, StyleObject, StyleProps, StyleVariants, InternalTheme } from '.'
+import type { Style, StyleObject, StyleProps, InternalTheme } from '.'
 import type * as CSS from 'csstype'
 
 export const parse = (style: Style, props: StyleProps): CSS.Properties => {
@@ -45,11 +45,4 @@ export const parse = (style: Style, props: StyleProps): CSS.Properties => {
       }, {}))
     }, {}))
   }, {})
-}
-
-export const parseVariants = (variants: StyleVariants, props: StyleProps): CSS.Properties => {
-  const variantsObject = isFunction(variants) ? variants(props) : variants
-  return Object.entries(variantsObject)
-    .filter(([key]) => props[key])
-    .reduce((acc, [, value]) => merge(acc, parse(value, props)), {})
 }

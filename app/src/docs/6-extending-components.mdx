@@ -1,0 +1,29 @@
+## Extending components
+
+Components are extendable, just wrap an existing component in the `comp` constructor and use the return function to add more styling to the extension.
+
+```tsx
+import { comp } from 'csscomp'
+
+export const Button = comp.button(
+  {
+    bgc: 'green',
+    c: 'white',
+
+    '&:hover': {
+      bgc: 'greenDark'
+    }
+  }
+)
+
+export const ButtonOutline = comp(Button)({
+  bgc: 'transparent',
+  c: 'green',
+  bd: 'main',
+  bdc: 'green',
+
+  '&:hover': {
+    bgc: 'transparent'
+  }
+})
+```

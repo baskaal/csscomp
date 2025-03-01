@@ -1,0 +1,27 @@
+## Global styling
+
+You can create global stylesheet components with the `css` constructor. Which has the same capabilities as the component constructor.
+
+```tsx
+import { CSSProvider, css } from 'csscomp'
+
+export const RootStyle = css(({ rootFontSizes }) => ({
+  '*': {
+    boxSizing: 'border-box'
+  },
+
+  ':root': {
+    fontSize: rootFontSizes || '16px',
+    backgroundColor: 'background'
+  }
+}))
+
+const App = () => {
+  return (
+    <CSSProvider theme={theme}>
+      <RootStyle rootFontSizes={['14px', '15px', '16px']} />
+      ...
+    </CSSProvider>
+  )
+}
+```

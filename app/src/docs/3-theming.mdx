@@ -1,6 +1,8 @@
 ## Theming
 
-Define a theme for your applicaton and pass it to the `<CSSProvider>` at the root level of your app.
+Create a theme for your application and pass this to a `<CSSProvider />` in the root of your application as shown in the example below.
+
+The theme you assign here will be merged with the default theme so it's not necessary to define everything listed below.
 
 ```tsx
 import { CSSProvider, lighten, darken } from 'csscomp'
@@ -19,12 +21,15 @@ export const theme = {
   colors: {
     white: darken('white', 5),
     black: lighten('black', 5),
-    green: '#40a578',
-    greenLight: lighten('#40a578', 10),
-    greenDark: darken('#40a578', 10),
-    coral: '#7bbb6a',
-    coralLight: lighten('#7bbb6a', 10),
-    coralDark: darken('#7bbb6a', 10),
+    green: 'SpringGreen'
+    greenLight: lighten('SpringGreen', 12)
+    greenDark: darken('SpringGreen', 12)
+    coral: 'Coral'
+    coralLight: lighten('Coral', 12)
+    coralDark: darken('Coral', 12)
+    purple: 'MediumPurple'
+    purpleLight: lighten('MediumPurple', 12)
+    purpleDark: darken('MediumPurple', 12)
   },
   space: {
     xs: '0.5rem',
@@ -54,8 +59,7 @@ export const theme = {
     m: '0.50s',
     l: '0.75s'
   },
-  breakpoints: ['480px', '768px', '1024px', '1200px'],
-  rootFontSizes: ['14px', '15px', '16px'],
+  breakpoints: ['480px', '768px', '1024px', '1200px']
 }
 
 const App = () => {
@@ -67,13 +71,12 @@ const App = () => {
 }
 ```
 
-- **fonts** are accessible by `fontFamily`.
-- **fontSizes** are accessible by `fontSize`.
-- **colors** are accessible by `color` / `backgroundColor` / `borderColor`.
-- **spacings** are accessible by `margin` / `padding` / `borderWidth`.
-- **sizes** are accessible by `(min/max)Width` / `(min/max)Height` / `flexBasis`.
-- **borders** are accessible by `border`.
-- **radii** are accessible by `borderRadius`.
-- **durations** are accessible by `transition` / `animation`.
-- **breakpoints** are used to create responsive styles together with array values, media queries will be created for every value in the array starting with `(min-width: 0px)` followed by your `breakpoints`.
-- **rootFontSizes** are used to automatically make the base fontSize of your app responsive, if you like this you can include the `<GlobalStyle />` component in your app or check how `rootFontSizes` is used in the **Global styling** section.
+- **fonts** affects the `fontFamily` property.
+- **fontSizes** affects the `fontSize` property.
+- **colors** affects `color`, `backgroundColor`, `borderColor` etc.
+- **spacings** affects `left`, `right`, `top`, `bottom`, `margin`, `padding` etc.
+- **sizes** affects `width`, `height`, `size` etc.
+- **borders** affects the `border` property.
+- **radii** affects the `borderRadius` property.
+- **durations** affects the `transition`, `animation` etc.
+- **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach.

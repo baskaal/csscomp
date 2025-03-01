@@ -1,6 +1,8 @@
 ## Installation
 
-`npm install csscomp`
+```bash
+npm install csscomp
+```
 
 ## How it works
 
@@ -64,7 +66,9 @@ Into this:
 
 ## Theming
 
-Define a theme for your applicaton and pass it to the `<CSSProvider>` at the root level of your app.
+Create a theme for your application and pass this to a `<CSSProvider />` in the root of your application as shown in the example below.
+
+The theme you assign here will be merged with the default theme so it's not necessary to define everything listed below.
 
 ```tsx
 import { CSSProvider, lighten, darken } from 'csscomp'
@@ -83,12 +87,15 @@ export const theme = {
   colors: {
     white: darken('white', 5),
     black: lighten('black', 5),
-    green: '#40a578',
-    greenLight: lighten('#40a578', 10),
-    greenDark: darken('#40a578', 10),
-    coral: '#7bbb6a',
-    coralLight: lighten('#7bbb6a', 10),
-    coralDark: darken('#7bbb6a', 10),
+    green: 'SpringGreen'
+    greenLight: lighten('SpringGreen', 12)
+    greenDark: darken('SpringGreen', 12)
+    coral: 'Coral'
+    coralLight: lighten('Coral', 12)
+    coralDark: darken('Coral', 12)
+    purple: 'MediumPurple'
+    purpleLight: lighten('MediumPurple', 12)
+    purpleDark: darken('MediumPurple', 12)
   },
   space: {
     xs: '0.5rem',
@@ -118,8 +125,7 @@ export const theme = {
     m: '0.50s',
     l: '0.75s'
   },
-  breakpoints: ['480px', '768px', '1024px', '1200px'],
-  rootFontSizes: ['14px', '15px', '16px'],
+  breakpoints: ['480px', '768px', '1024px', '1200px']
 }
 
 const App = () => {
@@ -131,25 +137,25 @@ const App = () => {
 }
 ```
 
-- **fonts** are accessible by `fontFamily`.
-- **fontSizes** are accessible by `fontSize`.
-- **colors** are accessible by `color` / `backgroundColor` / `borderColor`.
-- **spacings** are accessible by `margin` / `padding` / `borderWidth`.
-- **sizes** are accessible by `(min/max)Width` / `(min/max)Height` / `flexBasis`.
-- **borders** are accessible by `border`.
-- **radii** are accessible by `borderRadius`.
-- **durations** are accessible by `transition` / `animation`.
-- **breakpoints** are used to create responsive styles together with array values, media queries will be created for every value in the array starting with `(min-width: 0px)` followed by your `breakpoints`.
-- **rootFontSizes** are used to automatically make the base fontSize of your app responsive, if you like this you can include the `<GlobalStyle />` component in your app or check how `rootFontSizes` is used in the **Global styling** section.
+- **fonts** affects the `fontFamily` property.
+- **fontSizes** affects the `fontSize` property.
+- **colors** affects `color`, `backgroundColor`, `borderColor` etc.
+- **spacings** affects `left`, `right`, `top`, `bottom`, `margin`, `padding` etc.
+- **sizes** affects `width`, `height`, `size` etc.
+- **borders** affects the `border` property.
+- **radii** affects the `borderRadius` property.
+- **durations** affects the `transition`, `animation` etc.
+- **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach.
 ## Creating Components
 
-Creating components works just like any other big CSS-in-JS framework, but with a few benefits:
+Create components by calling a property on the component constructor and pass a styling object to it. This component constructor is equipped with a few useful features:
+
 - **CSS shorthand** properties are supported
 - **Theme variables** are accessible by passing keys as string values
 - **Responsive styles** are defined by passing arrays of values
 - **Color manipulation** can be done by passing strings that follow a certain pattern
 
-Use plain objects with theme variables:
+Use plain objects:
 
 ```tsx
 import { comp } from 'csscomp'
@@ -173,29 +179,27 @@ const Title = comp.h1({
 })
 ```
 
-Use functions when you need them:
+Use functions when needed:
 
 ```tsx
-const theme = {
-  ...,
-  presets: {
-    disabled: {
-      cursor: 'disabled',
-      opacity: .4
-    }
+import { comp } from 'csscomp'
+
+const Checkbox = comp.input(({ theme, checked }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '2rem',
+  height: '2rem',
+  border: 'main',
+  borderColor: 'green',
+
+  '&:after': {
+    content: '""',
+    display: checked ? 'block' : 'none',
+    width: '80%',
+    height: '80%',
+    bgc: 'green'
   }
-}
-
-const Input = comp.input(({ theme, disabled }) => ({
-  bgc: 'white',
-  c: 'green',
-  bd: 'main',
-  bdc: 'green',
-  bdrs: 's',
-  p: ['xs', 's', 'm'],
-  mb: ['12px', '24px', '36px'],
-
-  ...(disabled && theme.presets.disabled)
 }))
 ```
 
@@ -225,150 +229,57 @@ const App = () => {
   )
 }
 ```
-## Variants
+## Extending components
 
-Variants are defined with the second parameter when defining a component.
+Components are extendable, just wrap an existing component in the `comp` constructor and use the return function to add more styling to the extension.
 
 ```tsx
 import { comp } from 'csscomp'
 
-const Button = comp.button(
-  ...,
-  {
-    outline: {
-      bgc: 'transparent',
-      c: 'green',
-      bd: 'main',
-      bdc: 'green',
-
-      '&:hover': {
-        bgc: 'green'
-      }
-    }
-  }
-)
-
-const Checkbox = comp.input(
-  {
-    d: 'flex',
-    ai: 'center',
-    jc: 'center',
-    w: '1rem',
-    h: '1rem',
-    c: 'green',
-    bd: 'main',
-    bdc: 'green',
-
-    '&:before': {
-      content: '✔',
-      visibility: 'hidden'
-    }
-  },
-  {
-    checked: {
-      '&:before': {
-        visibility: 'visible'
-      }
-    }
-  }
-)
-```
-
-Varients are applied by just setting the property with the name of the variant to true.
-
-```tsx
-const App = () => {
-  const isChecked = true;
-
-  return (
-    <CSSProvider>
-      <Checkbox checked={isChecked} />
-      <Button outline>Submit</Button>
-    </CSSProvider>
-  )
-}
-```
-## Global overrides
-
-If you want to override styling of components imported from another project. You need to pass an id as the third parameter of the component definition where you defined them.
-
-```tsx
-const Button = comp.button(
+export const Button = comp.button(
   {
     bgc: 'green',
     c: 'white',
-  },
-  {
-    secondary: {
-      bgc: 'coral',
-      c: 'white',
+
+    '&:hover': {
+      bgc: 'greenDark'
     }
-  },
-  'Button'
+  }
 )
-```
 
-And in the new project you can now pass an object to the `comps` property, with a key that matches the id defined in the other project, and an object where `defaults` contains the default styling and `variants` contains variants to add or override.
+export const ButtonOutline = comp(Button)({
+  bgc: 'transparent',
+  c: 'green',
+  bd: 'main',
+  bdc: 'green',
 
-```tsx
-const theme = {
-  colors: {
-    peach: 'peachpuff',
-    magenta: 'magenta',
+  '&:hover': {
+    bgc: 'transparent'
   }
-}
-
-const comps = {
-  Button: {
-    defaults: {
-      bgc: 'peach',
-      c: 'white',
-    },
-    variants: {
-      magenta: {
-        bgc: 'magenta',
-        c: 'white',
-      }
-    }
-  }
-}
-
-const App = () => {
-  return (
-    <CSSProvider theme={theme} comps={comps}>
-      <Button>Peach button</Button>
-      <Button magenta>Magenta button</Button>
-    </CSSProvider>
-  )
-}
+})
 ```
-
 ## Global styling
 
-You can create global stylesheets by using the `css` function, storing the result as a component and including it in your application.
+You can create global stylesheet components with the `css` constructor. Which has the same capabilities as the component constructor.
 
 ```tsx
 import { CSSProvider, css } from 'csscomp'
 
-const GlobalStyle = css(({ theme }) => ({
+export const RootStyle = css(({ rootFontSizes }) => ({
   '*': {
     boxSizing: 'border-box'
   },
 
   ':root': {
-    fontSize: theme.rootFontSizes
-  },
-
-  a: {
-    color: 'inherit',
-    textDecoration: 'none',
+    fontSize: rootFontSizes || '16px',
+    backgroundColor: 'background'
   }
 }))
 
 const App = () => {
   return (
     <CSSProvider theme={theme}>
-      <GlobalStyle />
+      <RootStyle rootFontSizes={['14px', '15px', '16px']} />
       ...
     </CSSProvider>
   )

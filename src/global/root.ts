@@ -1,6 +1,6 @@
 import { css } from '@/core'
 
-export const RootStyle = css(({ theme }) => ({
+export const RootStyle = css(({ rootFontSizes }) => ({
   '*': {
     boxSizing: 'border-box'
   },
@@ -8,7 +8,7 @@ export const RootStyle = css(({ theme }) => ({
   ':root': {
     minHeight: '100%',
     backgroundColor: 'white',
-    fontSize: theme.rootFontSizes,
+    fontSize: rootFontSizes || '16px',
     scrollBehavior: 'smooth',
     MozOsxFontSmoothing: 'grayscale',
     WebkitFontSmoothing: 'antialiased',

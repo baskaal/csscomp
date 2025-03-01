@@ -19,7 +19,7 @@ export interface InternalTheme {
 
 export type CssTheme = Partial<InternalTheme>
 
-export type Comps = Record<string, { defaults?: Style, variants?: StyleVariants }>
+export type Comps = Record<string, { defaults?: Style }>
 
 // Style object
 export type StyleObjectKeys = keyof CSS.Properties | CSS.Pseudos | typeof SHORTHANDS
@@ -47,4 +47,11 @@ export type KeyframesObject = Partial<Record<KeyframesKeys, StyleObject>>
 
 // S instance
 export type CssFunc = ((style: Style) => (props: Record<string, boolean>) => null)
-export type CssComps = Record<typeof TAGS[number], (defaults: Style, variants?: StyleVariants, id?: string) => FC<PropsWithChildren & PropsWithCSS>>;
+
+export interface CssComp {
+  (defaults: Style): FC<PropsWithChildren & PropsWithCSS>,
+  defaults: StyleObject,
+  key: typeof TAGS[number],
+}
+
+export type CssComps = Record<typeof TAGS[number], CssComp>;
