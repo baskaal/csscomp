@@ -1,0 +1,79 @@
+## Theming
+
+Define a theme for your applicaton and pass it to the `<CSSProvider>` at the root level of your app.
+
+```tsx
+import { CSSProvider, lighten, darken } from 'csscomp'
+
+export const theme = {
+  fonts: {
+    base: "'Noto Sans', sans-serif",
+    title: "'Noto Sans', sans-serif",
+    code: "'Fira Code', sans-serif"
+  },
+  fontSizes: {
+    s: '0.9em',
+    m: '1em',
+    l: '1.1em'
+  },
+  colors: {
+    white: darken('white', 5),
+    black: lighten('black', 5),
+    green: '#40a578',
+    greenLight: lighten('#40a578', 10),
+    greenDark: darken('#40a578', 10),
+    coral: '#7bbb6a',
+    coralLight: lighten('#7bbb6a', 10),
+    coralDark: darken('#7bbb6a', 10),
+  },
+  space: {
+    xs: '0.5rem',
+    s: '0.75rem',
+    m: '1rem',
+    l: '1.25rem',
+    xl: '1.5rem',
+  },
+  sizes: {
+    m: '800px',
+    l: '1000px',
+    xl: '1400px',
+  },
+  borders: {
+    main: '1px solid',
+    thick: '2px solid'
+  },
+  radii: {
+    xs: '0.075rem',
+    s: '0.125rem',
+    m: '0.25rem',
+    l: '0.5rem',
+    xl: '1rem'
+  },
+  durations: {
+    s: '0.25s',
+    m: '0.50s',
+    l: '0.75s'
+  },
+  breakpoints: ['480px', '768px', '1024px', '1200px'],
+  rootFontSizes: ['14px', '15px', '16px'],
+}
+
+const App = () => {
+  return (
+    <CSSProvider theme={theme}>
+      ...
+    </CSSProvider>
+  )
+}
+```
+
+- **fonts** are accessible by `fontFamily`.
+- **fontSizes** are accessible by `fontSize`.
+- **colors** are accessible by `color` / `backgroundColor` / `borderColor`.
+- **spacings** are accessible by `margin` / `padding` / `borderWidth`.
+- **sizes** are accessible by `(min/max)Width` / `(min/max)Height` / `flexBasis`.
+- **borders** are accessible by `border`.
+- **radii** are accessible by `borderRadius`.
+- **durations** are accessible by `transition` / `animation`.
+- **breakpoints** are used to create responsive styles together with array values, media queries will be created for every value in the array starting with `(min-width: 0px)` followed by your `breakpoints`.
+- **rootFontSizes** are used to automatically make the base fontSize of your app responsive, if you like this you can include the `<GlobalStyle />` component in your app or check how `rootFontSizes` is used in the **Global styling** section.

@@ -1,0 +1,63 @@
+## Variants
+
+Variants are defined with the second parameter when defining a component.
+
+```tsx
+import { comp } from 'csscomp'
+
+const Button = comp.button(
+  ...,
+  {
+    outline: {
+      bgc: 'transparent',
+      c: 'green',
+      bd: 'main',
+      bdc: 'green',
+
+      '&:hover': {
+        bgc: 'green'
+      }
+    }
+  }
+)
+
+const Checkbox = comp.input(
+  {
+    d: 'flex',
+    ai: 'center',
+    jc: 'center',
+    w: '1rem',
+    h: '1rem',
+    c: 'green',
+    bd: 'main',
+    bdc: 'green',
+
+    '&:before': {
+      content: '✔',
+      visibility: 'hidden'
+    }
+  },
+  {
+    checked: {
+      '&:before': {
+        visibility: 'visible'
+      }
+    }
+  }
+)
+```
+
+Varients are applied by just setting the property with the name of the variant to true.
+
+```tsx
+const App = () => {
+  const isChecked = true;
+
+  return (
+    <CSSProvider>
+      <Checkbox checked={isChecked} />
+      <Button outline>Submit</Button>
+    </CSSProvider>
+  )
+}
+```

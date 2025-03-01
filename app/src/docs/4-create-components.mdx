@@ -1,0 +1,59 @@
+## Creating Components
+
+Creating components works just like any other big CSS-in-JS framework, but with a few benefits:
+- **CSS shorthand** properties are supported
+- **Theme variables** are accessible by passing keys as string values
+- **Responsive styles** are defined by passing arrays of values
+- **Color manipulation** can be done by passing strings that follow a certain pattern
+
+Use plain objects with theme variables:
+
+```tsx
+import { comp } from 'csscomp'
+
+const Button = comp.button({
+  bgc: 'green',
+  c: 'white',
+  p: ['xs', 's', 'm'],
+  mb: ['12px', '24px', '36px'],
+
+  '&:hover': {
+    bgc: '[darken(green, 10)]'
+  }
+})
+
+const Title = comp.h1({
+  ff: 'title',
+  fs: ['1rem', '1.25rem', '3.6em'],
+  fw: 'bold',
+  c: 'green'
+})
+```
+
+Use functions when you need them:
+
+```tsx
+const theme = {
+  ...,
+  presets: {
+    disabled: {
+      cursor: 'disabled',
+      opacity: .4
+    }
+  }
+}
+
+const Input = comp.input(({ theme, disabled }) => ({
+  bgc: 'white',
+  c: 'green',
+  bd: 'main',
+  bdc: 'green',
+  bdrs: 's',
+  p: ['xs', 's', 'm'],
+  mb: ['12px', '24px', '36px'],
+
+  ...(disabled && theme.presets.disabled)
+}))
+```
+
+**Note:** There is currently only support for style objects.

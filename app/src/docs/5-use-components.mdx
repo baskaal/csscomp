@@ -1,0 +1,25 @@
+## Using Components
+
+Components are exposed with a `css` prop for inline styling, you can use this prop to override styling in the same way as you define your components. Besides this they also have an `as` prop, that allows you to render your component as any type of element.
+Here is an example of these two properties in action.
+
+```tsx
+const Box = comp.div({})
+
+const App = () => {
+  return (
+    <CSSProvider>
+      <Box css={{ d: 'flex', jc: 'center', w: '100%', h: '100%', px: ['s', 'm'] }}>
+        <Box css={{ w: '100%', maw: 'container' }}>
+          <Box css={{ '> * + *': { mt: 's' }, mb: 'm' }}>
+            <Box as="img" src="/assets/logo.svg" css={{ path: { fill: 'green' } }} />
+            <Title css={{ td: 'underline' }}>Welcome</Title>
+            <Title as="h2">To my Application</Title>
+          </Box>
+          <Button css={{ d: 'flex', w: '100%', ttf: 'uppercase' }}>Log In</Button>
+        </Box>
+      </Box>
+    </CSSProvider>
+  )
+}
+```
