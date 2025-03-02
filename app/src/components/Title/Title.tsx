@@ -1,11 +1,11 @@
 import { comp } from "@/core"
 
 const TitleSizes = {
-  h1: '2.5em',
-  h2: '2em',
-  h3: '1.5em',
-  h4: '1.25em',
-  h5: '1.125em',
+  h1: '1.75em',
+  h2: '1.5em',
+  h3: '1.25em',
+  h4: '1em',
+  h5: '1em',
   h6: '1em'
 }
 

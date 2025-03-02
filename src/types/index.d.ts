@@ -1,4 +1,4 @@
-import type { FC, ForwardRefExoticComponent, PropsWithChildren, ReactElement, ReactNode, RefAttributes } from 'react'
+import type { PropsWithChildren, ReactElement, ReactNode, RefAttributes } from 'react'
 import type { CssStyleDefs, SHORTHANDS, TAGS } from '@/core'
 import type { colors } from '..'
 import { CssInternalTheme } from './theme'

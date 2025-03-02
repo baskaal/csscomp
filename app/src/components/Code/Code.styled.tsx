@@ -1,30 +1,20 @@
 import { comp } from '@/core'
 
 export const SCode = comp.div(({ inline }) => ({
-  bgc: 'grey.90',
-  fs: '.75em',
   ff: 'code',
+  fs: '.75em',
   fw: 500,
-  of: 'auto',
+  bgc: 'grey.90',
   bdrs: '.25rem',
-
-  'pre, code': {
-    m: '0 !important',
-    ff: 'code',
-  },
+  of: 'auto',
 
   ...(inline && {
     d: 'inline-flex',
     bgc: 'grey.85',
-    bdrs: '.25rem',
-
-    '*': {
-      c: 'white',
-    },
 
     pre: {
       py: '.1rem !important',
-      px: '.35rem !important',
+      px: '.4rem !important',
     }
   })
 }))

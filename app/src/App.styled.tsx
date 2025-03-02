@@ -4,7 +4,7 @@ export const SApp = comp.div({
   display: 'flex',
   width: '100%',
   minHeight: '100%',
-  color: 'white',
+  color: 'grey.25',
   bgc: 'black',
   fontFamily: 'base'
 })

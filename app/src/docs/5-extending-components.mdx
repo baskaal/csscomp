@@ -5,16 +5,14 @@ Components are extendable, just wrap an existing component in the `comp` constru
 ```tsx
 import { comp } from 'csscomp'
 
-export const Button = comp.button(
-  {
-    bgc: 'green',
-    c: 'white',
+export const Button = comp.button({
+  bgc: 'green',
+  c: 'white',
 
-    '&:hover': {
-      bgc: 'greenDark'
-    }
+  '&:hover': {
+    bgc: 'greenDark'
   }
-)
+})
 
 export const ButtonOutline = comp(Button)({
   bgc: 'transparent',

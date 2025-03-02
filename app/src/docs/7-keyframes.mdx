@@ -1,0 +1,23 @@
+## Keyframes
+
+You can create `keyframes` definitions to use in animations. The keyframes helper injects the definition into the page and returns a generated ID which you can use to set the `animationName` property.
+
+```tsx
+import { comp, keyframes } from 'csscomp'
+
+const Spin = keyframes({
+  '0%': { transform: 'rotate(0deg)' },
+  '100%': { transform: 'rotate(360deg)' }
+})
+
+export const Spinner = comp.div({
+  display: 'inline-block',
+  width: '5rem',
+  height: '5rem',
+  border: '.5rem solid',
+  borderColor: 'green',
+  borderBottomColor: 'transparent',
+  borderRadius: '100%',
+  animation: `${Spin} 1s linear infinite`,
+})
+```

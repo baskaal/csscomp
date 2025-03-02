@@ -4,66 +4,6 @@
 npm install csscomp
 ```
 
-## How it works
-
-This package turns this:
-
-```tsx
-import { CSSProvider, comp } from 'csscomp'
-
-const theme = {
-  colors: { green: 'springgreen', white: '#fafafa' },
-  space: { xs: '0.75rem', s: '1rem', m: '1.25rem' },
-  breakpoints: ['768px', '1024px', '1200px', '1440px']
-}
-
-const Button = comp.button({
-  bgc: 'green',
-  c: 'white',
-  p: ['xs', 's', 'm'],
-  mb: ['12px', '24px', '36px'],
-})
-
-const App = () => {
-  return (
-    <CSSProvider theme={theme}>
-      <Button>Click me</Button>
-    </CSSProvider>
-  )
-}
-```
-
-Into this:
-
-```html
-<body>
-  <button class="PyGvNMMEmfnrAwknPQFJ">Click me</button>
-</body>
-```
-
-```css
-.PyGvNMMEmfnrAwknPQFJ {
-  background-color: 'springgreen',
-  color: '#fafafa',
-  padding: 0.75rem;
-  margin-bottom: 12px;
-}
-
-@media (min-width: 768px) {
-  .PyGvNMMEmfnrAwknPQFJ {
-    padding: 1rem;
-    margin-bottom: 24px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .PyGvNMMEmfnrAwknPQFJ {
-    padding: 1.25rem;
-    margin-bottom: 36px;
-  }
-}
-```
-
 ## Theming
 
 Create a theme for your application and pass this to a `<CSSProvider />` in the root of your application as shown in the example below.
@@ -73,7 +13,7 @@ The theme you assign here will be merged with the default theme so it's not nece
 ```tsx
 import { CSSProvider, lighten, darken } from 'csscomp'
 
-export const theme = {
+export const Theme = {
   fonts: {
     base: "'Noto Sans', sans-serif",
     title: "'Noto Sans', sans-serif",
@@ -87,27 +27,27 @@ export const theme = {
   colors: {
     white: darken('white', 5),
     black: lighten('black', 5),
-    green: 'SpringGreen'
-    greenLight: lighten('SpringGreen', 12)
-    greenDark: darken('SpringGreen', 12)
-    coral: 'Coral'
-    coralLight: lighten('Coral', 12)
-    coralDark: darken('Coral', 12)
-    purple: 'MediumPurple'
-    purpleLight: lighten('MediumPurple', 12)
-    purpleDark: darken('MediumPurple', 12)
+    green: 'springgreen',
+    greenLight: lighten('springgreen', 12),
+    greenDark: darken('springgreen', 12),
+    coral: 'coral',
+    coralLight: lighten('coral', 12),
+    coralDark: darken('coral', 12),
+    purple: 'mediumpurple',
+    purpleLight: lighten('mediumpurple', 12),
+    purpleDark: darken('mediumpurple', 12)
   },
   space: {
     xs: '0.5rem',
     s: '0.75rem',
     m: '1rem',
     l: '1.25rem',
-    xl: '1.5rem',
+    xl: '1.5rem'
   },
   sizes: {
     m: '800px',
     l: '1000px',
-    xl: '1400px',
+    xl: '1400px'
   },
   borders: {
     main: '1px solid',
@@ -130,7 +70,7 @@ export const theme = {
 
 const App = () => {
   return (
-    <CSSProvider theme={theme}>
+    <CSSProvider theme={Theme}>
       ...
     </CSSProvider>
   )
@@ -144,7 +84,7 @@ const App = () => {
 - **sizes** affects `width`, `height`, `size` etc.
 - **borders** affects the `border` property.
 - **radii** affects the `borderRadius` property.
-- **durations** affects the `transition`, `animation` etc.
+- **durations** affects `transition`, `animation` etc.
 - **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach.
 ## Creating Components
 
@@ -239,16 +179,14 @@ Components are extendable, just wrap an existing component in the `comp` constru
 ```tsx
 import { comp } from 'csscomp'
 
-export const Button = comp.button(
-  {
-    bgc: 'green',
-    c: 'white',
+export const Button = comp.button({
+  bgc: 'green',
+  c: 'white',
 
-    '&:hover': {
-      bgc: 'greenDark'
-    }
+  '&:hover': {
+    bgc: 'greenDark'
   }
-)
+})
 
 export const ButtonOutline = comp(Button)({
   bgc: 'transparent',
@@ -267,6 +205,7 @@ You can create global stylesheet components with the `css` constructor. Which ha
 
 ```tsx
 import { CSSProvider, css } from 'csscomp'
+import { Theme } from './theme'
 
 export const RootStyle = css(({ rootFontSizes }) => ({
   '*': {
@@ -274,17 +213,44 @@ export const RootStyle = css(({ rootFontSizes }) => ({
   },
 
   ':root': {
+    minHeight: '100%',
+    backgroundColor: 'background',
+    fontFamily: 'base',
     fontSize: rootFontSizes || '16px',
-    backgroundColor: 'background'
+    '-webkit-font-smoothing': 'antialiased',
+    '-moz-osx-font-smoothing': 'grayscale',
   }
 }))
 
 const App = () => {
   return (
-    <CSSProvider theme={theme}>
+    <CSSProvider theme={Theme}>
       <RootStyle rootFontSizes={['14px', '15px', '16px']} />
       ...
     </CSSProvider>
   )
 }
+```
+## Keyframes
+
+You can create `keyframes` definitions to use in animations. The keyframes helper injects the definition into the page and returns a generated ID which you can use to set the `animationName` property.
+
+```tsx
+import { comp, keyframes } from 'csscomp'
+
+const Spin = keyframes({
+  '0%': { transform: 'rotate(0deg)' },
+  '100%': { transform: 'rotate(360deg)' }
+})
+
+export const Spinner = comp.div({
+  display: 'inline-block',
+  width: '5rem',
+  height: '5rem',
+  border: '.5rem solid',
+  borderColor: 'green',
+  borderBottomColor: 'transparent',
+  borderRadius: '100%',
+  animation: `${Spin} 1s linear infinite`,
+})
 ```

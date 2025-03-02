@@ -4,12 +4,12 @@ import { NavProvider } from './context'
 import { DocsView, HomeView } from './views'
 import { SApp } from './App.styled'
 import { Wrapper } from './components'
-import { Theme, Components } from './config'
+import { Theme } from './config'
 
 const App = () => {
   return (
     <NavProvider>
-      <CSSProvider theme={Theme} comps={Components}>
+      <CSSProvider theme={Theme}>
         <SApp>
           <ResetStyle />
           <RootStyle />

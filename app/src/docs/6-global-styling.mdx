@@ -4,6 +4,7 @@ You can create global stylesheet components with the `css` constructor. Which ha
 
 ```tsx
 import { CSSProvider, css } from 'csscomp'
+import { Theme } from './theme'
 
 export const RootStyle = css(({ rootFontSizes }) => ({
   '*': {
@@ -11,14 +12,18 @@ export const RootStyle = css(({ rootFontSizes }) => ({
   },
 
   ':root': {
+    minHeight: '100%',
+    backgroundColor: 'background',
+    fontFamily: 'base',
     fontSize: rootFontSizes || '16px',
-    backgroundColor: 'background'
+    '-webkit-font-smoothing': 'antialiased',
+    '-moz-osx-font-smoothing': 'grayscale',
   }
 }))
 
 const App = () => {
   return (
-    <CSSProvider theme={theme}>
+    <CSSProvider theme={Theme}>
       <RootStyle rootFontSizes={['14px', '15px', '16px']} />
       ...
     </CSSProvider>

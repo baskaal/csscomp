@@ -7,7 +7,7 @@ The theme you assign here will be merged with the default theme so it's not nece
 ```tsx
 import { CSSProvider, lighten, darken } from 'csscomp'
 
-export const theme = {
+export const Theme = {
   fonts: {
     base: "'Noto Sans', sans-serif",
     title: "'Noto Sans', sans-serif",
@@ -21,27 +21,27 @@ export const theme = {
   colors: {
     white: darken('white', 5),
     black: lighten('black', 5),
-    green: 'SpringGreen'
-    greenLight: lighten('SpringGreen', 12)
-    greenDark: darken('SpringGreen', 12)
-    coral: 'Coral'
-    coralLight: lighten('Coral', 12)
-    coralDark: darken('Coral', 12)
-    purple: 'MediumPurple'
-    purpleLight: lighten('MediumPurple', 12)
-    purpleDark: darken('MediumPurple', 12)
+    green: 'springgreen',
+    greenLight: lighten('springgreen', 12),
+    greenDark: darken('springgreen', 12),
+    coral: 'coral',
+    coralLight: lighten('coral', 12),
+    coralDark: darken('coral', 12),
+    purple: 'mediumpurple',
+    purpleLight: lighten('mediumpurple', 12),
+    purpleDark: darken('mediumpurple', 12)
   },
   space: {
     xs: '0.5rem',
     s: '0.75rem',
     m: '1rem',
     l: '1.25rem',
-    xl: '1.5rem',
+    xl: '1.5rem'
   },
   sizes: {
     m: '800px',
     l: '1000px',
-    xl: '1400px',
+    xl: '1400px'
   },
   borders: {
     main: '1px solid',
@@ -64,7 +64,7 @@ export const theme = {
 
 const App = () => {
   return (
-    <CSSProvider theme={theme}>
+    <CSSProvider theme={Theme}>
       ...
     </CSSProvider>
   )
@@ -78,5 +78,5 @@ const App = () => {
 - **sizes** affects `width`, `height`, `size` etc.
 - **borders** affects the `border` property.
 - **radii** affects the `borderRadius` property.
-- **durations** affects the `transition`, `animation` etc.
+- **durations** affects `transition`, `animation` etc.
 - **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach.
