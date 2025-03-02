@@ -1,5 +1,4 @@
-import { FC, PropsWithChildren } from "react"
-import { PropsWithCSS, comp } from "@/core"
+import { comp } from "@/core"
 
 const TitleSizes = {
   h1: '2.5em',
@@ -12,17 +11,11 @@ const TitleSizes = {
 
 type TitleProps = {
   as: keyof typeof TitleSizes;
-  [key: string]: any;
 }
 
-const STitle = comp.h1(({ as, theme }: PropsWithCSS & TitleProps) => ({
+export const Title = comp.h1<TitleProps>(({ as = 'h1' }) => ({
   fs: TitleSizes[as],
-  ff: theme.fonts.title || 'inherit',
+  ff: 'title',
   fw: 'bold',
-  lh: 1.6,
-  trs: 'all .3s ease'
+  lh: 1.6
 }))
-
-export const Title: FC<PropsWithChildren & PropsWithCSS & TitleProps> = ({ as = 'h1', ...props }) => {
-  return <STitle {...props} as={as} {...props} />
-}

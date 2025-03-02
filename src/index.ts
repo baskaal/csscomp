@@ -1,6 +1,6 @@
 export * from './constants'
 export * from './utils'
-export * from './apply'
+export * from './merge'
 export * from './stringify'
 export * from './inject'
 export * from './keyframes'

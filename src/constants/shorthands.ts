@@ -120,4 +120,4 @@ export const SHORTHANDS = {
   bdrst: ["borderRightStyle"],
   objf: ["objectFit"],
   objp: ["objectPosition"]
-}
+} as const

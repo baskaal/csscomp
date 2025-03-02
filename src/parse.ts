@@ -1,12 +1,12 @@
+import type * as CSS from 'csstype'
 import { get, isArray, isFunction, isObject, merge } from 'lodash'
 import { mutateValue } from './mutations/mutate'
 import { SHORTHANDS, VALUES } from './constants'
-import type { Style, StyleObject, StyleProps, InternalTheme } from '.'
-import type * as CSS from 'csstype'
+import type { CssCompProps, CssStyleDef, CssInternalTheme } from '.'
 
-export const parse = (style: Style, props: StyleProps): CSS.Properties => {
+export const parse = (style: CssStyleDef, props: CssCompProps): CSS.Properties => {
   // call style function with props if necessary
-  const styleObject: StyleObject = isFunction(style) ? style(props) : style
+  const styleObject = isFunction(style) ? style(props) : style
 
   return Object.entries(styleObject).reduce((acc, [prop, val]) => {
     // when value is object return recursive parse function
@@ -21,7 +21,7 @@ export const parse = (style: Style, props: StyleProps): CSS.Properties => {
     // for each property
     return merge({}, acc, properties.reduce((acc, property) => {
       // check if property type targets theme values
-      const themeKey = VALUES[property as keyof typeof VALUES] as keyof InternalTheme ?? null
+      const themeKey = VALUES[property as keyof typeof VALUES] as keyof CssInternalTheme ?? null
 
       // for each value
       return merge({}, acc, values.reduce((acc, value, index) => {

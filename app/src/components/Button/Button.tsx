@@ -24,14 +24,3 @@ export const Button = comp.button(
     }
   }
 )
-
-export const ButtonOutline = comp(Button)({
-  bgc: 'transparent',
-  c: 'green',
-  bd: 'main',
-  bdc: 'green',
-
-  '&:hover': {
-    bgc: 'transparent'
-  }
-})

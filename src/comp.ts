@@ -1,29 +1,37 @@
 import { createElement, forwardRef, useContext } from 'react'
-import { stringify, apply, type Style, ThemeContext, TAGS, CssComps, inject, CssComp } from '@/core'
+import { stringify, merge, ThemeContext, TAGS, CssComp, inject, CssStyleDef, CssStyleDefs, CssComps } from '@/core'
 import ShortUniqueId from 'short-unique-id'
 
-const create = (defaults: any, key: string) => {
+const create = (styles: CssStyleDefs, tag: string) => {
   return forwardRef((props, ref) => {
     const id = new ShortUniqueId({ length: 20, dictionary: 'alpha' }).rnd()
     const { theme } = useContext(ThemeContext)
-    const style = apply({ ...props, theme }, defaults)
-    const cssString = stringify(style, id)
-    inject(cssString)
+    const merged = merge(styles, { ...props, theme })
+    const stringified = stringify(merged, id)
+    inject(stringified)
 
-    return createElement(key, { ...props, ref, className: id })
+    return createElement(tag, { ...props, ref, className: id })
   })
 }
 
-export const comp: any = Object.assign(
-  (baseComp: CssComp) => {
-    return (defaults?: Style) => {
-      return create({ ...baseComp.defaults, ...defaults }, baseComp.key)
+export const comp = Object.assign(
+  ({ styles, tag }: CssComp) => {
+    return (style?: CssStyleDef): any => {
+      styles.push(style)
+
+      return Object.assign(
+        create(styles, tag),
+        { styles, tag }
+      )
     }
   },
-  TAGS.reduce((acc: CssComps, key: typeof TAGS[number]) => ({
+  TAGS.reduce((acc, tag) => ({
     ...acc,
-    [key]: (defaults?: Style) => {
-      return Object.assign(create(defaults, key), { defaults, key })
+    [tag]: (style?: CssStyleDef) => {
+      return Object.assign(
+        create([style], tag),
+        { styles: [style], tag }
+      )
     }
-  }), {} as CssComps)
-)
+  }), {})
+) as CssComps

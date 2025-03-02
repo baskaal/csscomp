@@ -1,7 +1,7 @@
 import { get } from 'lodash'
-import { darken, lighten, rgba,mix, type StyleProps, type InternalTheme } from '@/core'
+import { darken, lighten, rgba,mix, type CssCompProps, CssInternalTheme } from '@/core'
 
-export const FUNCTIONS: Partial<Record<keyof InternalTheme, Record<string, (...params: any) => string>>> = {
+export const FUNCTIONS: Partial<Record<keyof CssInternalTheme, Record<string, (...params: any) => string>>> = {
   colors: {
     lighten,
     darken,
@@ -11,7 +11,7 @@ export const FUNCTIONS: Partial<Record<keyof InternalTheme, Record<string, (...p
 }
 
 // example: [rgba(rgb(255, 0, 0), .25)]
-export const mutateValue = (value: string, themeKey: keyof InternalTheme, props: StyleProps): string | null => {
+export const mutateValue = (value: string, themeKey: keyof CssInternalTheme, props: CssCompProps): string | null => {
   // get function string: [<...>(rgb(255, 0, 0), .25)]
   const funcString = value.match(/\[([^]*?)\(/)?.[1] ?? ''
   if (!funcString) return null

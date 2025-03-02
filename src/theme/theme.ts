@@ -1,8 +1,8 @@
 /* eslint sort-keys-custom-order/object-keys: off */
 import { colors } from './colors'
-import type { InternalTheme } from '@/core'
+import type { CssInternalTheme } from '@/core'
 
-export const DefaultTheme: InternalTheme = {
+export const DefaultTheme: CssInternalTheme = {
   fonts: {
     base: "'Noto Sans', sans-serif",
     title: "'Noto Sans', sans-serif",
@@ -49,9 +49,5 @@ export const DefaultTheme: InternalTheme = {
     '768px',
     '1024px',
     '1200px'
-  ],
-  rootFontSizes: [
-    '14px',
-    '16px'
-  ],
+  ]
 }

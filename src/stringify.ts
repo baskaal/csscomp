@@ -1,10 +1,10 @@
 import { isArray, isObject, merge } from 'lodash'
 import { prefix } from 'inline-style-prefixer'
-import { KeyframesObject } from './types'
+import { CssKeyframes } from './types'
 import type * as CSS from 'csstype'
 
 // flattens nested style objects
-export const flatten = (style: CSS.Properties | KeyframesObject, parentKey?: string): Record<string, Record<string, string>> => {
+export const flatten = (style: CSS.Properties | CssKeyframes, parentKey?: string): Record<string, Record<string, string>> => {
   return Object.entries(style).reduce((acc, [key, value]) => {
     if (isObject(value) && !isArray(value)) {
       const isMediaQuery = key.includes('@media')
@@ -22,7 +22,7 @@ export const flatten = (style: CSS.Properties | KeyframesObject, parentKey?: str
 }
 
 // converts flattened style object to css string
-export const concat = (style: CSS.Properties | KeyframesObject, depth = 0): string => {
+export const concat = (style: CSS.Properties | CssKeyframes, depth = 0): string => {
   return Object.entries(style).reduce((acc, [key, value]) => {
     const indent = '  '.repeat(depth)
 
@@ -41,7 +41,7 @@ export const concat = (style: CSS.Properties | KeyframesObject, depth = 0): stri
   }, '')
 }
 
-export const stringify = (style: CSS.Properties | KeyframesObject, id?: string): string => {
+export const stringify = (style: CSS.Properties | CssKeyframes, id?: string): string => {
   const flattened = flatten(style, id && `.${id}`)
   const prefixed = prefix(flattened)
   const concatenated = concat(prefixed)

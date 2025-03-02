@@ -5,7 +5,7 @@ export const SCode = comp.div(({ inline }) => ({
   fs: '.75em',
   ff: 'code',
   fw: 500,
-  of: 'hidden',
+  of: 'auto',
   bdrs: '.25rem',
 
   'pre, code': {

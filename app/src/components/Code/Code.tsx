@@ -1,4 +1,4 @@
-import { FC, PropsWithChildren, useEffect } from 'react'
+import { FC, PropsWithChildren } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { SCode } from './Code.styled'
 import { CodeTheme } from './Code.theme'
@@ -15,13 +15,11 @@ export const Code: FC<CodeProps> = ({
   lang = 'tsx',
   ...props
 }) => {
-  useEffect(() => {
-    console.log('content: ', children?.props?.className.split('-')[1]);
-  }, [children])
+  const language = children?.props?.className.split('-')[1] || lang
 
   return (
     <SCode {...props}>
-      <SyntaxHighlighter language={children?.props?.className ? children?.props?.className.split('-')[1] : lang} style={CodeTheme}>
+      <SyntaxHighlighter language={language} style={CodeTheme}>
         { children?.props?.children || children }
       </SyntaxHighlighter>
     </SCode>

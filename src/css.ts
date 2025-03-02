@@ -1,12 +1,12 @@
 import { useContext } from "react"
-import { stringify, type Style, ThemeContext, parse, CssFunc, inject } from '@/core'
+import { stringify, ThemeContext, CssFunc, inject, merge } from '@/core'
 
-export const css: CssFunc = (style: Style) => {
-  return (props: Record<string, boolean>) => {
+export const css: CssFunc = (style) => {
+  return (props) => {
     const { theme } = useContext(ThemeContext)
-    const parsedStyle = parse(style, { ...props, theme })
-    const cssString = stringify(parsedStyle)
-    inject(cssString)
+    const merged = merge([style], { ...props, theme })
+    const stringified = stringify(merged)
+    inject(stringified)
 
     return null
   }

@@ -210,7 +210,10 @@ Components are exposed with a `css` prop for inline styling, you can use this pr
 Here is an example of these two properties in action.
 
 ```tsx
-const Box = comp.div({})
+import { comp } from 'csscomp'
+import { Title, Button } from './components'
+
+const Box = comp.div()
 
 const App = () => {
   return (

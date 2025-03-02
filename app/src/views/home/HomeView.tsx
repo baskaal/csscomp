@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Logo, Container, Spacer, Title, Button, Button2, ButtonOutline } from '../../components'
+import { Logo, Container, Spacer, Title, Button } from '../../components'
 import { SHome } from './Home.styled'
 
 export const HomeView = () => {
@@ -17,7 +17,7 @@ export const HomeView = () => {
           </Spacer>
           <Spacer css={{ flexDirection: 'row', justifyContent: 'center' }}>
             <NavLink to="/docs">
-              <Button test>Docs</Button>
+              <Button>Docs</Button>
             </NavLink>
           </Spacer>
         </Spacer>
