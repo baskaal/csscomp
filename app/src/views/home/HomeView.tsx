@@ -5,17 +5,17 @@ import { SHome } from './Home.styled'
 export const HomeView = () => {
   return (
     <SHome>
-      <Container css={{ justifyContent: 'center', maxWidth: 'auto', paddingX: 'm' }}>
+      <Container css={{ jc: 'center', maw: 'auto', px: 'm' }}>
         <Spacer size="xxxl">
-          <Spacer size="xs" css={{ alignItems: 'center' }}>
+          <Spacer size="xs" css={{ ai: 'center' }}>
             <Logo />
-            <Spacer size="xs" css={{ textAlign: 'center' }}>
+            <Spacer size="xs" css={{ ta: 'center' }}>
               <Title as="h5">
                 custom CSS-in-JS framework
               </Title>
             </Spacer>
           </Spacer>
-          <Spacer css={{ flexDirection: 'row', justifyContent: 'center' }}>
+          <Spacer css={{ ai: 'center' }}>
             <NavLink to="/docs">
               <Button>Docs</Button>
             </NavLink>

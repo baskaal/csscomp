@@ -8,6 +8,10 @@ export const SCode = comp.div(({ inline }) => ({
   bdrs: '.25rem',
   of: 'auto',
 
+  'code, pre': {
+    ff: 'inherit'
+  },
+
   ...(inline && {
     d: 'inline-flex',
     bgc: 'grey.85',

@@ -12,7 +12,7 @@ const App = () => {
       <CSSProvider theme={Theme}>
         <SApp>
           <ResetStyle />
-          <RootStyle />
+          <RootStyle rootFontSizes={['12px', '16px']} />
           <Wrapper>
             <Routes>
               <Route path="/" element={<HomeView />} />

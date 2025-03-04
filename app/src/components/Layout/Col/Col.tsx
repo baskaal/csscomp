@@ -1,8 +1,7 @@
-import { FC, PropsWithChildren } from "react"
 import { isArray } from 'lodash'
-import { PropsWithCSS, comp } from '@/core'
+import { comp } from '@/core'
 
-export const SCol = comp.div(({ width }) => ({
+export const Col = comp.div<{ width: number }>(({ width }) => ({
   pos: 'relative',
   fxd: 'column',
   fxg: 1,
@@ -14,7 +13,3 @@ export const SCol = comp.div(({ width }) => ({
     miw: isArray(width) ? width.map((w) => `${w}%`) : `${width}%`
   })
 }))
-
-export const Col: FC<PropsWithChildren & PropsWithCSS> = (props) => {
-  return <SCol {...props} />
-}

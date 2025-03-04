@@ -1,11 +1,7 @@
-import { FC, PropsWithChildren } from "react"
-import { PropsWithCSS, comp } from "@/core"
+import { comp } from "@/core"
 
-type RowProps = {
-  gutter: string;
-}
 
-export const SRow = comp.div(({ theme, css, gutter = 'm' }) => ({
+export const Row = comp.div<{ gutter: string }>(({ theme, css, gutter = 'm' }) => ({
   d: 'flex',
   fxd: 'row',
   fxw: css.flexWrap || 'wrap',
@@ -18,7 +14,3 @@ export const SRow = comp.div(({ theme, css, gutter = 'm' }) => ({
     px: gutter && `calc(${theme.space[gutter]} / 2)`
   }
 }))
-
-export const Row: FC<PropsWithChildren & PropsWithCSS & RowProps> = (props) => {
-  return <SRow {...props} />
-}

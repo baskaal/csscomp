@@ -1,6 +1,6 @@
 import { css } from '@/core'
 
-export const RootStyle = css(({ rootFontSizes }) => ({
+export const RootStyle = css<{ rootFontSizes: string[] }>(({ rootFontSizes }) => ({
   '*': {
     boxSizing: 'border-box'
   },

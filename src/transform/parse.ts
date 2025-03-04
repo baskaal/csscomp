@@ -1,14 +1,12 @@
-import type * as CSS from 'csstype'
-import { get, isArray, isFunction, isObject, merge } from 'lodash'
-import { mutateValue } from './mutations/mutate'
-import { SHORTHANDS, VALUES } from './constants'
-import type { CssCompProps, CssStyleDef, CssInternalTheme } from '.'
+import { get, isArray, isObject, merge } from 'lodash'
+import { mutateValue } from '../mutations/mutate'
+import { SHORTHANDS, VALUES } from '../constants'
+import type { CssStyleDef, CssInternalTheme, CssStyleObject } from '..'
 
-export const parse = (style: CssStyleDef, props: CssCompProps): CSS.Properties => {
-  // call style function with props if necessary
-  const styleObject = isFunction(style) ? style(props) : style
+type CssParse = (style: CssStyleDef<unknown>, props?: { theme: CssInternalTheme }) => CssStyleObject
 
-  return Object.entries(styleObject).reduce((acc, [prop, val]) => {
+export const parse: CssParse = (style, props) => {
+  return Object.entries(style).reduce((acc, [prop, val]) => {
     // when value is object return recursive parse function
     if (isObject(val) && !isArray(val)) { return merge({}, acc, { [prop]: parse(val, props) }) }
 
@@ -27,11 +25,11 @@ export const parse = (style: CssStyleDef, props: CssCompProps): CSS.Properties =
       return merge({}, acc, values.reduce((acc, value, index) => {
         if (value === null || value === undefined) return acc
         // get value from theme
-        const themeValue: string | null = themeKey && props.theme && get(props.theme[themeKey], value)
+        const themeValue: string | null = themeKey && props?.theme && get(props.theme[themeKey], value)
         // mutate value when format matches
         const mutatedValue = /^\[([^]*?)\]$/.test(value) ? mutateValue(value, themeKey, props) : null
         // define media query when index !== 0
-        const mediaQuery = (!!index && !!props.theme.breakpoints.length && `@media (min-width: ${props.theme.breakpoints[index - 1]})`) || ''
+        const mediaQuery = (!!index && !!props?.theme?.breakpoints.length && `@media (min-width: ${props.theme.breakpoints[index - 1]})`) || ''
         // transform number to pixel value if needed
         const pxValue = (themeKey === 'sizes' || themeKey === 'space') && typeof value === 'number' ? `${value}px` : null
 

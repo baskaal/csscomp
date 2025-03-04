@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import dts from 'vite-plugin-dts'
 
 export default defineConfig(() => ({
+  root: path.join(__dirname, 'src'),
   resolve: {
     alias: {
       '@/app': path.resolve(__dirname, './app'),
@@ -17,7 +18,6 @@ export default defineConfig(() => ({
       copyDtsFiles: true,
       include: [
         './src',
-        './README.md',
       ],
     })
   ],
