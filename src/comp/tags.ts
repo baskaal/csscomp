@@ -11,9 +11,6 @@ export const compTags = TAGS.reduce((acc, tag) => ({
   [tag]: ((style) => {
     const styles = [style]
   
-    return Object.assign(
-      create(styles, tag),
-      { styles, tag }
-    )
+    return Object.assign(create(styles, tag), { styles, tag })
   }) as CssCompConstructor
 }), {} as CssCompTags)

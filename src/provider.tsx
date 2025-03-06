@@ -9,12 +9,12 @@ interface ThemeContextProps {
 
 export const ThemeContext = createContext<ThemeContextProps>({ theme: DefaultTheme })
 
-export const CSSProvider = ({ children, theme: localTheme = {} }: { theme?: CssTheme } & PropsWithChildren) => {
-  const theme = deepmerge(DefaultTheme, localTheme, { arrayMerge: (dest, target) => target })
+export const CSSProvider = (props: { theme?: CssTheme } & PropsWithChildren) => {
+  const theme = deepmerge(DefaultTheme, props.theme || {}, { arrayMerge: (dest, target) => target })
 
   return (
     <ThemeContext.Provider value={{ theme }}>
-      { children }
+      { props.children }
     </ThemeContext.Provider>
   )
 }

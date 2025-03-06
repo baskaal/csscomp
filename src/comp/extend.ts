@@ -7,8 +7,5 @@ export type CssCompExtender = <Props>(baseComp: CssComp) => (style: CssStyleDef<
 export const compExtend: CssCompExtender = ({ styles, tag }) => (style) => {
   styles.push(style)
 
-  return Object.assign(
-    create(styles, tag),
-    { styles, tag }
-  )
+  return Object.assign(create([...styles], tag), { styles, tag })
 }

@@ -1,24 +1,30 @@
 ## Extending components
 
-Components are extendable, just wrap an existing component in the `comp` constructor and use the return function to add more styling to the extension.
+Components are extendable, just wrap an existing component in the `comp` constructor and use the return function to add more styling to the extended component.
 
 ```tsx
 import { comp } from 'csscomp'
+import { Container, Button } from './components'
 
-export const Button = comp.button({
-  bgc: 'green',
-  c: 'white',
-
-  '&:hover': {
-    bgc: 'greenDark'
-  }
+export const ContainerWide = comp(Container)({
+  maw: '1200px'
 })
+
+export const ButtonCta = comp(Button)(({ theme }) => ({
+  fs: '2em',
+  fw: 'bold',
+  ttf: 'uppercase',
+  p: ['12px', '24px', '36px', '48px'],
+  bgc: 'secondary',
+  bd: 'thick',
+  bdc: 'secondaryLight',
+}))
 
 export const ButtonOutline = comp(Button)({
   bgc: 'transparent',
-  c: 'green',
+  c: 'primary',
   bd: 'main',
-  bdc: 'green',
+  bdc: 'primary',
 
   '&:hover': {
     bgc: 'transparent'

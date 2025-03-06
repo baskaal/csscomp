@@ -9,15 +9,11 @@ export const SSidebar = comp.div(({ isOpen }) => ({
   b: 0,
   l: 0,
   maw: '80%',
-  bgc: 'grey.90',
-  trs: 'all .3s ease',
+  bgc: 'sidebar',
   tf: [`translateX(${isOpen ? 0 : -100}%)`, undefined, undefined, 'translateX(0%)'],
-  z: 200
+  trs: 'all .3s ease',
+  z: 200,
 }))
-
-export const SSidebarContent = comp.div({
-  ofY: 'scroll'
-})
 
 export const SSidebarToggle = comp.button({
   pos: 'absolute',
@@ -26,12 +22,16 @@ export const SSidebarToggle = comp.button({
   jc: 'center',
   t: 0,
   l: '100%',
-  m: 5,
   p: 4,
-  bgc: 'grey.90',
-  c: 'greenDark',
+  m: 5,
+  bgc: 'sidebar',
+  c: 'primaryDark',
   bdrs: 4,
   cur: 'pointer',
+
+  svg: {
+    size: '1.25rem',
+  }
 })
 
 export const SSidebarCloser = comp.div({
@@ -40,7 +40,7 @@ export const SSidebarCloser = comp.div({
   b: 0,
   l: 0,
   r: 0,
-  bgc: 'rgba(black, 0.5)',
+  bg: '[rgba(black, .75)]',
   cur: 'pointer',
   z: 100
 })

@@ -15,3 +15,11 @@ export const rgba = (color: string, amount = 0.2): string => {
 export const mix = (firstColor: string, secondColor: string, amount?: number): string => {
   return Color.mix(new Color(firstColor), new Color(secondColor), amount).toRgbString()
 }
+
+export const saturate = (color: string, amount = 0.2): string => {
+  return new Color(color).saturate(amount).toRgbString()
+}
+
+export const desaturate = (color: string, amount = 0.2): string => {
+  return new Color(color).desaturate(amount).toRgbString()
+}

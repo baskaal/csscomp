@@ -1,28 +1,64 @@
 ## Using Components
 
-Components are exposed with a `css` prop for inline styling, you can use this prop to override styling in the same way as you define your components. Besides this they also have an `as` prop, that allows you to render your component as any type of element.
-Here is an example of these two properties in action.
+Components are exposed with a `css` prop for inline styling, this prop works the same way as you define your components. You can also change the element type of any component with the `as` prop.
+
+Here is an example of a register form component built with the components defined in the previous section.
 
 ```tsx
-import { comp } from 'csscomp'
-import { Title, Button } from './components'
+import { Box, Container, Spacer, Checkbox, Input, Button } from './components'
 
-const Box = comp.div()
+export const Register = () => {
+  const [registerData, setRegisterData] = useState({})
+  
+  const updateRegisterData = (event) => {
+    setRegisterData({
+      ...registerData,
+      [event.target.name]: event.target.value
+    })
+  }
 
-const App = () => {
+  const register = () => {
+    // TODO: submit form
+  }
+
   return (
-    <CSSProvider>
-      <Box css={{ d: 'flex', jc: 'center', w: '100%', h: '100%', px: ['s', 'm'] }}>
-        <Box css={{ w: '100%', maw: 'container' }}>
-          <Box css={{ '> * + *': { mt: 's' }, mb: 'm' }}>
-            <Box as="img" src="/assets/logo.svg" css={{ path: { fill: 'green' } }} />
-            <Title css={{ td: 'underline' }}>Welcome</Title>
-            <Title as="h2">To my Application</Title>
-          </Box>
-          <Button css={{ d: 'flex', w: '100%', ttf: 'uppercase' }}>Log In</Button>
-        </Box>
-      </Box>
-    </CSSProvider>
+    <Container
+      as='form'
+      onSubmit={register}
+      css={{ bgc: 'white', p: 8, bdrs: 4 }}
+    >
+      <Spacer css={{ '> * + *': { bdt: 'main', bdc: 'grey.50' } }}>
+        <Spacer gutter={2}>
+          <p>Username</p>
+          <Input type='text' name='username' onChange={updateRegisterData} />
+        </Spacer>
+        <Spacer gutter={2}>
+          <p>Email</p>
+          <Input type='text' name='email' onChange={updateRegisterData} />
+        </Spacer>
+        <Spacer gutter={2}>
+          <p>Password</p>
+          <Input type='password' name='password' onChange={updateRegisterData} />
+        </Spacer>
+        <Spacer
+          as='label'
+          gutter={2}
+          direction='row'
+          css={{ d: 'flex', ai: 'center', jc: 'flex-end', cur: 'pointer' }}
+        >
+          <Box
+            as='input'
+            type='checkbox'
+            name='stayUpdated'
+            onChange={updateRegisterData}
+            css={{ d: 'none' }}
+          />
+          <Checkbox checked={new Boolean(formData.stayUpdated)} />
+          <p><small>Stay updated</small></p>
+        </Spacer>
+        <Button type='submit'>Submit</Button>
+      </Spacer>
+    </Container>
   )
 }
 ```

@@ -4,19 +4,18 @@ export const SSection = comp.div({
   display: 'flex',
   flexDirection: 'column',
   width: '100%',
-  pt: '10rem',
-  lineHeight: 1.75
+  pt: '10rem'
 })
 
 export const SSectionBody = comp.div({
-  display: 'flex',
-  flexDirection: 'column',
+  'ul': {
+    lh: 1.75,
+    mb: 14,
 
-  ul: {
     '> *': {
       pos: 'relative',
-      pl: '1rem',
-  
+      pl: 4,
+
       '&:after': {
         content: '""',
         pos: 'absolute',
@@ -31,11 +30,7 @@ export const SSectionBody = comp.div({
     },
 
     '> * + *': {
-      mt: 2
+      mt: 4
     }
-  },
-
-  '> * + *': {
-    mt: 8
   }
 })

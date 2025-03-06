@@ -1,45 +1,17 @@
 import { FC, PropsWithChildren } from 'react'
-import { kebabCase } from 'lodash'
-import { Box, Code } from '../components'
+import { Code, Text } from '../components'
 import { Title } from '../components/Title/Title'
 
+const TitleWrapper = ({ children, tag }: PropsWithChildren & { tag: string }) => <Title css={{ mb: 8 }} as={tag}>{ children }</Title>
+
 export const MdxComponents: { [key: string]: FC<PropsWithChildren> } = {
-  h1: ({ children }) => (
-    <Title as="h1" id={kebabCase(JSON.stringify(children))}>
-      <Box css={{ display: 'inline-flex', mr: 2, color: 'greenDark' }}>#</Box>
-      { children }
-    </Title>
-  ),
-  h2: ({ children }) => (
-    <Title as="h2" id={kebabCase(JSON.stringify(children))}>
-      <Box css={{ display: 'inline-flex', mr: 2, color: 'greenDark' }}>#</Box>
-      { children }
-    </Title>
-  ),
-  h3: ({ children }) => (
-    <Title as="h3" id={kebabCase(JSON.stringify(children))}>
-      <Box css={{ display: 'inline-flex', mr: 2, color: 'greenDark' }}>#</Box>
-      { children }
-    </Title>
-  ),
-  h4: ({ children }) => (
-    <Title as="h4" id={kebabCase(JSON.stringify(children))}>
-      <Box css={{ display: 'inline-flex', mr: 2, color: 'greenDark' }}>#</Box>
-      { children }
-    </Title>
-  ),
-  h5: ({ children }) => (
-    <Title as="h5" id={kebabCase(JSON.stringify(children))}>
-      <Box css={{ display: 'inline-flex', mr: 2, color: 'greenDark' }}>#</Box>
-      { children }
-    </Title>
-  ),
-  h6: ({ children }) => (
-    <Title as="h6" id={kebabCase(JSON.stringify(children))}>
-      <Box css={{ display: 'inline-flex', mr: 2, color: 'greenDark' }}>#</Box>
-      { children }
-    </Title>
-  ),
-  pre: ({ children }) => <Code>{ children }</Code>,
-  code: ({ children }) => <Code inline>{ children }</Code>
+  p: ({ children }) => <Text css={{ mb: 8 }}>{ children }</Text>,
+  h1: ({ children }) => <TitleWrapper tag='h1'>{ children }</TitleWrapper>,
+  h2: ({ children }) => <TitleWrapper tag='h2'>{ children }</TitleWrapper>,
+  h3: ({ children }) => <TitleWrapper tag='h3'>{ children }</TitleWrapper>,
+  h4: ({ children }) => <TitleWrapper tag='h4'>{ children }</TitleWrapper>,
+  h5: ({ children }) => <TitleWrapper tag='h5'>{ children }</TitleWrapper>,
+  h6: ({ children }) => <TitleWrapper tag='h6'>{ children }</TitleWrapper>,
+  pre: ({ children }) => <Code css={{ mb: 10 }}>{ children }</Code>,
+  code: ({ children }) => <Code inline>{ children }</Code>,
 }

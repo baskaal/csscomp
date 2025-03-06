@@ -1,12 +1,17 @@
 import { get } from 'lodash'
-import { darken, lighten, rgba,mix, CssInternalTheme } from '@/core'
+import { darken, lighten, saturate, desaturate, rgba, mix, space, CssInternalTheme } from '@/core'
 
 export const FUNCTIONS: Partial<Record<keyof CssInternalTheme, Record<string, (...params: any) => string>>> = {
   colors: {
     lighten,
     darken,
+    saturate,
+    desaturate,
     rgba,
-    mix
+    mix,
+  },
+  space: {
+    space
   }
 }
 

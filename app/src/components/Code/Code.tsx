@@ -1,7 +1,10 @@
-import { FC, PropsWithChildren } from 'react'
+import { FC, PropsWithChildren, useState } from 'react'
 import { Prism } from 'react-syntax-highlighter'
-import { SCode } from './Code.styled'
+import { sortBy } from 'lodash'
+import { SHORTHANDS } from '@/core'
+import { SCode, SCodeShortcutsCheckbox, SCodeShortcutsToggle } from './Code.styled'
 import { CodeTheme } from './Code.theme'
+import { Box, Spacer } from '../Layout'
 
 type CodeProps = PropsWithChildren & {
   lang?: string
@@ -10,12 +13,38 @@ type CodeProps = PropsWithChildren & {
 
 export const Code: FC<CodeProps> = ({ children, lang = 'tsx', ...props }) => {
   const language = children?.props?.className.split('-')[1] || lang
+  const code = children?.props?.children || children || ''
+  // TODO: fix case where shorthand targets multiple properties
+  const formattedCode = sortBy(Object.entries(SHORTHANDS), ([key]) => key.length).reverse()
+    .reduce((acc, [shortProp, regProps]) => acc.replaceAll(` ${shortProp}:`, ` ${regProps[0]};:`), code)
+    .replaceAll(';:', ':')
+  const containsShorthands = !props.inline && ['comp.', 'comp(', 'css(', 'css<', 'css={{'].some((val) => code.includes(val))
+  const [shorthands, setShorthands] = useState(containsShorthands)
 
   return (
-    <SCode {...props}>
-      <Prism language={language} style={CodeTheme}>
-        { children?.props?.children || children }
-      </Prism>
-    </SCode>
+    <>
+      { containsShorthands ? (
+        <Box css={{ pos: 'relative' }}>
+          <SCode {...props}>
+
+            <Prism language={language} style={CodeTheme}>
+              { shorthands ? code : formattedCode }
+            </Prism>
+          </SCode>
+          <SCodeShortcutsToggle as="label" onClick={() => setShorthands(!shorthands)}>
+            <Spacer direction='row' gutter={2}>
+              <SCodeShortcutsCheckbox checked={shorthands}  />
+              <small>Shorthands</small>
+            </Spacer>
+          </SCodeShortcutsToggle>
+        </Box>
+      ) : (
+        <SCode {...props}>
+          <Prism language={language} style={CodeTheme}>
+            { code }
+          </Prism>
+        </SCode>
+      ) }
+    </>
   )
 }

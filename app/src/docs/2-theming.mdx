@@ -1,35 +1,32 @@
 ## Theming
 
-Create a theme for your application and pass this to a `<CSSProvider />` in the root of your application as shown in the example below.
-
-The theme you assign here will be merged with the default theme so it's not necessary to define everything listed below.
+Start by creating a theme for your application and define your design system in here. The theme you define will be merged with the default theme which comes with a set of default values for the `colors`, `space`, `radii`, `durations` and `breakpoints` properties. Read more about how this works below.
 
 ```tsx
-import { CSSProvider, lighten, darken } from 'csscomp'
+import { lighten, darken } from 'csscomp'
 
 const Theme = {
   breakpoints: ['320px', '480px', '768px', '1024px', '1200px'],
   fonts: {
-    base: "'Noto Sans', sans-serif",
-    title: "'Noto Sans', sans-serif"
+    base: '"Noto Sans", sans-serif',
+    title: '"Noto Sans", sans-serif',
+    code: '"Fira Code", sans-serif',
   },
   fontSizes: {
-    s: "0.9em",
-    m: "1em",
-    l: "1.1em"
+    xs: '0.75em',
+    s: '0.9em',
+    m: '1em',
+    l: '1.1em'
   },
   colors: {
     white: darken('white', 5),
     black: lighten('black', 5),
-    green: 'springgreen',
-    greenLight: lighten('springgreen', 12),
-    greenDark: darken('springgreen', 12),
-    coral: 'coral',
-    coralLight: lighten('coral', 12),
-    coralDark: darken('coral', 12),
-    purple: 'mediumpurple',
-    purpleLight: lighten('mediumpurple', 12),
-    purpleDark: darken('mediumpurple', 12)
+    primary: 'springgreen',
+    primaryLight: lighten('springgreen', 10),
+    primaryDark: darken('springgreen', 10),
+    secondary: darken('plum', 10),
+    secondaryLight: lighten('plum', 0),
+    secondaryDark: darken('plum', 10)
   },
   space: {
     1: '0.25rem',
@@ -78,8 +75,25 @@ const Theme = {
     8: '2s'
   }
 }
+```
 
-const App = () => {
+- **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach. The default theme provides the values shown in the example above
+- **fonts** affects the `fontFamily` property. The default theme doesn't provide any values for this property.
+- **fontSizes** affects the `fontSize` property. The default theme doesn't provide any values for this property.
+- **colors** affects `color`, `backgroundColor`, `borderColor` etc. The default theme only comes with a `grey` property which is a scale of greytones from `0` to `100`, accessible like `'grey.25'` or `'grey[25]'`.
+- **spacings** affects `left`, `right`, `top`, `bottom`, `margin`, `padding` etc. The default theme provides an **8pt grid system** (divided by half) with rem values to be responsive to the root `fontSize`. The values are accessible by passing numbers like `{ padding: 4 }`.
+- **sizes** affects `width`, `height`, `size` etc. The default theme doesn't provide any values for this property.
+- **borders** affects only the `border` property. The default theme provides the values shown in the example above.
+- **radii** affects only the `borderRadius` property. The default theme provides the values shown in the example above
+- **durations** affects `transition`, `animation` etc. The default theme provides the values shown in the example above
+
+After defining your theme wrap your application in a `<CSSProvider />` and pass your theme to it.
+
+```tsx
+import { CSSProvider } from 'csscomp'
+import { Theme } from './theme'
+
+export default function App () {
   return (
     <CSSProvider theme={Theme}>
       ...
@@ -87,13 +101,3 @@ const App = () => {
   )
 }
 ```
-
-- **fonts** affects the `fontFamily` property.
-- **fontSizes** affects the `fontSize` property.
-- **colors** affects `color`, `backgroundColor`, `borderColor` etc.
-- **spacings** affects `left`, `right`, `top`, `bottom`, `margin`, `padding` etc.
-- **sizes** affects `width`, `height`, `size` etc.
-- **borders** affects the `border` property.
-- **radii** affects the `borderRadius` property.
-- **durations** affects `transition`, `animation` etc.
-- **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach.

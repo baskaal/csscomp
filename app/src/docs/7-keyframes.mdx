@@ -6,18 +6,18 @@ You can create `keyframes` definitions to use in animations. The keyframes helpe
 import { comp, keyframes } from 'csscomp'
 
 const Spin = keyframes({
-  '0%': { transform: 'rotate(0deg)' },
-  '100%': { transform: 'rotate(360deg)' }
+  '0%': { tf: 'rotate(0deg)' },
+  '100%': { tf: 'rotate(360deg)' }
 })
 
 export const Spinner = comp.div({
-  display: 'inline-block',
-  width: '5rem',
-  height: '5rem',
-  border: '.5rem solid',
-  borderColor: 'green',
-  borderBottomColor: 'transparent',
-  borderRadius: '100%',
-  animation: `${Spin} 1s linear infinite`,
+  d: 'inline-block',
+  w: '5rem',
+  h: '5rem',
+  b: '.5rem solid',
+  bdc: 'primary',
+  bdbc: 'transparent',
+  bdr: '100%',
+  anim: `${Spin} 1s linear infinite`,
 })
 ```

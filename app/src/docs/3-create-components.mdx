@@ -1,6 +1,6 @@
 ## Creating Components
 
-Create components by calling a property on the component constructor and pass a styling object to it. This component constructor is equipped with a few useful features:
+Create components by calling a method matching the name of the element you want to create, pass styles to it in object format, or use the callback function to interact with props. These components support some pretty cool features under the hood.
 
 - **CSS shorthand** properties are supported
 - **Theme variables** are accessible by passing keys as string values
@@ -12,47 +12,93 @@ Use plain objects:
 ```tsx
 import { comp } from 'csscomp'
 
-const Button = comp.button({
-  bgc: 'green',
+export const Box = comp.div({})
+
+export const Container = comp.div({
+  d: 'flex',
+  fxd: 'column',
+  w: '100%',
+  maw: '800px'
+})
+
+export const Button = comp.button({
+  bgc: 'primary',
   c: 'white',
-  p: ['xs', 's', 'm'],
-  mb: ['12px', '24px', '36px'],
+  p: [2, 4, 6, 8],
+  mb: ['6px', '12px', '24px', '36px'],
 
   '&:hover': {
-    bgc: '[darken(green, 10)]'
+    bgc: 'primaryDark'
   }
 })
 
-const Title = comp.h1({
-  ff: 'title',
-  fs: ['1rem', '1.25rem', '3.6em'],
-  fw: 'bold',
-  c: 'green'
+export const Input = comp.input({
+  bgc: 'white',
+  p: 4,
+  bd: 'main',
+  bdc: 'primary',
+
+  '&:focus': {
+    bdc: 'primaryDark',
+  }
 })
 ```
 
-Use functions when needed:
+Use functions when interacting with props:
 
 ```tsx
 import { comp } from 'csscomp'
 
-const Checkbox = comp.input(({ theme, checked }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  width: '2rem',
-  height: '2rem',
-  border: 'main',
-  borderColor: 'green',
+export const Spacer = comp.div<{ gutter?: number; direction?: 'column' | 'row' }>(
+  ({ gutter = 4, direction = 'column' }) => ({
+    d: 'flex',
+    fxd: direction,
 
-  '&:after': {
-    content: '""',
-    display: checked ? 'block' : 'none',
-    width: '80%',
-    height: '80%',
-    bgc: 'green'
-  }
-}))
+    '> * + *': {
+      ...(direction === 'row' ? {
+        ml: gutter
+      } : {
+        mt: gutter
+      })
+    }
+  })
+)
+
+export const Checkbox = comp.div<{ checked?: boolean }>(
+  ({ checked }) => ({
+    pos: 'relative',
+    d: 'flex',
+    ai: 'center',
+    jc: 'center',
+    w: '1rem',
+    h: '1rem',
+    bd: 'main',
+    bdc: 'primary',
+    bdrs: '100%',
+    cur: 'pointer',
+
+    '&:after': {
+      cont: "''",
+      pos: 'absolute',
+      w: '50%',
+      h: '50%',
+      bgc: checked ? 'primary' : 'transparent',
+      bdrs: '100%'
+    }
+  })
+)
 ```
 
-**Note:** There is currently only support for style objects.
+Use functions when you need to construct a value with the theme that isn't resolved automatically yet:
+
+```tsx
+import { comp } from 'csscomp'
+
+export const Button = comp.button(({ theme }) => ({
+  bgi: `radial-gradient(
+    ${theme.colors.primaryLight} 25%,
+    ${theme.colors.primaryDark} 100%
+  )`,
+  bs: `0 0 10px 0 ${theme.colors.grey['98']}`,
+}))
+```

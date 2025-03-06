@@ -6,36 +6,33 @@ npm install csscomp
 
 ## Theming
 
-Create a theme for your application and pass this to a `<CSSProvider />` in the root of your application as shown in the example below.
-
-The theme you assign here will be merged with the default theme so it's not necessary to define everything listed below.
+Start by creating a theme for your application and define your design system in here. The theme you define will be merged with the default theme which comes with a set of default values for the `colors`, `space`, `radii`, `durations` and `breakpoints` properties. Read more about how this works below.
 
 ```tsx
-import { CSSProvider, lighten, darken } from 'csscomp'
+import { lighten, darken } from 'csscomp'
 
 const Theme = {
   breakpoints: ['320px', '480px', '768px', '1024px', '1200px'],
   fonts: {
-    base: "'Noto Sans', sans-serif",
-    title: "'Noto Sans', sans-serif"
+    base: '"Noto Sans", sans-serif',
+    title: '"Noto Sans", sans-serif',
+    code: '"Fira Code", sans-serif',
   },
   fontSizes: {
-    s: "0.9em",
-    m: "1em",
-    l: "1.1em"
+    xs: '0.75em',
+    s: '0.9em',
+    m: '1em',
+    l: '1.1em'
   },
   colors: {
     white: darken('white', 5),
     black: lighten('black', 5),
-    green: 'springgreen',
-    greenLight: lighten('springgreen', 12),
-    greenDark: darken('springgreen', 12),
-    coral: 'coral',
-    coralLight: lighten('coral', 12),
-    coralDark: darken('coral', 12),
-    purple: 'mediumpurple',
-    purpleLight: lighten('mediumpurple', 12),
-    purpleDark: darken('mediumpurple', 12)
+    primary: 'springgreen',
+    primaryLight: lighten('springgreen', 10),
+    primaryDark: darken('springgreen', 10),
+    secondary: darken('plum', 10),
+    secondaryLight: lighten('plum', 0),
+    secondaryDark: darken('plum', 10)
   },
   space: {
     1: '0.25rem',
@@ -84,8 +81,25 @@ const Theme = {
     8: '2s'
   }
 }
+```
 
-const App = () => {
+- **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach. The default theme provides the values shown in the example above
+- **fonts** affects the `fontFamily` property. The default theme doesn't provide any values for this property.
+- **fontSizes** affects the `fontSize` property. The default theme doesn't provide any values for this property.
+- **colors** affects `color`, `backgroundColor`, `borderColor` etc. The default theme only comes with a `grey` property which is a scale of greytones from `0` to `100`, accessible like `'grey.25'` or `'grey[25]'`.
+- **spacings** affects `left`, `right`, `top`, `bottom`, `margin`, `padding` etc. The default theme provides an **8pt grid system** (divided by half) with rem values to be responsive to the root `fontSize`. The values are accessible by passing numbers like `{ padding: 4 }`.
+- **sizes** affects `width`, `height`, `size` etc. The default theme doesn't provide any values for this property.
+- **borders** affects only the `border` property. The default theme provides the values shown in the example above.
+- **radii** affects only the `borderRadius` property. The default theme provides the values shown in the example above
+- **durations** affects `transition`, `animation` etc. The default theme provides the values shown in the example above
+
+After defining your theme wrap your application in a `<CSSProvider />` and pass your theme to it.
+
+```tsx
+import { CSSProvider } from 'csscomp'
+import { Theme } from './theme'
+
+export default function App () {
   return (
     <CSSProvider theme={Theme}>
       ...
@@ -93,19 +107,9 @@ const App = () => {
   )
 }
 ```
-
-- **fonts** affects the `fontFamily` property.
-- **fontSizes** affects the `fontSize` property.
-- **colors** affects `color`, `backgroundColor`, `borderColor` etc.
-- **spacings** affects `left`, `right`, `top`, `bottom`, `margin`, `padding` etc.
-- **sizes** affects `width`, `height`, `size` etc.
-- **borders** affects the `border` property.
-- **radii** affects the `borderRadius` property.
-- **durations** affects `transition`, `animation` etc.
-- **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach.
 ## Creating Components
 
-Create components by calling a property on the component constructor and pass a styling object to it. This component constructor is equipped with a few useful features:
+Create components by calling a method matching the name of the element you want to create, pass styles to it in object format, or use the callback function to interact with props. These components support some pretty cool features under the hood.
 
 - **CSS shorthand** properties are supported
 - **Theme variables** are accessible by passing keys as string values
@@ -117,99 +121,188 @@ Use plain objects:
 ```tsx
 import { comp } from 'csscomp'
 
-const Button = comp.button({
-  bgc: 'green',
+export const Box = comp.div({})
+
+export const Container = comp.div({
+  d: 'flex',
+  fxd: 'column',
+  w: '100%',
+  maw: '800px'
+})
+
+export const Button = comp.button({
+  bgc: 'primary',
   c: 'white',
-  p: ['xs', 's', 'm'],
-  mb: ['12px', '24px', '36px'],
+  p: [2, 4, 6, 8],
+  mb: ['6px', '12px', '24px', '36px'],
 
   '&:hover': {
-    bgc: '[darken(green, 10)]'
+    bgc: 'primaryDark'
   }
 })
 
-const Title = comp.h1({
-  ff: 'title',
-  fs: ['1rem', '1.25rem', '3.6em'],
-  fw: 'bold',
-  c: 'green'
+export const Input = comp.input({
+  bgc: 'white',
+  p: 4,
+  bd: 'main',
+  bdc: 'primary',
+
+  '&:focus': {
+    bdc: 'primaryDark',
+  }
 })
 ```
 
-Use functions when needed:
+Use functions when interacting with props:
 
 ```tsx
 import { comp } from 'csscomp'
 
-const Checkbox = comp.input(({ theme, checked }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  width: '2rem',
-  height: '2rem',
-  border: 'main',
-  borderColor: 'green',
+export const Spacer = comp.div<{ gutter?: number; direction?: 'column' | 'row' }>(
+  ({ gutter = 4, direction = 'column' }) => ({
+    d: 'flex',
+    fxd: direction,
 
-  '&:after': {
-    content: '""',
-    display: checked ? 'block' : 'none',
-    width: '80%',
-    height: '80%',
-    bgc: 'green'
-  }
+    '> * + *': {
+      ...(direction === 'row' ? {
+        ml: gutter
+      } : {
+        mt: gutter
+      })
+    }
+  })
+)
+
+export const Checkbox = comp.div<{ checked?: boolean }>(
+  ({ checked }) => ({
+    pos: 'relative',
+    d: 'flex',
+    ai: 'center',
+    jc: 'center',
+    w: '1rem',
+    h: '1rem',
+    bd: 'main',
+    bdc: 'primary',
+    bdrs: '100%',
+    cur: 'pointer',
+
+    '&:after': {
+      cont: "''",
+      pos: 'absolute',
+      w: '50%',
+      h: '50%',
+      bgc: checked ? 'primary' : 'transparent',
+      bdrs: '100%'
+    }
+  })
+)
+```
+
+Use functions when you need to construct a value with the theme that isn't resolved automatically yet:
+
+```tsx
+import { comp } from 'csscomp'
+
+export const Button = comp.button(({ theme }) => ({
+  bgi: `radial-gradient(
+    ${theme.colors.primaryLight} 25%,
+    ${theme.colors.primaryDark} 100%
+  )`,
+  bs: `0 0 10px 0 ${theme.colors.grey['98']}`,
 }))
 ```
 
-**Note:** There is currently only support for style objects.
 ## Using Components
 
-Components are exposed with a `css` prop for inline styling, you can use this prop to override styling in the same way as you define your components. Besides this they also have an `as` prop, that allows you to render your component as any type of element.
-Here is an example of these two properties in action.
+Components are exposed with a `css` prop for inline styling, this prop works the same way as you define your components. You can also change the element type of any component with the `as` prop.
+
+Here is an example of a register form component built with the components defined in the previous section.
 
 ```tsx
-import { comp } from 'csscomp'
-import { Title, Button } from './components'
+import { Box, Container, Spacer, Checkbox, Input, Button } from './components'
 
-const Box = comp.div()
+export const Register = () => {
+  const [registerData, setRegisterData] = useState({})
+  
+  const updateRegisterData = (event) => {
+    setRegisterData({
+      ...registerData,
+      [event.target.name]: event.target.value
+    })
+  }
 
-const App = () => {
+  const register = () => {
+    // TODO: submit form
+  }
+
   return (
-    <CSSProvider>
-      <Box css={{ d: 'flex', jc: 'center', w: '100%', h: '100%', px: ['s', 'm'] }}>
-        <Box css={{ w: '100%', maw: 'container' }}>
-          <Box css={{ '> * + *': { mt: 's' }, mb: 'm' }}>
-            <Box as="img" src="/assets/logo.svg" css={{ path: { fill: 'green' } }} />
-            <Title css={{ td: 'underline' }}>Welcome</Title>
-            <Title as="h2">To my Application</Title>
-          </Box>
-          <Button css={{ d: 'flex', w: '100%', ttf: 'uppercase' }}>Log In</Button>
-        </Box>
-      </Box>
-    </CSSProvider>
+    <Container
+      as='form'
+      onSubmit={register}
+      css={{ bgc: 'white', p: 8, bdrs: 4 }}
+    >
+      <Spacer css={{ '> * + *': { bdt: 'main', bdc: 'grey.50' } }}>
+        <Spacer gutter={2}>
+          <p>Username</p>
+          <Input type='text' name='username' onChange={updateRegisterData} />
+        </Spacer>
+        <Spacer gutter={2}>
+          <p>Email</p>
+          <Input type='text' name='email' onChange={updateRegisterData} />
+        </Spacer>
+        <Spacer gutter={2}>
+          <p>Password</p>
+          <Input type='password' name='password' onChange={updateRegisterData} />
+        </Spacer>
+        <Spacer
+          as='label'
+          gutter={2}
+          direction='row'
+          css={{ d: 'flex', ai: 'center', jc: 'flex-end', cur: 'pointer' }}
+        >
+          <Box
+            as='input'
+            type='checkbox'
+            name='stayUpdated'
+            onChange={updateRegisterData}
+            css={{ d: 'none' }}
+          />
+          <Checkbox checked={new Boolean(formData.stayUpdated)} />
+          <p><small>Stay updated</small></p>
+        </Spacer>
+        <Button type='submit'>Submit</Button>
+      </Spacer>
+    </Container>
   )
 }
 ```
 ## Extending components
 
-Components are extendable, just wrap an existing component in the `comp` constructor and use the return function to add more styling to the extension.
+Components are extendable, just wrap an existing component in the `comp` constructor and use the return function to add more styling to the extended component.
 
 ```tsx
 import { comp } from 'csscomp'
+import { Container, Button } from './components'
 
-export const Button = comp.button({
-  bgc: 'green',
-  c: 'white',
-
-  '&:hover': {
-    bgc: 'greenDark'
-  }
+export const ContainerWide = comp(Container)({
+  maw: '1200px'
 })
+
+export const ButtonCta = comp(Button)(({ theme }) => ({
+  fs: '2em',
+  fw: 'bold',
+  ttf: 'uppercase',
+  p: ['12px', '24px', '36px', '48px'],
+  bgc: 'secondary',
+  bd: 'thick',
+  bdc: 'secondaryLight',
+}))
 
 export const ButtonOutline = comp(Button)({
   bgc: 'transparent',
-  c: 'green',
+  c: 'primary',
   bd: 'main',
-  bdc: 'green',
+  bdc: 'primary',
 
   '&:hover': {
     bgc: 'transparent'
@@ -224,20 +317,22 @@ You can create global stylesheet components with the `css` constructor. Which ha
 import { CSSProvider, css } from 'csscomp'
 import { Theme } from './theme'
 
-export const RootStyle = css(({ rootFontSizes }) => ({
-  '*': {
-    boxSizing: 'border-box'
-  },
+export const RootStyle = css<{ rootFontSizes: string[] }>(
+  ({ rootFontSizes }) => ({
+    '*': {
+      boxs: 'border-box'
+    },
 
-  ':root': {
-    minHeight: '100%',
-    backgroundColor: 'background',
-    fontFamily: 'base',
-    fontSize: rootFontSizes || '16px',
-    '-webkit-font-smoothing': 'antialiased',
-    '-moz-osx-font-smoothing': 'grayscale',
-  }
-}))
+    ':root': {
+      ff: 'base',
+      fs: rootFontSizes || '16px',
+      bgc: 'black',
+      scrollBehavior: 'smooth',
+      '-webkit-font-smoothing': 'antialiased',
+      '-moz-osx-font-smoothing': 'grayscale',
+    }
+  })
+)
 
 const App = () => {
   return (
@@ -256,18 +351,18 @@ You can create `keyframes` definitions to use in animations. The keyframes helpe
 import { comp, keyframes } from 'csscomp'
 
 const Spin = keyframes({
-  '0%': { transform: 'rotate(0deg)' },
-  '100%': { transform: 'rotate(360deg)' }
+  '0%': { tf: 'rotate(0deg)' },
+  '100%': { tf: 'rotate(360deg)' }
 })
 
 export const Spinner = comp.div({
-  display: 'inline-block',
-  width: '5rem',
-  height: '5rem',
-  border: '.5rem solid',
-  borderColor: 'green',
-  borderBottomColor: 'transparent',
-  borderRadius: '100%',
-  animation: `${Spin} 1s linear infinite`,
+  d: 'inline-block',
+  w: '5rem',
+  h: '5rem',
+  b: '.5rem solid',
+  bdc: 'primary',
+  bdbc: 'transparent',
+  bdr: '100%',
+  anim: `${Spin} 1s linear infinite`,
 })
 ```

@@ -1,15 +1,11 @@
 import { comp } from "@/core"
 
-export const Spacer = comp.div<{ size: number }>(({ size = 4, css }) => ({
-  d: 'inline-flex',
-  fxd: 'column',
-  w: '100%',
+export const Spacer = comp.div<{ gutter: number, direction?: 'column' | 'row' }>(({ gutter = 4, direction = 'column' }) => ({
+  d: 'flex',
+  fxd: direction,
+  ...(direction === 'row' ? { ai: 'center' } : { jc: 'center' }),
 
   '> * + *': {
-    ...(css?.flexDirection === 'row' ? {
-      ml: size
-    }: {
-      mt: size
-    })
+    ...(direction === 'row' ? { ml: gutter } : { mt: gutter  })
   }
 }))
