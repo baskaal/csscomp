@@ -4,7 +4,6 @@ import { SCode } from './Code.styled'
 import { CodeTheme } from './Code.theme'
 
 type CodeProps = PropsWithChildren & {
-  content?: string;
   lang?: string
   inline?: boolean
 }

@@ -1,7 +1,7 @@
 import { comp } from "@/core"
 
 
-export const Row = comp.div<{ gutter: string }>(({ theme, css, gutter = 'm' }) => ({
+export const Row = comp.div<{ gutter: string }>(({ theme, css, gutter = 4 }) => ({
   d: 'flex',
   fxd: 'row',
   fxw: css.flexWrap || 'wrap',

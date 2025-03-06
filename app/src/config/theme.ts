@@ -1,8 +1,6 @@
 import { CssTheme } from "@/core";
 
 export const Theme: CssTheme = {
-  fonts: {
-    logo: "'Bebas Neue', sans-serif"
-  },
-  breakpoints: ['480px', '768px', '1024px', '1440px']
+  fonts: { logo: "'Bebas Neue', sans-serif" },
+  sizes: { sidebar: '280px' }
 }

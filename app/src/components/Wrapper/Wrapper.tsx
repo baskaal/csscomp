@@ -6,26 +6,13 @@ import { Box } from '../'
 export const Wrapper: FC<PropsWithChildren> = ({ children }) => {
   const { pathname } = useLocation()
   const isHomepage = pathname === '/'
-  const sidebarWidth = 280
 
-  return isHomepage
-    ? children
-    : (
-      <>
-        <Sidebar css={{ width: sidebarWidth }} />
-        <Box
-          css={{
-            d: 'flex',
-            jc: 'center',
-            w: '100%',
-            h: '100%',
-            ml: [0, null, null, sidebarWidth],
-            p: ['l', 'xl', 'xxl', 'xxxl'],
-            of: 'hidden'
-          }}
-        >
-          { children }
-        </Box>
-      </>
-    )
+  return isHomepage ? children : (
+    <>
+      <Sidebar css={{ width: 'sidebar' }} />
+      <Box css={({ theme }) => ({ d: 'flex', jc: 'center', w: '100%', h: '100%', ml: [0, null, null, theme.sizes.sidebar], px: [5, null, null, 8], of: 'hidden' })} >
+        { children }
+      </Box>
+    </>
+  )
 }

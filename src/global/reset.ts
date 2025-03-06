@@ -42,6 +42,8 @@ export const ResetStyle = css(({ main = true, text = true, forms = true, other =
 
   ...(text && {
     ':where(a)': {
+      'color': 'inherit',
+      'text-decoration': 'none',
       'background-color': 'transparent',
     },
     
@@ -183,6 +185,7 @@ export const ResetStyle = css(({ main = true, text = true, forms = true, other =
   
     ':where(svg):not(:root)': {
       'overflow': 'hidden',
+      'display': 'block'
     },
   
     ':where(details)': {

@@ -4,7 +4,7 @@ export const SSection = comp.div({
   display: 'flex',
   flexDirection: 'column',
   width: '100%',
-  pt: '7rem',
+  pt: '10rem',
   lineHeight: 1.75
 })
 
@@ -17,12 +17,11 @@ export const SSectionBody = comp.div({
       pos: 'relative',
       pl: '1rem',
   
-      '&:before': {
+      '&:after': {
         content: '""',
         pos: 'absolute',
-        d: 'inline-block',
-        t: '.75rem',
         l: 0,
+        t: '.75rem',
         w: '.36rem',
         h: '.36rem',
         m: 'auto',
@@ -32,11 +31,11 @@ export const SSectionBody = comp.div({
     },
 
     '> * + *': {
-      marginTop: 'm'
+      mt: 2
     }
   },
 
   '> * + *': {
-    marginTop: 'xl'
+    mt: 8
   }
 })

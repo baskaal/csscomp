@@ -2,7 +2,7 @@ import { comp } from '@/core'
 
 export const SCode = comp.div(({ inline }) => ({
   ff: 'code',
-  fs: '.75em',
+  fs: '.8em',
   fw: 500,
   bgc: 'grey.90',
   bdrs: '.25rem',

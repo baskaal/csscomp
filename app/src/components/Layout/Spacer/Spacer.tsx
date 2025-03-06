@@ -1,7 +1,7 @@
 import { comp } from "@/core"
 
-export const Spacer = comp.div<{ size: string }>(({ size = 'm', css }) => ({
-  d: 'flex',
+export const Spacer = comp.div<{ size: number }>(({ size = 4, css }) => ({
+  d: 'inline-flex',
   fxd: 'column',
   w: '100%',
 

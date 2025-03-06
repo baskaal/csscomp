@@ -1,25 +1,21 @@
 import { NavLink } from 'react-router-dom'
-import { Logo, Container, Spacer, Title, Button } from '../../components'
+import { Logo, Container, Spacer, Button, Code } from '../../components'
 import { SHome } from './Home.styled'
 
 export const HomeView = () => {
   return (
     <SHome>
-      <Container css={{ jc: 'center', maw: 'auto', px: 'm' }}>
-        <Spacer size="xxxl">
-          <Spacer size="xs" css={{ ai: 'center' }}>
+      <Container css={{ jc: 'center', maw: 'auto', px: 2 }}>
+        <Spacer size={10} css={{ ai: 'center' }}>
+          <Spacer size={2} css={{ ai: 'center' }}>
             <Logo />
-            <Spacer size="xs" css={{ ta: 'center' }}>
-              <Title as="h5">
-                custom CSS-in-JS framework
-              </Title>
-            </Spacer>
+            <p><strong>custom CSS-in-JS framework</strong></p>
           </Spacer>
-          <Spacer css={{ ai: 'center' }}>
-            <NavLink to="/docs">
-              <Button>Docs</Button>
-            </NavLink>
-          </Spacer>
+          <NavLink to="/docs">
+            <Button>
+              <Code css={{ fs: '1em' }}>{'<Docs />'}</Code>
+            </Button>
+          </NavLink>
         </Spacer>
       </Container>
     </SHome>

@@ -9,13 +9,8 @@ const TitleSizes = {
   h6: '1em'
 }
 
-type TitleProps = {
-  as: keyof typeof TitleSizes;
-}
-
-export const Title = comp.h1<TitleProps>(({ as = 'h1' }) => ({
+export const Title = comp.h1<{ as: keyof typeof TitleSizes }>(({ as = 'h1' }) => ({
   fs: TitleSizes[as],
   ff: 'title',
-  fw: 'bold',
-  lh: 1.6
+  fw: 'bold'
 }))

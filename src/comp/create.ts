@@ -5,7 +5,7 @@ import { inject } from "../inject"
 import { transform } from "../transform"
 import { CssStyleDef, CssStyleDefs } from "../types"
 
-export type CssCompCreate = <Props>(styles: CssStyleDefs, tag: string) => FC<PropsWithChildren & { css?: CssStyleDef<Props> }>
+export type CssCompCreate = <Props>(styles: CssStyleDefs, tag: string) => FC<PropsWithChildren & { css?: CssStyleDef<Props> } & Props>
 
 export const create: CssCompCreate = (styles, tag) => {
   return forwardRef((props, ref) => {

@@ -10,7 +10,7 @@ export const RootStyle = css<{ rootFontSizes: string[] }>(({ rootFontSizes }) =>
     backgroundColor: 'white',
     fontSize: rootFontSizes || '16px',
     scrollBehavior: 'smooth',
-    MozOsxFontSmoothing: 'grayscale',
-    WebkitFontSmoothing: 'antialiased',
+    '-webkit-font-smoothing': 'antialiased',
+    '-moz-osx-font-smoothing': 'grayscale',
   }
 }))

@@ -3,7 +3,7 @@ import { mutateValue } from '../mutations/mutate'
 import { SHORTHANDS, VALUES } from '../constants'
 import type { CssStyleDef, CssInternalTheme, CssStyleObject } from '..'
 
-type CssParse = (style: CssStyleDef<unknown>, props?: { theme: CssInternalTheme }) => CssStyleObject
+type CssParse = <Props>(style: CssStyleDef<Props>, props?: { theme: CssInternalTheme }) => CssStyleObject
 
 export const parse: CssParse = (style, props) => {
   return Object.entries(style).reduce((acc, [prop, val]) => {

@@ -34,7 +34,7 @@ export const Section: FC<SectionProps> = ({ children, title, index, ...props }) 
   return (
     <SSection {...props} ref={sectionRef}>
       {title && (
-        <Title css={{ mb: 'm' }} id={kebabCase(title)}>
+        <Title css={{ mb: 2 }} id={kebabCase(title)}>
           { title }
         </Title>
       )}
