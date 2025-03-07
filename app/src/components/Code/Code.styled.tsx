@@ -63,9 +63,11 @@ export const SCodeShortcutsToggle = comp.div({
   bdtrrs: 4,
   cur: 'pointer',
 
-  '&:hover': {
-    'span:after': {
-      bgc: '[rgba(primary, .5)]',
+  '@media (hover: hover)': {
+    '&:hover': {
+      'span:after': {
+        bgc: '[rgba(primary, .5)]',
+      }
     }
   }
 })

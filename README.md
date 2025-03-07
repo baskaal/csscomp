@@ -125,29 +125,38 @@ export const Box = comp.div({})
 
 export const Container = comp.div({
   d: 'flex',
-  fxd: 'column',
   w: '100%',
-  maw: '800px'
+  maw: ['800px', '1000px', '1200px', '1400px'],
+  px: 6,
+})
+
+export const Section = comp.div({
+  d: 'flex',
+  bgc: 'white',
+  py: [4, 8, 12, 16],
 })
 
 export const Button = comp.button({
   bgc: 'primary',
   c: 'white',
-  p: [2, 4, 6, 8],
-  mb: ['6px', '12px', '24px', '36px'],
+  p: 4,
+  cur: 'pointer',
+  trs: 'all .4s ease',
 
   '&:hover': {
-    bgc: 'primaryDark'
+    bgc: 'primaryDark',
   }
 })
 
 export const Input = comp.input({
   bgc: 'white',
-  p: 4,
   bd: 'main',
   bdc: 'primary',
+  px: 5,
+  py: 2,
 
   '&:focus': {
+    bd: 'thick',
     bdc: 'primaryDark',
   }
 })
@@ -162,12 +171,18 @@ export const Spacer = comp.div<{ gutter?: number; direction?: 'column' | 'row' }
   ({ gutter = 4, direction = 'column' }) => ({
     d: 'flex',
     fxd: direction,
+  
+    ...(direction === 'column' ? {
+      jc: 'center'
+    } : {
+      ai: 'center'
+    }),
 
     '> * + *': {
-      ...(direction === 'row' ? {
-        ml: gutter
-      } : {
+      ...(direction === 'column' ? {
         mt: gutter
+      } : {
+        ml: gutter
       })
     }
   })
@@ -179,8 +194,7 @@ export const Checkbox = comp.div<{ checked?: boolean }>(
     d: 'flex',
     ai: 'center',
     jc: 'center',
-    w: '1rem',
-    h: '1rem',
+    size: '1rem',
     bd: 'main',
     bdc: 'primary',
     bdrs: '100%',
@@ -189,8 +203,7 @@ export const Checkbox = comp.div<{ checked?: boolean }>(
     '&:after': {
       cont: "''",
       pos: 'absolute',
-      w: '50%',
-      h: '50%',
+      size: '50%',
       bgc: checked ? 'primary' : 'transparent',
       bdrs: '100%'
     }
@@ -201,14 +214,17 @@ export const Checkbox = comp.div<{ checked?: boolean }>(
 Use functions when you need to construct a value with the theme that isn't resolved automatically yet:
 
 ```tsx
-import { comp } from 'csscomp'
+import { comp, darken } from 'csscomp'
 
-export const Button = comp.button(({ theme }) => ({
+export const ButtonCta = comp.button(({ theme }) => ({
   bgi: `radial-gradient(
-    ${theme.colors.primaryLight} 25%,
-    ${theme.colors.primaryDark} 100%
+    ${darken(theme.colors.primary, 5)} 25%,
+    ${darken(theme.colors.primary, 10)} 100%
   )`,
-  bs: `0 0 10px 0 ${theme.colors.grey['98']}`,
+  bs: `0 0 10px 0 ${theme.colors.grey[88]}`,
+  c: 'white',
+  p: 5,
+  cur: 'pointer',
 }))
 ```
 
@@ -219,6 +235,7 @@ Components are exposed with a `css` prop for inline styling, this prop works the
 Here is an example of a register form component built with the components defined in the previous section.
 
 ```tsx
+import { useState } from 'react'
 import { Box, Container, Spacer, Checkbox, Input, Button } from './components'
 
 export const Register = () => {
@@ -239,9 +256,19 @@ export const Register = () => {
     <Container
       as='form'
       onSubmit={register}
-      css={{ bgc: 'white', p: 8, bdrs: 4 }}
+      css={{
+        bgc: 'white',
+        bdrs: 4,
+      }}
     >
-      <Spacer css={{ '> * + *': { bdt: 'main', bdc: 'grey.50' } }}>
+      <Spacer css={{
+        py: 4,
+
+        '> * + *': {
+          bdt: 'main',
+          bdc: 'grey.25',
+        }}}
+      >
         <Spacer gutter={2}>
           <p>Username</p>
           <Input type='text' name='username' onChange={updateRegisterData} />
@@ -258,14 +285,21 @@ export const Register = () => {
           as='label'
           gutter={2}
           direction='row'
-          css={{ d: 'flex', ai: 'center', jc: 'flex-end', cur: 'pointer' }}
+          css={{
+            d: 'flex',
+            ai: 'center',
+            jc: 'flex-end',
+            cur: 'pointer'
+          }}
         >
           <Box
             as='input'
             type='checkbox'
             name='stayUpdated'
             onChange={updateRegisterData}
-            css={{ d: 'none' }}
+            css={{
+              d: 'none'
+            }}
           />
           <Checkbox checked={new Boolean(formData.stayUpdated)} />
           <p><small>Stay updated</small></p>
@@ -282,10 +316,21 @@ Components are extendable, just wrap an existing component in the `comp` constru
 
 ```tsx
 import { comp } from 'csscomp'
-import { Container, Button } from './components'
+import { Section, Button, Checkbox } from './components'
 
-export const ContainerWide = comp(Container)({
-  maw: '1200px'
+export const SectionHighlight = comp(Section)({
+  bgc: 'primary',
+  c: 'white',
+  jc: 'center',
+  py: [8, 16, 24, 32],
+})
+
+export const ButtonSecondary = comp(Button)({
+  bgc: 'secondary',
+
+  '&:hover': {
+    bgc: 'secondaryDark',
+  }
 })
 
 export const ButtonOutline = comp(Button)({
@@ -295,21 +340,18 @@ export const ButtonOutline = comp(Button)({
   bdc: 'primary',
 
   '&:hover': {
-    bgc: 'transparent'
+    bgc: 'transparent',
+    c: 'primaryDark',
+    bdc: 'primaryDark',
   }
 })
 
-export const ButtonCta = comp(Button)(({ theme }) => ({
-  p: [12, 16, 20, 24],
-  fs: ['2em', '2.5em', '3em', '3.5em'],
-  fw: 'bold',
-  ttf: 'uppercase',
-  bd: 'thick',
-  bdc: 'primary',
-  bgi: `radial-gradient(
-    ${theme.colors.primaryLight} 25%,
-    ${theme.colors.primaryDark} 100%
-  )`,
+export const CheckboxSecondary = comp(Checkbox)(({ checked }) => ({
+  bdc: 'secondary',
+
+  '&:after': {
+    bgc: checked ? 'secondary' : 'transparent',
+  }
 }))
 ```
 ## Global styling
@@ -359,10 +401,8 @@ const Spin = keyframes({
 })
 
 export const Spinner = comp.div({
-  d: 'inline-block',
-  w: '5rem',
-  h: '5rem',
-  b: '.5rem solid',
+  size: '5rem',
+  bd: '.5rem solid',
   bdc: 'primary',
   bdbc: 'transparent',
   bdr: '100%',

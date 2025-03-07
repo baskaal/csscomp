@@ -11,19 +11,35 @@ type CodeProps = PropsWithChildren & {
   inline?: boolean
 }
 
+const replaceShorthands = (code: string) => {
+  return sortBy(Object.entries(SHORTHANDS), ([key]) => key.length).reverse()
+    .reduce((acc, [shortProp, regProps]) => {
+      if (regProps.length === 1) return acc.replaceAll(` ${shortProp}:`, ` ${regProps[0]};:`)
+
+      const lineSplitRegex = new RegExp(String.raw`(.+${shortProp}:.+)`, "g");
+      const strings: string[] = acc?.split(lineSplitRegex)
+
+      if (strings.length === 1) return acc.replaceAll(` ${shortProp}:`, ` ${regProps[0]};:`)
+
+      return strings.map((string) => {
+        if (!string.includes(`${shortProp}:`)) { return string }
+
+        return regProps.map((regProp) => string.replace(`${shortProp}:`, `${regProp};:`)).join('\n')
+      }).join('')
+    }, String(code))
+    .replaceAll(';:', ':')
+}
+
 export const Code: FC<CodeProps> = ({ children, lang = 'tsx', ...props }) => {
   const language = children?.props?.className.split('-')[1] || lang
   const code = children?.props?.children || children || ''
-  // TODO: fix case where shorthand targets multiple properties
-  const formattedCode = sortBy(Object.entries(SHORTHANDS), ([key]) => key.length).reverse()
-    .reduce((acc, [shortProp, regProps]) => acc.replaceAll(` ${shortProp}:`, ` ${regProps[0]};:`), code)
-    .replaceAll(';:', ':')
-  const containsShorthands = !props.inline && ['comp.', 'comp(', 'css(', 'css<', 'css={{'].some((val) => code.includes(val))
-  const [shorthands, setShorthands] = useState(containsShorthands)
+  const formattedCode = replaceShorthands(code)
+  const containsShorthands = ['comp.', 'comp(', 'css(', 'css<', 'css={{'].some((val) => code.includes(val))
+  const [showShorthands, setShowShorthands] = useState(true)
 
   return (
     <SCode {...props}>
-      <Highlight language={language} code={shorthands ? formattedCode : code} theme={CodeTheme}>
+      <Highlight language={language} code={props.inline ? code : showShorthands ? code : formattedCode} theme={CodeTheme}>
         {({ style, tokens, getLineProps, getTokenProps }) => (
           <pre style={style}>
             { tokens.map((line, i) => (
@@ -34,10 +50,10 @@ export const Code: FC<CodeProps> = ({ children, lang = 'tsx', ...props }) => {
           </pre>
         )}
       </Highlight>
-      { containsShorthands && (
-        <SCodeShortcutsToggle as="label" onClick={() => setShorthands(!shorthands)}>
+      { !props.inline && containsShorthands && (
+        <SCodeShortcutsToggle as="label" onClick={() => setShowShorthands(!showShorthands)}>
           <Spacer direction='row' gutter={2}>
-            <SCodeShortcutsCheckbox checked={shorthands}  />
+            <SCodeShortcutsCheckbox checked={showShorthands}  />
             <small>Shorthands</small>
           </Spacer>
         </SCodeShortcutsToggle>

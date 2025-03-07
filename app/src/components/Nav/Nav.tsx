@@ -34,7 +34,7 @@ export const Nav: FC<NavProps> = ({ items }) => {
           p: 4,
           c: pathname === item.path ? 'primary' : 'inherit',
           bdb: 'main',
-          bdc: 'grey.87',
+          bdc: 'grey.80',
           us: 'none',
         }}
       >

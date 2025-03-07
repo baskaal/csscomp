@@ -4,10 +4,21 @@ Components are extendable, just wrap an existing component in the `comp` constru
 
 ```tsx
 import { comp } from 'csscomp'
-import { Container, Button } from './components'
+import { Section, Button, Checkbox } from './components'
 
-export const ContainerWide = comp(Container)({
-  maw: '1200px'
+export const SectionHighlight = comp(Section)({
+  bgc: 'primary',
+  c: 'white',
+  jc: 'center',
+  py: [8, 16, 24, 32],
+})
+
+export const ButtonSecondary = comp(Button)({
+  bgc: 'secondary',
+
+  '&:hover': {
+    bgc: 'secondaryDark',
+  }
 })
 
 export const ButtonOutline = comp(Button)({
@@ -17,20 +28,17 @@ export const ButtonOutline = comp(Button)({
   bdc: 'primary',
 
   '&:hover': {
-    bgc: 'transparent'
+    bgc: 'transparent',
+    c: 'primaryDark',
+    bdc: 'primaryDark',
   }
 })
 
-export const ButtonCta = comp(Button)(({ theme }) => ({
-  p: [12, 16, 20, 24],
-  fs: ['2em', '2.5em', '3em', '3.5em'],
-  fw: 'bold',
-  ttf: 'uppercase',
-  bd: 'thick',
-  bdc: 'primary',
-  bgi: `radial-gradient(
-    ${theme.colors.primaryLight} 25%,
-    ${theme.colors.primaryDark} 100%
-  )`,
+export const CheckboxSecondary = comp(Checkbox)(({ checked }) => ({
+  bdc: 'secondary',
+
+  '&:after': {
+    bgc: checked ? 'secondary' : 'transparent',
+  }
 }))
 ```

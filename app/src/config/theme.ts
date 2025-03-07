@@ -15,7 +15,7 @@ export const Theme: CssTheme = {
     secondary: desaturate('plum', 5),
     secondaryLight: desaturate(lighten('plum', 10), 5),
     secondaryDark: desaturate(darken('plum', 10), 20),
-    sidebar: colors.grey['90']
+    sidebar: colors.grey[90]
   },
   sizes: { sidebar: '280px' }
 }
