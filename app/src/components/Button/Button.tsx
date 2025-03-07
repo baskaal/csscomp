@@ -10,10 +10,7 @@ export const Button = comp.button(({ theme }) => ({
   bdrs: 4,
   cur: 'pointer',
   us: 'none',
-
-  '*': {
-    trs: 'all .4s ease',
-  },
+  trs: 'all .4s ease',
   
   '@media (hover: hover)': {
     '&:not(:hover)': {

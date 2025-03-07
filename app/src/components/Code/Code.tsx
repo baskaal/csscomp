@@ -1,10 +1,10 @@
 import { FC, PropsWithChildren, useState } from 'react'
-import { Prism } from 'react-syntax-highlighter'
+import { Highlight } from 'prism-react-renderer'
 import { sortBy } from 'lodash'
 import { SHORTHANDS } from '@/core'
 import { SCode, SCodeShortcutsCheckbox, SCodeShortcutsToggle } from './Code.styled'
 import { CodeTheme } from './Code.theme'
-import { Box, Spacer } from '../Layout'
+import { Spacer } from '../Layout'
 
 type CodeProps = PropsWithChildren & {
   lang?: string
@@ -22,29 +22,26 @@ export const Code: FC<CodeProps> = ({ children, lang = 'tsx', ...props }) => {
   const [shorthands, setShorthands] = useState(containsShorthands)
 
   return (
-    <>
-      { containsShorthands ? (
-        <Box css={{ pos: 'relative' }}>
-          <SCode {...props}>
-
-            <Prism language={language} style={CodeTheme}>
-              { shorthands ? code : formattedCode }
-            </Prism>
-          </SCode>
-          <SCodeShortcutsToggle as="label" onClick={() => setShorthands(!shorthands)}>
-            <Spacer direction='row' gutter={2}>
-              <SCodeShortcutsCheckbox checked={shorthands}  />
-              <small>Shorthands</small>
-            </Spacer>
-          </SCodeShortcutsToggle>
-        </Box>
-      ) : (
-        <SCode {...props}>
-          <Prism language={language} style={CodeTheme}>
-            { code }
-          </Prism>
-        </SCode>
+    <SCode {...props}>
+      <Highlight language={language} code={shorthands ? formattedCode : code} theme={CodeTheme}>
+        {({ style, tokens, getLineProps, getTokenProps }) => (
+          <pre style={style}>
+            { tokens.map((line, i) => (
+              <div key={i} {...getLineProps({ line })}>
+                { line.map((token, key) => ((i < tokens.length - 1) || !token.empty) && <span key={key} {...getTokenProps({ token })} />) }
+              </div>
+            )) }
+          </pre>
+        )}
+      </Highlight>
+      { containsShorthands && (
+        <SCodeShortcutsToggle as="label" onClick={() => setShorthands(!shorthands)}>
+          <Spacer direction='row' gutter={2}>
+            <SCodeShortcutsCheckbox checked={shorthands}  />
+            <small>Shorthands</small>
+          </Spacer>
+        </SCodeShortcutsToggle>
       ) }
-    </>
+    </SCode>
   )
 }

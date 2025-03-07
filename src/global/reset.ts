@@ -76,6 +76,7 @@ export const ResetStyle = css(({ main = true, text = true, forms = true, other =
     ':where(button, input, optgroup, select, textarea)': {
       'border': '0',
       'line-height': 'inherit',
+      'font-size': '1em',
     },
   
     ':where(button, [type="button"], [type="reset"], [type="submit"])': {

@@ -10,16 +10,6 @@ export const ContainerWide = comp(Container)({
   maw: '1200px'
 })
 
-export const ButtonCta = comp(Button)(({ theme }) => ({
-  fs: '2em',
-  fw: 'bold',
-  ttf: 'uppercase',
-  p: ['12px', '24px', '36px', '48px'],
-  bgc: 'secondary',
-  bd: 'thick',
-  bdc: 'secondaryLight',
-}))
-
 export const ButtonOutline = comp(Button)({
   bgc: 'transparent',
   c: 'primary',
@@ -30,4 +20,17 @@ export const ButtonOutline = comp(Button)({
     bgc: 'transparent'
   }
 })
+
+export const ButtonCta = comp(Button)(({ theme }) => ({
+  p: [12, 16, 20, 24],
+  fs: ['2em', '2.5em', '3em', '3.5em'],
+  fw: 'bold',
+  ttf: 'uppercase',
+  bd: 'thick',
+  bdc: 'primary',
+  bgi: `radial-gradient(
+    ${theme.colors.primaryLight} 25%,
+    ${theme.colors.primaryDark} 100%
+  )`,
+}))
 ```

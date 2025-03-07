@@ -1,32 +1,27 @@
 import { comp } from '@/core'
 
-export const SCode = comp.div(({ theme, inline }) => ({
-  ff: 'code',
-  fs: '.8em',
-  c: 'grey.25',
+export const SCode = comp.div(({ inline }) => ({
+  pos: 'relative',
   bgc: 'grey.90',
+  c: 'grey.25',
+  fs: '.75rem',
+  fw: 500,
   lh: 1.5,
+  p: 4,
   bdrs: 4,
-  of: 'auto',
-  d: 'flex',
+  
+  pre: {
+    ff: 'code',
+    of: 'auto',
 
-  'pre, code': {
-    background: 'none !important',
+    ...(!inline && {
+      pr: '[space(32)]',
+    }),
   },
-
-  ...(!inline && {
-    p: 5,
-
-    'pre': {
-      pr: '[space(32)]'
-    },
-  }),
 
   ...(inline && {
     d: 'inline-flex',
-    px: 1,
-    py: '.1rem !important',
-    pb: '.15rem !important',
+    p: 1,
     bdrs: 2,
   })
 }))

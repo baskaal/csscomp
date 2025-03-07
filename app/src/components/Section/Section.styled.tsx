@@ -4,7 +4,7 @@ export const SSection = comp.div({
   display: 'flex',
   flexDirection: 'column',
   width: '100%',
-  pt: '10rem'
+  pt: '[space(30)]'
 })
 
 export const SSectionBody = comp.div({
