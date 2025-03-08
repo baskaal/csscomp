@@ -58,17 +58,17 @@ const Theme = {
   },
   borders: {
     main: '1px solid',
-    thick: '2px solid'
+    thick: '2px solid',
   },
   radii: {
-    1: '0.125rem',
-    2: '0.25rem',
-    3: '0.375rem',
-    4: '0.5rem',
-    5: '0.625rem',
-    6: '0.75rem',
-    7: '0.875rem',
-    8: '1rem'
+    1: '0.1rem',
+    2: '0.2rem',
+    3: '0.3rem',
+    4: '0.4rem',
+    5: '0.5rem',
+    6: '0.6rem',
+    7: '0.7rem',
+    8: '0.8rem',
   },
   durations: {
     1: '0.25s',
@@ -78,7 +78,7 @@ const Theme = {
     5: '1.25s',
     6: '1.5s',
     7: '1.75s',
-    8: '2s'
+    8: '2s',
   }
 }
 ```
@@ -197,7 +197,7 @@ export const Checkbox = comp.div<{ checked?: boolean }>(
     size: '1rem',
     bd: 'main',
     bdc: 'primary',
-    bdrs: '100%',
+    bdrs: 2,
     cur: 'pointer',
 
     '&:after': {
@@ -205,7 +205,7 @@ export const Checkbox = comp.div<{ checked?: boolean }>(
       pos: 'absolute',
       size: '50%',
       bgc: checked ? 'primary' : 'transparent',
-      bdrs: '100%'
+      bdrs: 1
     }
   })
 )
@@ -236,16 +236,19 @@ Here is an example of a register form component built with the components define
 
 ```tsx
 import { useState } from 'react'
-import { Box, Container, Spacer, Checkbox, Input, Button } from './components'
+import {
+  Box,
+  Spacer,
+  Checkbox,
+  Input,
+  Button
+} from './components'
 
 export const Register = () => {
   const [registerData, setRegisterData] = useState({})
-  
+
   const updateRegisterData = (event) => {
-    setRegisterData({
-      ...registerData,
-      [event.target.name]: event.target.value
-    })
+    setRegisterData({ ...registerData, [event.target.name]: event.target.value })
   }
 
   const register = () => {
@@ -253,10 +256,12 @@ export const Register = () => {
   }
 
   return (
-    <Container
+    <Box
       as='form'
       onSubmit={register}
       css={{
+        w: '100%',
+        maw: '640px',
         bgc: 'white',
         bdrs: 4,
       }}
@@ -306,7 +311,7 @@ export const Register = () => {
         </Spacer>
         <Button type='submit'>Submit</Button>
       </Spacer>
-    </Container>
+    </Box>
   )
 }
 ```

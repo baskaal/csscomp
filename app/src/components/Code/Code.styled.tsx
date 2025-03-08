@@ -7,16 +7,12 @@ export const SCode = comp.div(({ inline }) => ({
   fs: '.75rem',
   fw: 500,
   lh: 1.5,
-  p: 4,
+  p: 5,
   bdrs: 4,
   
   pre: {
     ff: 'code',
     of: 'auto',
-
-    ...(!inline && {
-      pr: '[space(32)]',
-    }),
   },
 
   ...(inline && {
@@ -32,20 +28,18 @@ export const SCodeShortcutsCheckbox = comp.span<{ checked?: boolean }>(
     d: 'flex',
     ai: 'center',
     jc: 'center',
-    w: '1rem',
-    h: '1rem',
+    size: '1rem',
     bd: 'main',
-    bdc: 'primary',
-    bdrs: '100%',
+    bdc: 'grey.25',
+    bdrs: 2,
     cur: 'pointer',
 
     '&:after': {
       cont: "''",
       pos: 'absolute',
-      w: '50%',
-      h: '50%',
-      bgc: checked ? 'primary' : 'transparent',
-      bdrs: '100%'
+      size: '50%',
+      bgc: checked ? 'grey.25' : 'transparent',
+      bdrs: 1
     }
   })
 )
@@ -56,17 +50,15 @@ export const SCodeShortcutsToggle = comp.div({
   pos: 'absolute',
   t: 0,
   r: 0,
-  py: 3,
-  px: 4,
-  bgc: '[rgba(grey.88, .8)]',
-  bdblrs: 4,
-  bdtrrs: 4,
+  p: 4,
+  bgc: '[rgba(grey.90, .8)]',
+  bdrs: 4,
   cur: 'pointer',
 
   '@media (hover: hover)': {
     '&:hover': {
       'span:after': {
-        bgc: '[rgba(primary, .5)]',
+        bgc: '[rgba(grey.25, .5)]',
       }
     }
   }

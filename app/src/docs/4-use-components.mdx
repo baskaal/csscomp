@@ -6,16 +6,19 @@ Here is an example of a register form component built with the components define
 
 ```tsx
 import { useState } from 'react'
-import { Box, Container, Spacer, Checkbox, Input, Button } from './components'
+import {
+  Box,
+  Spacer,
+  Checkbox,
+  Input,
+  Button
+} from './components'
 
 export const Register = () => {
   const [registerData, setRegisterData] = useState({})
-  
+
   const updateRegisterData = (event) => {
-    setRegisterData({
-      ...registerData,
-      [event.target.name]: event.target.value
-    })
+    setRegisterData({ ...registerData, [event.target.name]: event.target.value })
   }
 
   const register = () => {
@@ -23,10 +26,12 @@ export const Register = () => {
   }
 
   return (
-    <Container
+    <Box
       as='form'
       onSubmit={register}
       css={{
+        w: '100%',
+        maw: '640px',
         bgc: 'white',
         bdrs: 4,
       }}
@@ -76,7 +81,7 @@ export const Register = () => {
         </Spacer>
         <Button type='submit'>Submit</Button>
       </Spacer>
-    </Container>
+    </Box>
   )
 }
 ```

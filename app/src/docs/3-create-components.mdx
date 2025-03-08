@@ -88,7 +88,7 @@ export const Checkbox = comp.div<{ checked?: boolean }>(
     size: '1rem',
     bd: 'main',
     bdc: 'primary',
-    bdrs: '100%',
+    bdrs: 2,
     cur: 'pointer',
 
     '&:after': {
@@ -96,7 +96,7 @@ export const Checkbox = comp.div<{ checked?: boolean }>(
       pos: 'absolute',
       size: '50%',
       bgc: checked ? 'primary' : 'transparent',
-      bdrs: '100%'
+      bdrs: 1
     }
   })
 )
