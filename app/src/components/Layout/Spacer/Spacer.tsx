@@ -9,11 +9,11 @@ export const Spacer = comp.div<{ gutter: number, direction?: 'column' | 'row' }>
     ai: 'center'
   }),
 
-  '> * + *': {
+  '> :not(:last-child)': {
     ...(direction === 'column' ? {
-      mt: gutter
+      mb: gutter
     } : {
-      ml: gutter
+      mr: gutter
     })
   }
 }))

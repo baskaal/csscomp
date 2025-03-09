@@ -178,11 +178,11 @@ export const Spacer = comp.div<{ gutter?: number; direction?: 'column' | 'row' }
       ai: 'center'
     }),
 
-    '> * + *': {
+    '> :not(:last-child)': {
       ...(direction === 'column' ? {
-        mt: gutter
+        mb: gutter
       } : {
-        ml: gutter
+        mr: gutter
       })
     }
   })
@@ -256,64 +256,54 @@ export const Register = () => {
   }
 
   return (
-    <Box
+    <Spacer
       as='form'
       onSubmit={register}
       css={{
         w: '100%',
         maw: '640px',
+        p: 5,
         bgc: 'white',
         bdrs: 4,
       }}
     >
-      <Spacer css={{
-        py: 4,
-
-        '> * + *': {
-          bdt: 'main',
-          bdc: 'grey.25',
-        }}}
-      >
-        <Spacer gutter={2}>
-          <p>Username</p>
-          <Input type='text' name='username' onChange={updateRegisterData} />
-        </Spacer>
-        <Spacer gutter={2}>
-          <p>Email</p>
-          <Input type='text' name='email' onChange={updateRegisterData} />
-        </Spacer>
-        <Spacer gutter={2}>
-          <p>Password</p>
-          <Input type='password' name='password' onChange={updateRegisterData} />
-        </Spacer>
-        <Spacer
-          as='label'
-          gutter={2}
-          direction='row'
-          css={{
-            d: 'flex',
-            ai: 'center',
-            jc: 'flex-end',
-            cur: 'pointer'
-          }}
-        >
-          <Box
-            as='input'
-            type='checkbox'
-            name='stayUpdated'
-            onChange={updateRegisterData}
-            css={{
-              d: 'none'
-            }}
-          />
-          <Checkbox checked={new Boolean(formData.stayUpdated)} />
-          <p><small>Stay updated</small></p>
-        </Spacer>
-        <Button type='submit'>Submit</Button>
+      <Spacer gutter={2}>
+        <p>Username</p>
+        <Input type='text' name='username' onChange={updateRegisterData} />
       </Spacer>
-    </Box>
+      <Spacer gutter={2}>
+        <p>Email</p>
+        <Input type='text' name='email' onChange={updateRegisterData} />
+      </Spacer>
+      <Spacer gutter={2}>
+        <p>Password</p>
+        <Input type='password' name='password' onChange={updateRegisterData} />
+      </Spacer>
+      <Spacer
+        as='label'
+        gutter={2}
+        direction='row'
+        css={{
+          d: 'flex',
+          ai: 'center',
+          cur: 'pointer'
+        }}
+      >
+        <Box
+          as='input'
+          type='checkbox'
+          name='stayUpdated'
+          onChange={updateRegisterData}
+          css={{
+            d: 'none'
+          }}
+        />
+        <Checkbox checked={new Boolean(formData.stayUpdated)} />
+        <p>Stay updated</p>
+      </Spacer>
+      <Button type='submit'>Submit</Button>
+    </Spacer>
   )
-}
 ```
 ## Extending components
 

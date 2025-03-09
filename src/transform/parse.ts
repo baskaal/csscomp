@@ -24,21 +24,31 @@ export const parse: CssParse = (style, props) => {
       // for each value
       return merge({}, acc, values.reduce((acc, value, index) => {
         if (value === null || value === undefined) return acc
-        // get value from theme
-        const themeValue: string | null = themeKey && props?.theme && get(props.theme[themeKey], value)
-        // mutate value when format matches
-        const mutatedValue = /^\[([^]*?)\]$/.test(value) ? mutateValue(value, themeKey, props) : null
+        let newValue = value
+        let mediaQuery = null
+
+        if (/^\{([^]*?)\}$/.test(value)) {
+          // mutate value when format matches
+          newValue = mutateValue(value, themeKey, props) || value
+        } else if (themeKey && props?.theme) {
+          // get value from theme
+          newValue = get(props.theme[themeKey], value) || value
+        } else if ((themeKey === 'sizes' || themeKey === 'space') && typeof value === 'number') {
+          // transform number to pixel value if needed
+          newValue = `${value}px`
+        }
+
         // define media query when index !== 0
-        const mediaQuery = (!!index && !!props?.theme?.breakpoints.length && `@media (min-width: ${props.theme.breakpoints[index - 1]})`) || ''
-        // transform number to pixel value if needed
-        const pxValue = (themeKey === 'sizes' || themeKey === 'space') && typeof value === 'number' ? `${value}px` : null
+        if (!!index && !!props?.theme?.breakpoints?.[index - 1]) {
+          mediaQuery = `@media (min-width: ${props.theme.breakpoints[index - 1]})` || ''
+        }
 
         return {
           ...acc,
           // define style at root
-          ...(!mediaQuery && { [property]: themeValue ?? mutatedValue ?? pxValue ?? value }),
+          ...(!mediaQuery && { [property]: newValue }),
           // define style in media query
-          ...(mediaQuery && { [mediaQuery]: { [property]: themeValue ?? mutatedValue ?? pxValue ?? value } })
+          ...(mediaQuery && { [mediaQuery]: { [property]: newValue } })
         }
       }, {}))
     }, {}))

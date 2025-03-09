@@ -11,7 +11,7 @@ export const SSidebar = comp.div(({ isOpen }) => ({
   maw: '80%',
   bgc: 'sidebar',
   tf: [`translateX(${isOpen ? 0 : -100}%)`, undefined, undefined, 'translateX(0%)'],
-  trs: 'all .3s ease',
+  trns: 'all .3s ease',
   z: 200,
 }))
 
@@ -40,7 +40,7 @@ export const SSidebarCloser = comp.div({
   b: 0,
   l: 0,
   r: 0,
-  bg: '[rgba(black, .75)]',
+  bg: '{rgba(black, .75)}',
   cur: 'pointer',
   z: 100
 })

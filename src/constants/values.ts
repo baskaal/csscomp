@@ -69,5 +69,6 @@ export const VALUES = {
   rowGap: "space",
   zIndex: "zIndices",
   fill: "colors",
-  stroke: "color"
+  stroke: "colors",
+  '-webkit-text-fill-color': "colors"
 }

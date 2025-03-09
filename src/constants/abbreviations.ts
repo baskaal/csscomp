@@ -106,11 +106,11 @@ export const ABBREVIATIONS = {
   bdlst: ["borderLeftStyle"],
   bdrst: ["borderRightStyle"],
   bs: ["boxShadow"],
-  trs: ["transition"],
-  trsp: ["transitionProperty"],
-  trsdur: ["transitionDuration"],
-  trsdel: ["transitionDelay"],
-  trstf: ["transitionTimingFunction"],
+  trns: ["transition"],
+  trnssp: ["transitionProperty"],
+  trnssdur: ["transitionDuration"],
+  trnssdel: ["transitionDelay"],
+  trnsstf: ["transitionTimingFunction"],
   anim: ["animation"],
   animn: ["animationName"],
   animdur: ["animationDuration"],
@@ -136,4 +136,4 @@ export const ABBREVIATIONS = {
   z: ["zIndex"],
   cont: ["content"],
   boxs: ["boxSizing"]
-} as const
+}
