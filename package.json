@@ -1,6 +1,6 @@
 {
   "name": "csscomp",
-  "version": "1.9.9",
+  "version": "1.9.10",
   "keywords": [
     "react"
   ],
@@ -83,5 +83,8 @@
   },
   "engines": {
     "node": ">=18.0"
+  },
+  "dependencies": {
+    "react-jsx-parser": "^2.3.0"
   }
 }

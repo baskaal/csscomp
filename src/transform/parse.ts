@@ -1,6 +1,6 @@
 import { get, isArray, isObject, merge } from 'lodash'
 import { mutateValue } from '../mutations/mutate'
-import { SHORTHANDS, VALUES } from '../constants'
+import { ABBREVIATIONS, VALUES } from '../constants'
 import type { CssStyleDef, CssInternalTheme, CssStyleObject } from '..'
 
 type CssParse = <Props>(style: CssStyleDef<Props>, props?: { theme: CssInternalTheme }) => CssStyleObject
@@ -10,8 +10,8 @@ export const parse: CssParse = (style, props) => {
     // when value is object return recursive parse function
     if (isObject(val) && !isArray(val)) { return merge({}, acc, { [prop]: parse(val, props) }) }
 
-    // assign shorthand props and treat property as array since shorthands can target multiple
-    const properties = SHORTHANDS[prop as keyof typeof SHORTHANDS] ?? [prop]
+    // assign properties and treat property as array since abbreviations can target multiple
+    const properties = ABBREVIATIONS[prop as keyof typeof ABBREVIATIONS] ?? [prop]
 
     // treat value as array since responsive values are arrays
     const values: Array<string | null> = isArray(val) ? val : [val]

@@ -111,7 +111,7 @@ export default function App () {
 
 Create components by calling a method matching the name of the element you want to create, pass styles to it in object format, or use the callback function to interact with props. These components support some pretty cool features under the hood.
 
-- **CSS shorthand** properties are supported
+- **Property abbreviations** are supported
 - **Theme variables** are accessible by passing keys as string values
 - **Responsive styles** are defined by passing arrays of values
 - **Color manipulation** can be done by passing strings that follow a certain pattern

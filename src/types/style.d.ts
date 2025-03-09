@@ -1,13 +1,13 @@
 import type * as CSS from 'csstype'
 import { CssInternalTheme, CssTheme } from "./theme"
-import { SHORTHANDS, TAGS } from "../constants"
+import { ABBREVIATIONS, TAGS } from "../constants"
 import { CssKeyframes } from './keyframes'
 
 // Style object
-export type CssStyleObjectShorthandKeys = keyof typeof SHORTHANDS
-// export type CssStyleObjectShorthandValue<K> = CSS.Properties<typeof SHORTHANDS[K]>
+export type CssStyleObjectAbbreviationKeys = keyof typeof ABBREVIATIONS
+// export type CssStyleObjectAbbreviationValue<K> = CSS.Properties<typeof ABBREVIATIONS[K]>
 
-export type CssStyleObjectKeys = keyof CSS.Properties | CSS.Pseudos | CssStyleObjectShorthandKeys | keyof TAGS
+export type CssStyleObjectKeys = keyof CSS.Properties | CSS.Pseudos | CssStyleObjectAbbreviationKeys | keyof TAGS
 export type CssStyleObjectValues<K> = CSS.Properties[K] | CSS.Properties[K][]
 export type CssStyleObject = Partial<{ [K in CssStyleObjectKeys]: CssStyleObjectValues<K> | CssStyleObjectValues<K>[] }>
 
