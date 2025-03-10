@@ -46,12 +46,14 @@ export const parse: CssParse = (style, props) => {
         let newValue = value
         let mediaQuery = null
 
+        let themeValue = get(props?.theme[themeKey], value)
+
         if (typeof value === 'string' && /^\{([^]*?)\}$/.test(value)) {
           // mutate value when format matches
           newValue = mutateValue(value, themeKey, props)
-        } else if (themeKey && props?.theme) {
-          // get value from theme
-          newValue = get(props.theme[themeKey], value) || value
+        } else if (themeValue) {
+          // set value from theme
+          newValue = themeValue
         } else if ((themeKey === 'sizes' || themeKey === 'space') && typeof value === 'number') {
           // transform number to pixel value if needed
           newValue = `${value}px`
