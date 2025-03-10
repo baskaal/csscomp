@@ -89,7 +89,7 @@ export const SCodeEditor = comp.textarea({
   }
 })
 
-export const SCodeErr = comp.p({
+export const SCodeErr = comp.p(({ theme }) => ({
   ta: 'right',
   m: 4,
   b: 0,
@@ -99,7 +99,7 @@ export const SCodeErr = comp.p({
   ff: 'code',
   fs: '.9em',
   verticalAlign: 'middle',
-  color: desaturate(mix('red', 'coral', 40), 25),
+  color: desaturate(mix('red', theme.colors.secondary, 40), 25),
 
   '> :not(:last-child)': {
     mr: 2,
@@ -108,5 +108,5 @@ export const SCodeErr = comp.p({
   svg: {
     mt: '-.25em'
   }
-})
+}))
 

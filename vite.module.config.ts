@@ -29,11 +29,12 @@ export default defineConfig(() => ({
       fileName: (format) => `csscomp.${format}.js`
     },
     rollupOptions: {
-      external: ['react', 'react-dom'],
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
       output: {
         globals: {
           react: 'React',
           'react-dom': 'ReactDOM',
+          'react/jsx-runtime': 'ReactJsxRuntime',          
         },
         interop: 'compat'
       }
