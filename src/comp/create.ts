@@ -1,6 +1,6 @@
-import { createElement, FC, forwardRef, PropsWithChildren, useContext } from "react"
+import { createElement, FC, forwardRef, PropsWithChildren } from "react"
 import ShortUniqueId from "short-unique-id"
-import { ThemeContext } from "../provider"
+import { useCSS } from "../provider"
 import { inject } from "../inject"
 import { transform } from "../transform"
 import { CssStyleDefs } from "../types"
@@ -11,7 +11,7 @@ export type CssCompCreate = (styles: CssStyleDefs, tag: string) => FC<PropsWithC
 export const create: CssCompCreate = (styles, tag) => {
   return forwardRef((props, ref) => {
     const id = new ShortUniqueId({ length: 20, dictionary: 'alpha' }).rnd()
-    const { theme } = useContext(ThemeContext)
+    const { theme } = useCSS()
     const css = transform(styles, { ...props, theme }, id)
     inject(css)
 
