@@ -10,6 +10,7 @@ export interface CssInternalTheme {
   durations: Record<string, string | number>
   sizes: Record<string, string | number>
   breakpoints: Array<string | number>
+  [key: string]: any
 }
 
 export type CssTheme = Partial<CssInternalTheme>

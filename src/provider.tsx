@@ -5,10 +5,10 @@ import type { CssInternalTheme, CssTheme } from './types'
 
 interface ThemeContextProps {
   theme: CssInternalTheme
-  setTheme?: Dispatch<SetStateAction<CssInternalTheme & { [key: string]: any }>>
+  setTheme: Dispatch<SetStateAction<CssInternalTheme>>
 }
 
-export const CSSContext = createContext<ThemeContextProps>({ theme: DefaultTheme })
+export const CSSContext = createContext<ThemeContextProps>({ theme: DefaultTheme, setTheme: () => {} })
 
 export const CSSProvider = (props: { theme?: CssTheme } & PropsWithChildren) => {
   const initialTheme = deepmerge(DefaultTheme, props.theme || {}, { arrayMerge: (dest, target) => target })
