@@ -1,6 +1,6 @@
 {
   "name": "csscomp",
-  "version": "1.12.5",
+  "version": "1.13.0",
   "keywords": [
     "react"
   ],
@@ -30,14 +30,14 @@
   "scripts": {
     "build": "vite build",
     "build:module": "npm run concat:docs && vite build --config vite.module.config.ts",
+    "concat:docs": "npx concat-cli -f ./app/src/docs/*.mdx -o README.md",
     "dev": "vite",
     "lint": "eslint -c eslint.config.js",
     "preview": "vite preview",
     "test": "vitest --config vite.module.config.ts",
     "test:coverage": "vitest --config vite.module.config.ts --coverage",
     "test:ui": "vitest --config vite.module.config.ts --ui",
-    "test:watch": "vitest --config vite.module.config.ts --watch",
-    "concat:docs": "npx concat-cli -f ./app/src/docs/*.mdx -o README.md"
+    "test:watch": "vitest --config vite.module.config.ts --watch"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",
@@ -68,6 +68,7 @@
     "react-feather": "^2.0.10",
     "react-router": "^6.24.1",
     "react-router-dom": "^6.24.1",
+    "react-jsx-parser": "^2.3.0",
     "short-unique-id": "^5.2.0",
     "tinycolor2": "^1.6.0",
     "typescript": "^5.7.3",
@@ -78,13 +79,10 @@
     "vite-plugin-mdx": "^3.6.0"
   },
   "peerDependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react": "18 - 19",
+    "react-dom": "18 - 19"
   },
   "engines": {
     "node": ">=18.0"
-  },
-  "dependencies": {
-    "react-jsx-parser": "^2.3.0"
   }
 }
