@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { BookOpen } from 'react-feather'
 import JsxParser from 'react-jsx-parser'
 import { comp } from '@/core'
-import { Logo, Container, Spacer, Code } from '../../components'
+import { Logo, Container, Spacer, Code, Box } from '../../components'
 
 const initialCode = `css={{
   d: 'flex',
@@ -52,14 +52,14 @@ export const HomeView = () => {
   }
 
   return (
-    <Container css={{ ai: 'center', jc: 'center', maw: 'auto', py: 20, svg: { display: 'inline-block' } }}>
-      <Spacer gutter={8} css={{ ai: 'center' }}>
+    <Box css={{ d: 'flex', ai: 'center', jc: 'center', w: '100%', mih: '100%' }}>
+      <Spacer gutter={8} css={{ w: '100%', maw: '25rem', px: 5, ai: 'center', d: 'flex' }}>
         <Spacer gutter={4} css={{ ai: 'center' }}>
           <Logo />
           <p><strong>another CSS-in-JS framework</strong></p>
         </Spacer>
         <Code
-          css={{ w: '25rem', fs: '.75em' }}
+          css={{ w: '100%', fs: '.75em' }}
           err={err}
           onChange={onChange}
           onFocus={onFocus}
@@ -79,6 +79,6 @@ export const HomeView = () => {
           />
         </NavLink>
       </Spacer>
-    </Container>
+    </Box>
   )
 }
