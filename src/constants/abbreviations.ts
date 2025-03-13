@@ -1,4 +1,4 @@
-export const ABBREVIATIONS = {
+export const ABBREVIATIONS = <const> {
   d: ["display"],
   pos: ["position"],
   t: ["top"],

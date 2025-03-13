@@ -3,13 +3,13 @@ import { CssInternalTheme, CssTheme } from "./theme"
 import { ABBREVIATIONS, TAGS } from "../constants"
 import { CssKeyframes } from './keyframes'
 
-// Style object
-export type CssStyleObjectAbbreviationKeys = keyof typeof ABBREVIATIONS
-// export type CssStyleObjectAbbreviationValue<K> = CSS.Properties<typeof ABBREVIATIONS[K]>
+type RegProp = Partial<{ [K in keyof CSS.Properties]: CSS.Properties<string | number>[K] | Array<CSS.Properties<string | number>[K]> }>
+type RegHyphenProp = Partial<{ [K in keyof CSS.PropertiesHyphen]: CSS.PropertiesHyphen<string | number>[K] | Array<CSS.PropertiesHyphen<string | number>[K]> }>
+type AbbreviationProp = Partial<{ [K in keyof typeof ABBREVIATIONS]: CSS.Properties<string | number>[typeof ABBREVIATIONS[K][0]] | Array<CSS.Properties<string | number>[typeof ABBREVIATIONS[K][0]]> }>
+type TagProp = Partial<{ [TK in typeof TAGS[number]]: CssStyleObject }>
 
-export type CssStyleObjectKeys = keyof CSS.Properties | CSS.Pseudos | CssStyleObjectAbbreviationKeys | keyof TAGS
-export type CssStyleObjectValues<K> = CSS.Properties[K] | CSS.Properties[K][]
-export type CssStyleObject = Partial<{ [K in CssStyleObjectKeys]: CssStyleObjectValues<K> | CssStyleObjectValues<K>[] }>
+// Style object
+export type CssStyleObject = RegProp & RegHyphenProp & AbbreviationProp & TagProp
 
 // Style function
 export type CssStyleFunction<Props> = (props: { theme: CssInternalTheme, [key: string]: any } & Props) => CssStyleObject
