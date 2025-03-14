@@ -3,12 +3,12 @@ import { NavLink } from 'react-router-dom'
 import { BookOpen } from 'react-feather'
 import JsxParser from 'react-jsx-parser'
 import { comp } from '@/core'
-import { Logo, Container, Spacer, Code, Box } from '../../components'
+import { Logo, Spacer, Code, Box } from '../../components'
 
 const initialCode = `css={{
   d: 'flex',
   ai: 'center',
-  jc: 'center',
+  gap: '{space(2.5)}',
   p: '4 16',
   fw: 'bold',
   ttf: 'uppercase',
@@ -16,15 +16,14 @@ const initialCode = `css={{
   bgc: '{darken(primary,40)}',
   bd: '1px solid primary',
   bdrs: 4,
+  tsh: '0 0 5px {rgba(primary, .25)}',
+  bsh: '0 0 10px {rgba(primary, .25)}',
   cur: 'pointer',
   trns: 'all .4s ease',
 
-  ':not(:last-child)': {
-    mr: '{space(2.5)}'
-  },
-
   '&:hover': {
     c: '{darken(primary,40)}',
+    tsh: '0 0 5px {rgba(black, .25)}',
     bgc: 'primary',
     bdrs: '50px'
   }
@@ -53,7 +52,7 @@ export const HomeView = () => {
 
   return (
     <Box css={{ d: 'flex', ai: 'center', jc: 'center', w: '100%', mih: '100%' }}>
-      <Spacer gutter={8} css={{ w: '100%', maw: '25rem', px: 5, ai: 'center', d: 'flex' }}>
+      <Spacer gutter={8} css={{ w: '100%', maw: '27rem', px: 5, ai: 'center', d: 'flex' }}>
         <Spacer gutter={4} css={{ ai: 'center' }}>
           <Logo />
           <p><strong>another CSS-in-JS framework</strong></p>

@@ -19,7 +19,7 @@ export const parse: CssParse = (style, props) => {
     // for each property
     return merge({}, acc, properties.reduce((acc, property) => {
       // check if property type targets theme values
-      const themeKey = VALUES[property as keyof typeof VALUES] as keyof CssInternalTheme ?? null
+      const themeKeys = VALUES[property as keyof typeof VALUES] as (keyof CssInternalTheme)[] ?? []
       
       // check if property type is shorthand property
       const shorthandProps = SHORTHANDS[property as keyof typeof SHORTHANDS]
@@ -34,8 +34,9 @@ export const parse: CssParse = (style, props) => {
           // - fix string split issue for fontFamily
           return val.split(' ').map((splitValue, index) => {
             const shorthandProp = shorthandProps[index]
-            const themeKey = VALUES[shorthandProp as keyof typeof VALUES] as keyof CssInternalTheme
-            return get(props?.theme[themeKey], splitValue) || splitValue
+            const themeKeys = VALUES[shorthandProp as keyof typeof VALUES] as (keyof CssInternalTheme)[] ?? []
+            const themeValue = themeKeys.map((themeKey) => get(props?.theme[themeKey], splitValue)).find((value) => value !== undefined)
+            return themeValue || splitValue
           }).join(' ')
         })
       }
@@ -46,15 +47,16 @@ export const parse: CssParse = (style, props) => {
         let newValue = value
         let mediaQuery = null
 
-        let themeValue = get(props?.theme[themeKey], value)
+        // resolve theme value
+        let themeValue = themeKeys.map((themeKey) => get(props?.theme[themeKey], value)).find((value) => value !== undefined)
 
-        if (typeof value === 'string' && /^\{([^]*?)\}$/.test(value)) {
+        if (typeof value === 'string' && /\{([^]*?)\}/.test(value)) {
           // mutate value when format matches
-          newValue = mutateValue(value, themeKey, props)
+          newValue = mutateValue(value, themeKeys, props)
         } else if (themeValue) {
           // set value from theme
           newValue = themeValue
-        } else if ((themeKey === 'sizes' || themeKey === 'space') && typeof value === 'number') {
+        } else if (typeof value === 'number' && (themeKeys.includes('sizes') || themeKeys.includes('space'))) {
           // transform number to pixel value if needed
           newValue = `${value}px`
         }
@@ -66,10 +68,8 @@ export const parse: CssParse = (style, props) => {
 
         return {
           ...acc,
-          // define style at root
-          ...(!mediaQuery && { [property]: newValue }),
-          // define style in media query
-          ...(mediaQuery && { [mediaQuery]: { [property]: newValue } })
+          // define style in media query or at root
+          ...(mediaQuery ? { [mediaQuery]: { [property]: newValue } } : { [property]: newValue })
         }
       }, {}))
     }, {}))

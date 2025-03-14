@@ -8,6 +8,7 @@ export const SSidebar = comp.div(({ isOpen }) => ({
   t: 0,
   b: 0,
   l: 0,
+  w: 'sidebar',
   maw: '80%',
   bgc: 'sidebar',
   tf: [`translateX(${isOpen ? 0 : -100}%)`, undefined, undefined, 'translateX(0%)'],
