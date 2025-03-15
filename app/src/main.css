@@ -1,0 +1,12 @@
+.jsx-parser {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Specific styling to make app look good on personal website */
+@media (max-width: 320px) {
+  body {
+    zoom: 0.8;
+  }
+}

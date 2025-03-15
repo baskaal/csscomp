@@ -12,5 +12,5 @@ export const DefaultTheme: CssInternalTheme = {
   radii: times(8, (i) => space(i + 1, .1)).reduce((acc, val, index) => ({ ...acc, [index + 1]: val }), {}),
   durations: times(8, (i) => space(i + 1, .25, 's')).reduce((acc, val, index) => ({ ...acc, [index + 1]: val }), {}),
   sizes: {},
-  breakpoints: ['320px', '480px', '768px', '1024px', '1200px'],
+  breakpoints: ['768px', '1024px'],
 }

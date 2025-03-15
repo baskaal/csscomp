@@ -8,9 +8,11 @@ import { Logo, Spacer, Code, Box } from '../../components'
 const initialCode = `css={{
   d: 'flex',
   ai: 'center',
+  jc: 'center',
   gap: '{space(2.5)}',
+  w: ['100%', 'auto'],
   p: '4 16',
-  fw: 'bold',
+  fw: 500,
   ttf: 'uppercase',
   c: 'primary',
   bgc: '{darken(primary,40)}',
@@ -51,7 +53,7 @@ export const HomeView = () => {
   }
 
   return (
-    <Box css={{ d: 'flex', ai: 'center', jc: 'center', w: '100%', mih: '100%' }}>
+    <Box css={{ d: 'flex', ai: 'center', jc: 'center', py: 10, w: '100%', mih: '100%' }}>
       <Spacer gutter={8} css={{ w: '100%', maw: '27rem', px: 5, ai: 'center', d: 'flex' }}>
         <Spacer gutter={4} css={{ ai: 'center' }}>
           <Logo />
@@ -65,7 +67,11 @@ export const HomeView = () => {
           value={code}
         >
         </Code>
-        <NavLink to="/docs" ref={focusRef}>
+        <NavLink
+          to="/docs"
+          ref={focusRef}
+          style={{ width: '100%' }}
+        >
           <JsxParser
             onError={onErr}
             components={{ Comp, BookOpen }}

@@ -12,7 +12,7 @@ Start by creating a theme for your application and define your design system in 
 import { lighten, darken } from 'csscomp'
 
 const Theme = {
-  breakpoints: ['320px', '480px', '768px', '1024px', '1200px'],
+  breakpoints: ['768px', '1024px'],
   fonts: {
     base: '"Noto Sans", sans-serif',
     title: '"Noto Sans", sans-serif',
