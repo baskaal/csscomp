@@ -4,7 +4,6 @@ export const SHORTHANDS = {
   margin: ['marginTop', 'marginRight', 'marginBottom', 'marginLeft'],
   padding: ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'],
   background: ['backgroundColor', 'backgroundImage', 'backgroundRepeat', 'backgroundPosition', 'backgroundSize'],
-  // TODO: add borderRadius to this shorthand
   border: ['borderWidth', 'borderStyle', 'borderColor'],
   font: ['fontStyle', 'fontVariant', 'fontWeight', 'fontSize', 'lineHeight', 'fontFamily'],
   text: ['textIndent', 'textAlign', 'textTransform', 'textDecoration', 'textOverflow', 'whiteSpace', 'wordWrap', 'wordBreak', 'lineHeight', 'letterSpacing'],
