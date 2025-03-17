@@ -1,18 +1,20 @@
-import { ChangeEventHandler, FC, FocusEventHandler, MutableRefObject, PropsWithChildren, useEffect, useRef, useState } from 'react'
-import { Highlight } from 'prism-react-renderer'
 import { isArray, isObject } from 'lodash'
-import { ABBREVIATIONS } from '@/core'
-import { SCode, SCodeEditor, SCodeErr, SCodeShortcutsCheckbox, SCodeShortcutsToggle } from './Code.styled'
-import { CodeTheme } from './Code.theme'
-import { Spacer } from '../Layout'
+import { Highlight } from 'prism-react-renderer'
+import { ChangeEventHandler, FC, FocusEventHandler, MutableRefObject, PropsWithChildren, useEffect, useState } from 'react'
 import { AlertCircle } from 'react-feather'
 
+import { ABBREVIATIONS } from '@/core'
+
+import { Spacer } from '../Layout'
+import { SCode, SCodeEditor, SCodeErr, SCodeShortcutsCheckbox, SCodeShortcutsToggle } from './Code.styled'
+import { CodeTheme } from './Code.theme'
+
 type CodeProps = PropsWithChildren & {
-  lang?: string
-  inline?: boolean
-  noAbbr?: boolean
   err?: string
   focusRef?: MutableRefObject<HTMLElement>
+  inline?: boolean
+  lang?: string
+  noAbbr?: boolean
   onChange?: ChangeEventHandler<HTMLInputElement>
   onFocus?: FocusEventHandler<HTMLInputElement>
 }
@@ -23,19 +25,21 @@ const transform = (obj: any, abbr?: boolean, parentKey?: string) => {
       return { ...acc1, ...transform(value1, abbr, key1) }
     }
 
-    const props: string[] = !abbr ?
-      [Object.entries(ABBREVIATIONS)
-        .find(([key, value]) => value.includes(key1))]
-        .map(([key]) => key) :
-      ABBREVIATIONS[key1]
-    
+    const props: string[] = !abbr
+      ? [Object.entries(ABBREVIATIONS)
+          .find(([key, value]) => value.includes(key1))]
+          .map(([key]) => key)
+      : ABBREVIATIONS[key1]
+
     return props?.reduce((acc2, newProp) => ({
       ...acc2,
-      ...(parentKey ? {
-        [parentKey]: { ...acc2[parentKey], [newProp]: value1 }
-      } : {
-        [newProp]: value1,
-      })
+      ...(parentKey
+        ? {
+            [parentKey]: { ...acc2[parentKey], [newProp]: value1 }
+          }
+        : {
+            [newProp]: value1,
+          })
     }), acc1)
   }, {})
 }
@@ -59,7 +63,7 @@ export const Code: FC<CodeProps> = ({ children, lang = 'tsx', err, onFocus, ...p
   const containsAbbreviations = ['comp.', 'comp(', 'css(', 'css<', 'css={{'].some((val) => code?.includes(val))
   const [showAbbreviations, setShowAbbreviations] = useState(true)
   const [currentCode, setCurrentCode] = useState('')
-  
+
   useEffect(() => {
     setCurrentCode(code)
   }, [])
@@ -78,47 +82,47 @@ export const Code: FC<CodeProps> = ({ children, lang = 'tsx', err, onFocus, ...p
   return (
     <SCode {...props}>
       {currentCode && (
-        <Highlight language={language} code={currentCode} theme={CodeTheme}>
+        <Highlight code={currentCode} language={language} theme={CodeTheme}>
           {({ style, tokens, getLineProps, getTokenProps }) => (
             <pre style={style}>
-              { tokens.map((line, i) => (
+              {tokens.map((line, i) => (
                 <div key={i} {...getLineProps({ line })}>
-                  { line.map((token, key) => ((i < tokens.length - 1) || !token.empty) && <span key={key} {...getTokenProps({ token })} />) }
+                  {line.map((token, key) => ((i < tokens.length - 1) || !token.empty) && <span key={key} {...getTokenProps({ token })} />)}
                 </div>
               ))}
             </pre>
           )}
         </Highlight>
       )}
-      { props.onChange && (
+      {props.onChange && (
         <SCodeEditor
-          value={currentCode}
           onChange={handleOnChange}
           onFocus={onFocus}
           onKeyDown={(event) => {
-            const textArea = event.currentTarget;
+            const textArea = event.currentTarget
 
             if (event.key === 'Tab') {
-              event.preventDefault();
-              textArea.setRangeText(' '.repeat(2), textArea.selectionStart, textArea.selectionEnd, 'end');
+              event.preventDefault()
+              textArea.setRangeText(' '.repeat(2), textArea.selectionStart, textArea.selectionEnd, 'end')
             }
           }}
+          value={currentCode}
         />
       )}
-      { !!err && (
+      {!!err && (
         <SCodeErr>
-          <AlertCircle size="1em" />
-          <span>{ err }</span>
+          <AlertCircle size='1em' />
+          <span>{err}</span>
         </SCodeErr>
       )}
-      { false && !props.inline && !props.noAbbr && containsAbbreviations && !err && (
-        <SCodeShortcutsToggle as="label" onClick={toggleAbbreviations}>
+      {false && !props.inline && !props.noAbbr && containsAbbreviations && !err && (
+        <SCodeShortcutsToggle as='label' onClick={toggleAbbreviations}>
           <Spacer direction='row' gutter={2}>
-            <SCodeShortcutsCheckbox checked={showAbbreviations}  />
+            <SCodeShortcutsCheckbox checked={showAbbreviations} />
             <small>Abbreviations</small>
           </Spacer>
         </SCodeShortcutsToggle>
-      ) }
+      )}
     </SCode>
   )
 }

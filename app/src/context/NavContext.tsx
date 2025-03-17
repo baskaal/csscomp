@@ -1,21 +1,24 @@
-import { createContext, useState, useEffect, PropsWithChildren } from 'react'
+import { createContext, Dispatch, MutableRefObject, PropsWithChildren, ReactElement, useEffect, useState } from 'react'
+
 import { Section } from '../components'
-import { MdxComponents } from '../docs/mdx.config'
 import Docs from '../docs/index'
+import { MdxComponents } from '../docs/mdx.config'
 
 interface TNavContext {
-  docs: [],
-  setDocs: Function,
+  activeNavIndex: null | number,
   addDocRefToNav: Function,
+  docs: TNavDocs,
   setActiveNavItem: Function,
-  activeNavIndex: number | null,
+  setDocs: Dispatch<TNavDocs>,
 }
+
+type TNavDocs = { ref?: MutableRefObject<undefined>; section: ReactElement, title: string, }[]
 
 export const NavContext = createContext<TNavContext>({})
 
 export const NavProvider = ({ children }: PropsWithChildren) => {
-  const [docs, setDocs] = useState<any>([])
-  const [activeNavIndex, setActiveNavIndex] = useState<number | null>(null)
+  const [docs, setDocs] = useState<TNavDocs>([])
+  const [activeNavIndex, setActiveNavIndex] = useState<null | number>(null)
 
   useEffect(() => {
     setDocs(Object.entries(Docs).map(([key, Doc], index) => ({
@@ -29,7 +32,7 @@ export const NavProvider = ({ children }: PropsWithChildren) => {
     })))
   }, [])
 
-  const addDocRefToNav = (index: number, ref: any) => {
+  const addDocRefToNav = (index: number, ref: MutableRefObject<undefined>) => {
     const newDocs = [...docs]
     newDocs[index].ref = ref
     setDocs(newDocs)
@@ -49,7 +52,7 @@ export const NavProvider = ({ children }: PropsWithChildren) => {
         activeNavIndex,
       }}
     >
-      { children }
+      {children}
     </NavContext.Provider>
   )
 }

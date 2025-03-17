@@ -1,4 +1,4 @@
-import { colors, CssTheme, darken, desaturate, lighten } from "@/core";
+import { colors, CssTheme, darken, desaturate, lighten } from '@/core'
 
 export const Theme: CssTheme = {
   fonts: {

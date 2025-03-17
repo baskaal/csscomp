@@ -1,7 +1,9 @@
 import { get, isArray, isObject, merge } from 'lodash'
+
+import type { CssInternalTheme, CssStyleDef, CssStyleObject } from '..'
+
+import { ABBREVIATIONS, SHORTHANDS, VALUES } from '../constants'
 import { mutateValue } from '../mutations/mutate'
-import { ABBREVIATIONS, VALUES, SHORTHANDS } from '../constants'
-import type { CssStyleDef, CssInternalTheme, CssStyleObject } from '..'
 
 type CssParse = <Props>(style: CssStyleDef<Props>, props?: { theme: CssInternalTheme }) => CssStyleObject
 
@@ -9,18 +11,18 @@ export const parse: CssParse = (style, props) => {
   return Object.entries(style).reduce((acc, [prop, val]) => {
     // when value is object return recursive parse function
     if (isObject(val) && !isArray(val)) { return merge({}, acc, { [prop]: parse(val, props) }) }
-    
+
     // assign properties and treat property as array since abbreviations can target multiple
     const properties = ABBREVIATIONS[prop as keyof typeof ABBREVIATIONS] ?? [prop]
-    
+
     // treat value as array since responsive values are arrays
-    let values: Array<string | number | null> = isArray(val) ? val : [val]
+    let values: Array<null | number | string> = isArray(val) ? val : [val]
 
     // for each property
     return merge({}, acc, properties.reduce((acc, property) => {
       // check if property type targets theme values
       const themeKeys = VALUES[property as keyof typeof VALUES] as (keyof CssInternalTheme)[] ?? []
-      
+
       // check if property type is shorthand property
       const shorthandProps = SHORTHANDS[property as keyof typeof SHORTHANDS]
 
@@ -48,7 +50,7 @@ export const parse: CssParse = (style, props) => {
         let mediaQuery = null
 
         // resolve theme value
-        let themeValue = themeKeys.map((themeKey) => get(props?.theme[themeKey], value)).find((value) => value !== undefined)
+        const themeValue = themeKeys.map((themeKey) => get(props?.theme[themeKey], value)).find((value) => value !== undefined)
 
         if (typeof value === 'string' && /\{([^]*?)\}/.test(value)) {
           // mutate value when format matches

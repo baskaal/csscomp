@@ -1,8 +1,9 @@
 import lodash from 'lodash'
-import { parse } from './parse'
-import { CssInternalTheme, CssStyleDef, CssStyleDefs, CssStyleObject } from '..'
 
-export const merge = <Props>(styles: CssStyleDefs, props?: { theme: CssInternalTheme, css?: CssStyleDef<Props> }): CssStyleObject => {
+import { CssInternalTheme, CssStyleDef, CssStyleDefs, CssStyleObject } from '..'
+import { parse } from './parse'
+
+export const merge = <Props>(styles: CssStyleDefs, props?: { css?: CssStyleDef<Props>; theme: CssInternalTheme, }): CssStyleObject => {
   let newStyle = {}
 
   for (const style of [...styles, props?.css]) {

@@ -1,6 +1,6 @@
+import react from '@vitejs/plugin-react'
 import path, { resolve } from 'path'
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 import dts from 'vite-plugin-dts'
 
 export default defineConfig(() => ({
@@ -34,7 +34,7 @@ export default defineConfig(() => ({
         globals: {
           react: 'React',
           'react-dom': 'ReactDOM',
-          'react/jsx-runtime': 'ReactJsxRuntime',          
+          'react/jsx-runtime': 'ReactJsxRuntime',
         },
         interop: 'compat'
       }

@@ -1,6 +1,8 @@
-import { inject, transform } from './'
 import ShortUniqueId from 'short-unique-id'
+
 import type { CssKeyframes } from './types'
+
+import { inject, transform } from './'
 
 export const keyframes = (keyframes: CssKeyframes): string => {
   const id = new ShortUniqueId({ length: 20, dictionary: 'alpha' }).rnd()

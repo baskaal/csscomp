@@ -1,6 +1,9 @@
-import { css } from "../css";
+import { css } from '../css'
 
 export const ResetStyle = css({
+  p: {
+    'text-wrap': 'pretty'
+  },
   '*, *::before, *::after': {
     'box-sizing': 'border-box'
   },
@@ -13,26 +16,23 @@ export const ResetStyle = css({
     '-webkit-font-smoothing': 'antialiased'
   },
   'img, picture, video, canvas, svg': {
-    'display': 'block',
-    'overflow': 'hidden',
+    display: 'block',
+    overflow: 'hidden',
     'vertical-align': 'middle'
   },
   'input, button, textarea, select': {
-    font: 'inherit',
     border: 'none',
+    font: 'inherit',
     outline: 'none'
   },
   'p, h1, h2, h3, h4, h5, h6': {
     'overflow-wrap': 'break-word'
   },
-  'p': {
-    'text-wrap': 'pretty'
-  },
   'h1, h2, h3, h4, h5, h6': {
     'text-wrap': 'balance'
   },
   a: {
-    'text-decoration': 'none',
-    color: 'unset'
+    color: 'unset',
+    'text-decoration': 'none'
   }
 })

@@ -1,16 +1,14 @@
-import { colors } from "../theme"
-
 export interface CssInternalTheme {
-  fonts: Record<string, string>
-  fontSizes: Record<string, string | number>
-  colors: Record<string, string | CssInternalTheme['colors']>
-  space: Record<string, string | number>
-  borders: Record<string, string>
-  radii: Record<string, string | number>
-  durations: Record<string, string | number>
-  sizes: Record<string, string | number>
-  breakpoints: Array<string | number>
   [key: string]: any
+  borders: Record<string, string>
+  breakpoints: Array<number | string>
+  colors: Record<string, CssInternalTheme['colors'] | string>
+  durations: Record<string, number | string>
+  fonts: Record<string, string>
+  fontSizes: Record<string, number | string>
+  radii: Record<string, number | string>
+  sizes: Record<string, number | string>
+  space: Record<string, number | string>
 }
 
 export type CssTheme = Partial<CssInternalTheme>

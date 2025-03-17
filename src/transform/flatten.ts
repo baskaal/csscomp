@@ -1,7 +1,8 @@
-import { isArray, isObject, merge } from "lodash"
+import { isArray, isObject, merge } from 'lodash'
+
 import { CssKeyframes, CssStyleObject } from '../types'
 
-export const flatten = (style: CssStyleObject | CssKeyframes, parentKey?: string): Record<string, Record<string, string>> => {
+export const flatten = (style: CssKeyframes | CssStyleObject, parentKey?: string): Record<string, Record<string, string>> => {
   return Object.entries(style).reduce((acc, [key, value]) => {
     if (isObject(value) && !isArray(value)) {
       const isMediaQuery = key.includes('@media')

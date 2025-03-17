@@ -1,15 +1,16 @@
 import { FC, PropsWithChildren, useContext, useEffect, useRef } from 'react'
 import { useIntersectionObserver } from 'usehooks-ts'
+
 import { NavContext } from '../../context/NavContext'
-import { SSection } from './Section.styled'
 import { Box } from '../Layout'
+import { SSection } from './Section.styled'
 
 type SectionProps = PropsWithChildren & {
-  title?: string;
   index?: number;
+  title?: string;
 }
 
-export const Section: FC<SectionProps> = ({ children, title, index, ...props }) => {
+export const Section: FC<SectionProps> = ({ children, index, ...props }) => {
   const sectionRef = useRef()
   const { addDocRefToNav, setActiveNavItem } = useContext(NavContext)
   const { isIntersecting, ref } = useIntersectionObserver({
@@ -20,14 +21,14 @@ export const Section: FC<SectionProps> = ({ children, title, index, ...props }) 
   useEffect(() => {
     if (sectionRef) addDocRefToNav(index, sectionRef)
   }, [sectionRef])
-  
+
   useEffect(() => {
     if (isIntersecting) setActiveNavItem(index)
   }, [isIntersecting])
 
   return (
     <SSection {...props} ref={sectionRef}>
-      <Box ref={ref}>{ children }</Box>
+      <Box ref={ref}>{children}</Box>
     </SSection>
   )
 }

@@ -1,5 +1,4 @@
-import { comp } from "@/core"
-
+import { comp } from '@/core'
 
 export const Row = comp.div<{ gutter: string }>(({ theme, css, gutter = 4 }) => ({
   d: 'flex',

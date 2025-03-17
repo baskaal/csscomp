@@ -1,12 +1,12 @@
-import { useState, useEffect, useContext, FC, MutableRefObject, ReactNode } from 'react'
-import { useLocation } from 'react-router-dom'
+import { FC, MutableRefObject, ReactNode, useContext, useEffect, useState } from 'react'
 import { ChevronDown } from 'react-feather'
-import { NavLink } from 'react-router-dom'
-import { Box, Spacer } from '../Layout'
+import { NavLink, useLocation } from 'react-router-dom'
+
 import { NavContext } from '../../context'
+import { Box, Spacer } from '../Layout'
 
 type NavProps = {
-  items: { content: string | ReactNode; path: string; items?: { title: string, ref: MutableRefObject<HTMLElement> }[]; }[];
+  items: { content: ReactNode | string; items?: { ref: MutableRefObject<HTMLElement>; title: string, }[]; path: string; }[];
 }
 
 export const Nav: FC<NavProps> = ({ items }) => {
@@ -22,35 +22,35 @@ export const Nav: FC<NavProps> = ({ items }) => {
     setIsOpen({ ...isOpen, [key]: !isOpen[key] })
   }
 
-  return items?.map((item) => (
-    <Box>
+  return items?.map((item, index) => (
+    <Box key={index}>
       <Box
-        onClick={() => toggle(item.path)}
         css={{
           d: 'flex',
           ai: 'center',
           jc: 'space-between',
-          fw: 'bold',
           p: 4,
-          c: pathname === item.path ? 'primary' : 'inherit',
           bdb: 'main',
           bdc: 'grey.80',
+          c: pathname === item.path ? 'primary' : 'inherit',
+          fw: 'bold',
           us: 'none',
         }}
+        onClick={() => toggle(item.path)}
       >
-        <NavLink to={item.path}>{ item.content }</NavLink>
+        <NavLink to={item.path}>{item.content}</NavLink>
         {!!item.items?.length && (
-          <Box css={{ c: isOpen[item.path] ? 'primary' : null, tf: isOpen[item.path] ? 'rotate(0deg)' : 'rotate(90deg)', cur: 'pointer' }}>
+          <Box css={{ c: isOpen[item.path] ? 'primary' : null, cur: 'pointer', tf: isOpen[item.path] ? 'rotate(0deg)' : 'rotate(90deg)' }}>
             <ChevronDown size={14} />
           </Box>
         )}
       </Box>
-      
+
       {!!item.items?.length && isOpen[item.path] && (
-        <Spacer size={5} css={{ p: 5 }}>
+        <Spacer css={{ p: 5 }} size={5}>
           {item.items?.map(({ title, ref }, index: number) => (
-            <Box key={index} css={{ color: index === activeNavIndex ? 'primary' : 'inherit', cursor: 'pointer' }} onClick={() => ref.current?.scrollIntoView()}>
-              { title }
+            <Box css={{ color: index === activeNavIndex ? 'primary' : 'inherit', cursor: 'pointer' }} key={index} onClick={() => ref.current?.scrollIntoView()}>
+              {title}
             </Box>
           ))}
         </Spacer>

@@ -1,4 +1,4 @@
-import { comp } from "@/core"
+import { comp } from '@/core'
 
 export const Container = comp.div({
   d: 'flex',

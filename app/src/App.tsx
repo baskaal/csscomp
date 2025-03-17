@@ -1,9 +1,11 @@
-import { Routes, Route } from 'react-router-dom'
-import { ResetStyle, RootStyle, CSSProvider } from '@/core'
-import { NavProvider } from './context'
-import { DocsView, HomeView } from './views'
+import { Route, Routes } from 'react-router-dom'
+
+import { CSSProvider, ResetStyle, RootStyle } from '@/core'
+
 import { SApp } from './App.styled'
 import { Theme } from './config'
+import { NavProvider } from './context'
+import { DocsView, HomeView } from './views'
 
 const App = () => {
   return (
@@ -13,8 +15,8 @@ const App = () => {
           <ResetStyle />
           <RootStyle rootFontSizes={['14px', '16px']} />
           <Routes>
-            <Route path="/" element={<HomeView />} />
-            <Route path="docs" element={<DocsView />} />
+            <Route element={<HomeView />} path='/' />
+            <Route element={<DocsView />} path='docs' />
           </Routes>
         </SApp>
       </CSSProvider>

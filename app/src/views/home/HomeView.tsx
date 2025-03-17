@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react'
-import { NavLink } from 'react-router-dom'
 import { BookOpen } from 'react-feather'
 import JsxParser from 'react-jsx-parser'
+import { NavLink } from 'react-router-dom'
+
 import { comp } from '@/core'
-import { Logo, Spacer, Code, Box } from '../../components'
+
+import { Box, Code, Logo, Spacer } from '../../components'
 
 const initialCode = `css={{
   d: 'flex',
@@ -37,7 +39,7 @@ export const HomeView = () => {
   const [code, setCode] = useState(initialCode)
   const [err, setErr] = useState('')
   const focusRef = useRef<HTMLElement>()
-  
+
   const onChange = (value: string) => {
     if (typeof value !== 'string') return
     setCode(value)
@@ -53,9 +55,9 @@ export const HomeView = () => {
   }
 
   return (
-    <Box css={{ d: 'flex', ai: 'center', jc: 'center', py: 10, w: '100%', mih: '100%' }}>
-      <Spacer gutter={8} css={{ w: '100%', maw: '27rem', px: 5, ai: 'center', d: 'flex' }}>
-        <Spacer gutter={4} css={{ ai: 'center' }}>
+    <Box css={{ d: 'flex', ai: 'center', jc: 'center', w: '100%', mih: '100%', py: 10 }}>
+      <Spacer css={{ d: 'flex', ai: 'center', w: '100%', maw: '27rem', px: 5 }} gutter={8}>
+        <Spacer css={{ ai: 'center' }} gutter={4}>
           <Logo />
           <p><strong>another CSS-in-JS framework</strong></p>
         </Spacer>
@@ -65,15 +67,13 @@ export const HomeView = () => {
           onChange={onChange}
           onFocus={onFocus}
           value={code}
-        >
-        </Code>
+        />
         <NavLink
-          to="/docs"
           ref={focusRef}
           style={{ width: '100%' }}
+          to='/docs'
         >
           <JsxParser
-            onError={onErr}
             components={{ Comp, BookOpen }}
             jsx={`
               <Comp ${!err ? code : initialCode}>
@@ -81,6 +81,7 @@ export const HomeView = () => {
                 <span>Docs</span>
               </Comp>
             `}
+            onError={onErr}
           />
         </NavLink>
       </Spacer>

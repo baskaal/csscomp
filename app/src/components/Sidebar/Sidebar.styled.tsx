@@ -11,8 +11,8 @@ export const SSidebar = comp.div(({ isOpen }) => ({
   w: 'sidebar',
   maw: '80%',
   bgc: 'sidebar',
-  tf: [`translateX(${isOpen ? 0 : -100}%)`, 'translateX(0%)'],
   trns: 'all .3s ease',
+  tf: [`translateX(${isOpen ? 0 : -100}%)`, 'translateX(0%)'],
   z: 200,
 }))
 
@@ -23,11 +23,11 @@ export const SSidebarToggle = comp.button({
   jc: 'center',
   t: 0,
   l: '100%',
-  p: 4,
   m: 5,
+  p: 4,
   bgc: 'sidebar',
-  c: 'primaryDark',
   bdrs: 4,
+  c: 'primaryDark',
   cur: 'pointer',
 
   svg: {

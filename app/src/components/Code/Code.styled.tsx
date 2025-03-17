@@ -2,15 +2,15 @@ import { comp, desaturate, mix } from '@/core'
 
 export const SCode = comp.div(({ inline }) => ({
   pos: 'relative',
+  p: 5,
   bgc: 'grey.90',
+  bdrs: 4,
   c: 'grey.25',
-  ff: 'code',
   fs: '.75rem',
+  ff: 'code',
   fw: 500,
   lh: 1.5,
-  p: 5,
-  bdrs: 4,
-  
+
   pre: {
     ff: 'inherit',
     of: 'auto',
@@ -24,9 +24,9 @@ export const SCode = comp.div(({ inline }) => ({
 }))
 
 export const SCodeShortcutsToggle = comp.div({
+  pos: 'absolute',
   d: 'flex',
   ai: 'center',
-  pos: 'absolute',
   t: '2px',
   r: '2px',
   p: 4,
@@ -56,32 +56,32 @@ export const SCodeShortcutsCheckbox = comp.span<{ checked?: boolean }>(
     cur: 'pointer',
 
     '&:after': {
-      cont: "''",
       pos: 'absolute',
       size: '66%',
       bgc: checked ? 'grey.25' : 'transparent',
-      bdrs: 0
+      bdrs: 0,
+      cont: "''"
     }
   })
 )
 
 export const SCodeEditor = comp.textarea({
   pos: 'absolute',
-  ff: 'code',
   t: 0,
+  b: 0,
   l: 0,
   r: 0,
-  b: 0,
   p: 5,
+  bgc: 'transparent',
+  c: 'white',
   fs: '.75rem',
+  ff: 'code',
   fw: 500,
   lh: 1.5,
-  c: 'white',
-  bgc: 'transparent',
-  '-webkit-text-fill-color': 'transparent',
-  resize: 'none',
   of: 'hidden',
-  
+  resize: 'none',
+  '-webkit-text-fill-color': 'transparent',
+
   '&:focus': {
     bd: 'main',
     bdc: 'grey.70',
@@ -90,16 +90,16 @@ export const SCodeEditor = comp.textarea({
 })
 
 export const SCodeErr = comp.p(({ theme }) => ({
-  ta: 'right',
-  m: 4,
+  pos: 'absolute',
   b: 0,
   r: 0,
   maw: '60%',
-  pos: 'absolute',
-  ff: 'code',
-  fs: '.9em',
-  verticalAlign: 'middle',
+  m: 4,
   color: desaturate(mix('red', theme.colors.secondary, 40), 25),
+  fs: '.9em',
+  ff: 'code',
+  ta: 'right',
+  verticalAlign: 'middle',
 
   '> :not(:last-child)': {
     mr: 2,
@@ -109,4 +109,3 @@ export const SCodeErr = comp.p(({ theme }) => ({
     mt: '-.25em'
   }
 }))
-

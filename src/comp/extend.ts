@@ -1,6 +1,6 @@
-import { CssStyleDef } from ".."
-import { CssComp } from "./"
-import { create } from "./create"
+import { CssStyleDef } from '..'
+import { CssComp } from './'
+import { create } from './create'
 
 export type CssCompExtender = <Props>(baseComp: CssComp) => (style: CssStyleDef<Props>) => CssComp
 

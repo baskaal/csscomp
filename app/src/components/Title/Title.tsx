@@ -1,4 +1,4 @@
-import { comp } from "@/core"
+import { comp } from '@/core'
 
 const TitleSizes = {
   h1: '1.75em',

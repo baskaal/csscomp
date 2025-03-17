@@ -6,8 +6,8 @@ export const SHORTHANDS = {
   background: ['backgroundColor', 'backgroundImage', 'backgroundRepeat', 'backgroundPosition', 'backgroundSize'],
   border: ['borderWidth', 'borderStyle', 'borderColor'],
   font: ['fontStyle', 'fontVariant', 'fontWeight', 'fontSize', 'lineHeight', 'fontFamily'],
-  text: ['textIndent', 'textAlign', 'textTransform', 'textDecoration', 'textOverflow', 'whiteSpace', 'wordWrap', 'wordBreak', 'lineHeight', 'letterSpacing'],
-  animation: ['animationName', 'animationDuration', 'animationTimingFunction', 'animationDelay', 'animationIterationCount', 'animationDirection', 'animationFillMode', 'animationPlayState'],
   transition: ['transitionProperty', 'transitionDuration', 'transitionTimingFunction', 'transitionDelay'],
+  animation: ['animationName', 'animationDuration', 'animationTimingFunction', 'animationDelay', 'animationIterationCount', 'animationDirection', 'animationFillMode', 'animationPlayState'],
   transform: ['transform', 'transformOrigin'],
+  text: ['textIndent', 'textAlign', 'textTransform', 'textDecoration', 'textOverflow', 'whiteSpace', 'wordWrap', 'wordBreak', 'lineHeight', 'letterSpacing'],
 }

@@ -1,4 +1,5 @@
 import { colors, lighten } from '@/core'
+
 import { Theme } from '../../config'
 
 const coralLight = lighten('coral', 10)

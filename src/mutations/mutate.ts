@@ -1,5 +1,6 @@
 import { get } from 'lodash'
-import { darken, lighten, saturate, desaturate, rgba, mix, space, CssInternalTheme } from '@/core'
+
+import { CssInternalTheme, darken, desaturate, lighten, mix, rgba, saturate, space } from '@/core'
 
 export const FUNCTIONS: Record<string, Function> = {
   lighten,

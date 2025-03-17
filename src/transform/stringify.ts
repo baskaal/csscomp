@@ -1,7 +1,8 @@
-import { isArray, isObject } from "lodash"
-import { CssKeyframes, CssStyleObject } from "../types"
+import { isArray, isObject } from 'lodash'
 
-export const stringify = (style: CssStyleObject | CssKeyframes, depth = 0): string => {
+import { CssKeyframes, CssStyleObject } from '../types'
+
+export const stringify = (style: CssKeyframes | CssStyleObject, depth = 0): string => {
   return Object.entries(style).reduce((acc, [key, value]) => {
     const indent = '  '.repeat(depth)
 

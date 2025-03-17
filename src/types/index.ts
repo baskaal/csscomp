@@ -1,3 +1,3 @@
-export * from './theme.d'
-export * from './style.d'
 export * from './keyframes.d'
+export * from './style.d'
+export * from './theme.d'

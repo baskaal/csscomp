@@ -1,6 +1,6 @@
-import { inject, CssStyleDef, transform, useCSS } from '@/core'
+import { CssStyleDef, inject, transform, useCSS } from '@/core'
 
-export type CssGlobal = <Props>(style: CssStyleDef<Props>) => (props: { css?: CssStyleDef<Props> } & Props) => null
+export type CssGlobal = <Props>(style: CssStyleDef<Props>) => (props: Props & { css?: CssStyleDef<Props> }) => null
 
 export const css: CssGlobal = (style) => {
   return (props) => {

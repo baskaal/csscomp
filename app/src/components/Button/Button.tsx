@@ -1,19 +1,19 @@
-import { comp } from "@/core"
+import { comp } from '@/core'
 
-export const Button = comp.button(({ theme }) => ({
+export const Button = comp.button({
   d: 'inline-flex',
-  c: 'grey.25',
-  bdrs: 4,
-  px: 4,
   py: 2,
+  px: 4,
   bgc: 'grey.90',
+  bdrs: 4,
+  c: 'grey.25',
+  trns: 'all .4s ease',
   cur: 'pointer',
   us: 'none',
-  trs: 'all .4s ease',
-  
+
   '@media (hover: hover)': {
     '&:not(:hover)': {
       filter: 'saturate(0.5)'
     }
   }
-}))
+})

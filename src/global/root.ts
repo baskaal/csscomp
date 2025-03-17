@@ -6,9 +6,9 @@ export const RootStyle = css<{ rootFontSizes: string[] }>(({ rootFontSizes }) =>
   },
 
   ':root': {
-    ff: 'base',
-    fs: rootFontSizes || '16px',
     bgc: 'black',
+    fs: rootFontSizes || '16px',
+    ff: 'base',
     scrollBehavior: 'smooth',
     '-webkit-font-smoothing': 'antialiased',
     '-moz-osx-font-smoothing': 'grayscale',

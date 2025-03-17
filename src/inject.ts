@@ -17,7 +17,7 @@ const insertTag = () => {
 export const inject = (cssString: string): void => {
   if (typeof window === 'undefined') return
   if (ruleCount % 50000 === 0) insertTag()
-  
+
   insertRules(cssString)
 }
 

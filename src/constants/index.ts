@@ -1,13 +1,13 @@
-import { PROPS } from './props'
 import { ABBREVIATIONS } from './abbreviations'
-import { VALUES } from './values'
-import { TAGS } from './tags'
+import { PROPS } from './props'
 import { SHORTHANDS } from './shorthands'
+import { TAGS } from './tags'
+import { VALUES } from './values'
 
 export {
-  PROPS,
   ABBREVIATIONS,
-  VALUES,
+  PROPS,
+  SHORTHANDS,
   TAGS,
-  SHORTHANDS
+  VALUES
 }

@@ -1,4 +1,5 @@
 import { isArray } from 'lodash'
+
 import { comp } from '@/core'
 
 export const Col = comp.div<{ width: number }>(({ width }) => ({

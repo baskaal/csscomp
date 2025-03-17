@@ -1,12 +1,13 @@
-import { createElement, FC, forwardRef, PropsWithChildren } from "react"
-import ShortUniqueId from "short-unique-id"
-import { useCSS } from "../provider"
-import { inject } from "../inject"
-import { transform } from "../transform"
-import { CssStyleDefs } from "../types"
-import { CssCompElementProps } from "."
+import { createElement, FC, forwardRef, PropsWithChildren } from 'react'
+import ShortUniqueId from 'short-unique-id'
 
-export type CssCompCreate = (styles: CssStyleDefs, tag: string) => FC<PropsWithChildren & CssCompElementProps<unknown> & unknown>
+import { CssCompElementProps } from '.'
+import { inject } from '../inject'
+import { useCSS } from '../provider'
+import { transform } from '../transform'
+import { CssStyleDefs } from '../types'
+
+export type CssCompCreate = (styles: CssStyleDefs, tag: string) => FC<CssCompElementProps<unknown> & PropsWithChildren & unknown>
 
 export const create: CssCompCreate = (styles, tag) => {
   return forwardRef((props, ref) => {

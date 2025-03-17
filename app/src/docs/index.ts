@@ -7,11 +7,11 @@ import Section6 from './6-global-styling.mdx'
 import Section7 from './7-keyframes.mdx'
 
 export default {
-  'Installation': Section1,
-  'Theming': Section2,
+  Installation: Section1,
+  Theming: Section2,
   'Create components': Section3,
   'Use components': Section4,
   'Extend components': Section5,
   'Global styling': Section6,
-  'Keyframes': Section7,
+  Keyframes: Section7,
 }
