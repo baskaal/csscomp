@@ -7,9 +7,9 @@ import { useCSS } from '../provider'
 import { transform } from '../transform'
 import { CssStyleDefs } from '../types'
 
-export type CssCompCreate = (styles: CssStyleDefs, tag: string) => FC<CssCompElementProps<unknown> & PropsWithChildren & unknown>
+export type CssCompCreate<Props> = (styles: CssStyleDefs, tag: string) => FC<CssCompElementProps<Props> & Props & PropsWithChildren>
 
-export const create: CssCompCreate = (styles, tag) => {
+export const create: CssCompCreate<unknown> = (styles: CssStyleDefs, tag: string) => {
   return forwardRef((props, ref) => {
     const id = new ShortUniqueId({ length: 20, dictionary: 'alpha' }).rnd()
     const { theme } = useCSS()

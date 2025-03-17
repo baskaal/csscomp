@@ -4,15 +4,10 @@ import { ABBREVIATIONS, TAGS } from '../constants'
 import { CssKeyframes } from './keyframes'
 import { CssInternalTheme } from './theme'
 
-// Style definition
 export type CssStyleDef<Props> = CssKeyframes | CssStyleFunction<Props> | CssStyleObject
 export type CssStyleDefs = CssStyleDef[]
-
-// Style function
-export type CssStyleFunction<Props> = (props: Props & { [key: string]: Record<string, number | string>; theme: CssInternalTheme, }) => CssStyleObject
-
-// Style object
-export type CssStyleObject = AbbreviationProp & RegHyphenProp & RegProp & TagProp
+export type CssStyleFunction<Props> = (props: Props & { [key: string]: Record<string, number | string>; theme: CssInternalTheme }) => CssStyleObject
+export type CssStyleObject = AbbreviationProp & RegHyphenProp & RegProp & TagProp | { [key: string]: CssStyleObject }
 
 type AbbreviationProp = Partial<{ [K in keyof typeof ABBREVIATIONS]: Array<CSS.Properties<number | string>[typeof ABBREVIATIONS[K][0]]> | CSS.Properties<number | string>[typeof ABBREVIATIONS[K][0]] }>
 
