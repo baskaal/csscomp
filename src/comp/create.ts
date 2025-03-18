@@ -1,5 +1,5 @@
 import { createElement, FC, forwardRef, PropsWithChildren } from 'react'
-import ShortUniqueId from 'short-unique-id'
+import hash from 'string-hash'
 
 import { CssCompElementProps } from '.'
 import { inject } from '../inject'
@@ -11,8 +11,12 @@ export type CssCompCreate<Props> = (styles: CssStyleDefs, tag: string) => FC<Css
 
 export const create: CssCompCreate<unknown> = (styles: CssStyleDefs, tag: string) => {
   return forwardRef((props, ref) => {
-    const id = new ShortUniqueId({ length: 20, dictionary: 'alpha' }).rnd()
     const { theme } = useCSS()
+    const { children, ...restProps } = props
+
+    const key = JSON.stringify({ styles, props: restProps })
+    const id = `cssc-${hash(key)}`
+
     const css = transform(styles, { ...props, theme }, id)
     inject(css)
 
