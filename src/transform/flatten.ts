@@ -5,9 +5,7 @@ import { CssKeyframes, CssStyleObject } from '../types'
 export const flatten = (style: CssKeyframes | CssStyleObject, parentKey?: string): Record<string, Record<string, string>> => {
   return Object.entries(style).reduce((acc, [key, value]) => {
     if (isObject(value) && !isArray(value)) {
-      const isMediaQuery = key.includes('@media')
-
-      if (isMediaQuery) {
+      if (key.includes('@media')) {
         return merge(acc, { [key]: flatten(value, parentKey) })
       }
 

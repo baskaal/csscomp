@@ -1,0 +1,23 @@
+import { PropsWithChildren, PropsWithoutRef, ReactElement } from "react";
+import { CssStyleDef, CssStyleDefs } from ".";
+
+export type CssComp<P, T extends keyof JSX.IntrinsicElements> = {
+  (props: CssCompProps<P, T>): ReactElement
+  styles: CssStyleDefs;
+  tag: JSX.IntrinsicElements[T];
+}
+
+export type CssCompProps<P, T extends keyof JSX.IntrinsicElements> =
+  & P
+  & PropsWithChildren
+  & PropsWithoutRef
+  & JSX.IntrinsicElements[T]
+  & {
+    as?: keyof JSX.IntrinsicElements;
+    css?: CssStyleDef<P>;
+    theme?: CssInternalTheme;
+  }
+
+export type CssTags = {
+  [T in keyof JSX.IntrinsicElements]: <P>(style: CssStyleDef<P>) => CssComp<P, T>
+}

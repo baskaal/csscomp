@@ -1,11 +1,11 @@
 import { get, isArray, isObject, merge } from 'lodash'
 
-import type { CssInternalTheme, CssStyleDef, CssStyleObject } from '..'
+import type { CssCompProps, CssInternalTheme, CssStyleDef, CssStyleObject } from '..'
 
 import { ABBREVIATIONS, SHORTHANDS, VALUES } from '../constants'
 import { mutateValue } from '../mutations/mutate'
 
-type CssParse = <Props>(style: CssStyleDef<Props>, props?: { theme: CssInternalTheme }) => CssStyleObject
+type CssParse = <Props>(style: CssStyleDef<Props>, props?: CssCompProps<Props, keyof JSX.IntrinsicElements>) => CssStyleObject
 
 export const parse: CssParse = (style, props) => {
   return Object.entries(style).reduce((acc, [prop, val]) => {

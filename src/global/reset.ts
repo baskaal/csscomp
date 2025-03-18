@@ -1,4 +1,4 @@
-import { css } from '../css'
+import { css } from '../'
 
 export const ResetStyle = css({
   p: {

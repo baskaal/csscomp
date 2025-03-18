@@ -1,29 +1,29 @@
 import deepmerge from 'deepmerge'
-import { createContext, Dispatch, type PropsWithChildren, SetStateAction, useContext, useState } from 'react'
-
+import { createContext, useContext, useState, type PropsWithChildren } from 'react'
 import type { CssInternalTheme, CssTheme } from './types'
-
 import { DefaultTheme } from './theme'
 
 interface ThemeContextProps {
-  setTheme: Dispatch<SetStateAction<CssInternalTheme>>
+  setTheme: (theme: CssInternalTheme) => void
   theme: CssInternalTheme
 }
 
-export const CSSContext = createContext<ThemeContextProps>({ theme: DefaultTheme, setTheme: () => {} })
+const CSSContext = createContext<ThemeContextProps>({ 
+  theme: DefaultTheme, 
+  setTheme: () => {} 
+})
 
-export const CSSProvider = (props: PropsWithChildren & { theme?: CssTheme }) => {
-  const initialTheme = deepmerge(DefaultTheme, props.theme || {}, { arrayMerge: (dest, target) => target })
-  const [theme, setTheme] = useState(initialTheme)
+export const CSSProvider = ({ children, theme }: PropsWithChildren & { theme?: CssTheme }) => {
+  const initialTheme = deepmerge(DefaultTheme, theme || {}, { 
+    arrayMerge: (dest, target) => target 
+  })
+  const [themeState, setTheme] = useState(initialTheme)
 
   return (
-    <CSSContext.Provider value={{ theme, setTheme }}>
-      {props.children}
+    <CSSContext.Provider value={{ theme: themeState, setTheme }}>
+      {children}
     </CSSContext.Provider>
   )
 }
 
-export const useCSS = () => {
-  const context = useContext(CSSContext)
-  return context
-}
+export const useCSS = () => useContext(CSSContext)
