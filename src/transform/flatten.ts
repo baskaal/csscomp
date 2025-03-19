@@ -1,6 +1,5 @@
 import { isArray, isObject, merge } from 'lodash'
-
-import { CssKeyframes, CssStyleObject } from '../types'
+import { CssKeyframes, CssStyleObject } from '@/core'
 
 export const flatten = (style: CssKeyframes | CssStyleObject, parentKey?: string): Record<string, Record<string, string>> => {
   return Object.entries(style).reduce((acc, [key, value]) => {

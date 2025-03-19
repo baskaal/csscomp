@@ -1,8 +1,5 @@
 import hash from 'string-hash'
-
-import type { CssKeyframes } from './types'
-
-import { inject, transform } from './'
+import { CssKeyframes, inject, transform } from '@/core'
 
 export const keyframes = (keyframes: CssKeyframes): string => {
   const key = JSON.stringify({ keyframes })

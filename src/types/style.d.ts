@@ -1,8 +1,5 @@
 import type * as CSS from 'csstype'
-
-import { ABBREVIATIONS, TAGS } from '../constants'
-import { CssKeyframes } from './keyframes'
-import { CssInternalTheme } from './theme'
+import { ABBREVIATIONS, TAGS, CssKeyframes, CssInternalTheme } from '@/core'
 
 export type CssStyleDef<Props> = CssKeyframes | CssStyleFunction<Props> | CssStyleObject
 export type CssStyleDefs = CssStyleDef[]

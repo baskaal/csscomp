@@ -1,5 +1,5 @@
 import { PropsWithChildren, PropsWithoutRef, ReactElement } from "react";
-import { CssStyleDef, CssStyleDefs } from ".";
+import { CssInternalTheme, CssStyleDef, CssStyleDefs } from "@/core";
 
 export type CssComp<P, T extends keyof JSX.IntrinsicElements> = {
   (props: CssCompProps<P, T>): ReactElement

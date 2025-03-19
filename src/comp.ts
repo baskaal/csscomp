@@ -1,12 +1,16 @@
 import { createElement, forwardRef } from 'react'
 import hash from 'string-hash'
-
-import { useCSS } from './provider'
-import { inject } from './inject'
-import { transform } from './transform'
-import { TAGS } from './constants'
-import { CssStyleDef, CssStyleDefs } from './types'
-import { CssCompProps, CssComp, CssTags } from './types/comp'
+import {
+  useCSS,
+  inject,
+  transform,
+  TAGS,
+  CssStyleDef,
+  CssStyleDefs,
+  CssCompProps,
+  CssComp,
+  CssTags
+} from '@/core'
 
 export const create = <P, T extends keyof JSX.IntrinsicElements>(styles: CssStyleDefs, tag: T) => {
   return forwardRef<T, CssCompProps<P, T>>((props, ref) => {

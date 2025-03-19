@@ -1,4 +1,4 @@
-import { css } from '../'
+import { css } from '@/core'
 
 export const ResetStyle = css({
   p: {
