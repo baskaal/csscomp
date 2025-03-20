@@ -26,6 +26,12 @@ export const create = <P, T extends keyof JSX.IntrinsicElements>(styles: CssStyl
   })
 }
 
+const extend = <P, T extends keyof JSX.IntrinsicElements>(baseComp: CssComp<unknown, keyof JSX.IntrinsicElements>) => (style: CssStyleDef<P>): CssComp<P, T> => {
+  const { styles, tag } = baseComp
+
+  return Object.assign(create<P, T>([...styles, style], tag), { styles: [...styles, style], tag }) as CssComp<P, T>
+}
+
 const tags: CssTags = TAGS.reduce((acc, tag) => ({
   ...acc,
   [tag]: <P>(style: CssStyleDef<P>) => {
@@ -33,8 +39,4 @@ const tags: CssTags = TAGS.reduce((acc, tag) => ({
   }
 }), {} as CssTags)
 
-const extend = <P, T extends keyof JSX.IntrinsicElements>({ styles, tag }: { styles: CssStyleDefs; tag: T }) => (style: CssStyleDef<P>): CssComp<P, T> => {
-  return Object.assign(create<P, T>([...styles, style], tag), { styles: [...styles, style], tag }) as CssComp<P, T>
-}
-
-export const comp = Object.assign(tags, extend)
+export const comp = Object.assign(extend, tags)
