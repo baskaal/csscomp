@@ -20,6 +20,23 @@ export default defineConfig(() => ({
       ],
     })
   ],
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./src/test-setup.ts'],
+    exclude: [
+      '**/node_modules/**',
+      '**/app/**',
+      '**/dist/**',
+    ],
+    coverage: {
+      exclude: [
+        '**/node_modules/**',
+        '**/app/**',
+        '**/dist/**',
+      ]
+    }
+  },
   build: {
     sourcemap: true,
     lib: {

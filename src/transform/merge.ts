@@ -4,17 +4,17 @@ import { CssCompProps, CssStyleDefs, CssStyleObject } from '..'
 import { parse } from './parse'
 
 export const merge = <Props>(
-  styles: CssStyleDefs, 
+  styles: CssStyleDefs,
   props?: CssCompProps<Props, keyof JSX.IntrinsicElements>
 ): CssStyleObject => {
   let newStyle = {}
-  
+
   for (const style of [...styles, props?.css]) {
     if (style) {
       const styleObj = lodash.isFunction(style) ? style(props) : style
       newStyle = lodash.merge(newStyle, parse(styleObj, props))
     }
   }
-  
+
   return newStyle
 }

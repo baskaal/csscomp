@@ -1,15 +1,16 @@
 import { createElement, forwardRef } from 'react'
 import hash from 'string-hash'
+
 import {
-  useCSS,
-  inject,
-  transform,
-  TAGS,
+  CssComp,
+  CssCompProps,
   CssStyleDef,
   CssStyleDefs,
-  CssCompProps,
-  CssComp,
-  CssTags
+  CssTags,
+  inject,
+  TAGS,
+  transform,
+  useCSS
 } from '@/core'
 
 export const create = <P, T extends keyof JSX.IntrinsicElements>(styles: CssStyleDefs, tag: T) => {
@@ -19,10 +20,10 @@ export const create = <P, T extends keyof JSX.IntrinsicElements>(styles: CssStyl
 
     const id = `cssc-${hash(JSON.stringify({ styles, props: restProps }))}`
     const css = transform(styles, { ...restProps, theme }, id)
-    
+
     inject(css)
 
-    return createElement(tag || props.as, { ...props, ref, className: id })
+    return createElement(props.as || tag, { ...props, ref, className: `${id} ${props.className}` })
   })
 }
 

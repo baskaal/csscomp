@@ -1,4 +1,5 @@
 import hash from 'string-hash'
+
 import { CssKeyframes, inject, transform } from '@/core'
 
 export const keyframes = (keyframes: CssKeyframes): string => {

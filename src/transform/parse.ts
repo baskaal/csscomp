@@ -65,7 +65,7 @@ export const parse: CssParse = (style, props) => {
 
         // define media query when index !== 0
         if (!!index && !!props?.theme?.breakpoints?.[index - 1]) {
-          mediaQuery = `@media (min-width: ${props.theme.breakpoints[index - 1]})` || ''
+          mediaQuery = `@media (min-width: ${props.theme.breakpoints[index - 1]})`
         }
 
         return {

@@ -3,15 +3,12 @@ let ruleCount = 0
 
 const createTag = () => {
   const tag = document.createElement('style')
-
   tag.appendChild(document.createTextNode(''))
-
   return tag
 }
 
 const insertTag = () => {
   const tag = createTag()
-
   document.head.appendChild(tag)
   tags.push(tag)
   ruleCount = 0
