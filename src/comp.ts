@@ -16,14 +16,14 @@ import {
 export const create = <P, T extends keyof JSX.IntrinsicElements>(styles: CssStyleDefs, tag: T) => {
   return forwardRef<T, CssCompProps<P, T>>((props, ref) => {
     const { theme } = useCSS()
-    const { children, ...restProps } = props
+    const { children, className, ...restProps } = props
 
     const id = `cssc-${hash(JSON.stringify({ styles, props: restProps }))}`
     const css = transform(styles, { ...restProps, theme }, id)
 
     inject(css)
 
-    return createElement(props.as || tag, { ...props, ref, className: `${id} ${props.className}` })
+    return createElement(props.as || tag, { ...props, ref, className: [id, className].filter(Boolean).join(' ') })
   })
 }
 
