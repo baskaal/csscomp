@@ -12,7 +12,10 @@ export const merge = <Props>(
   for (const style of [...styles, props?.css]) {
     if (style) {
       const styleObj = lodash.isFunction(style) ? style(props) : style
-      newStyle = lodash.merge(newStyle, parse(styleObj, props))
+
+      if (styleObj) {
+        newStyle = lodash.merge(newStyle, parse(styleObj, props))
+      }
     }
   }
 

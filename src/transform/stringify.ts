@@ -7,7 +7,7 @@ export const stringify = (style: CssKeyframes | CssStyleObject, depth = 0): stri
     const indent = '  '.repeat(depth)
 
     if (isObject(value) && !isArray(value)) {
-      const cssPath = key.replace(/\s&+/, '')
+      const cssPath = key.replaceAll(/\s&+/ig, '')
       return acc + `${indent}${cssPath} {\n${stringify(value, depth + 1)}${indent}}\n`
     }
 

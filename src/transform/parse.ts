@@ -29,12 +29,10 @@ export const parse: CssParse = (style, props) => {
       // resolve theme values for shorthand property values
       if (shorthandProps) {
         values = values.map((val) => {
-          if (typeof val !== 'string') return val
-
           // TODO:
           // - fix flexible order
           // - fix string split issue for fontFamily
-          return val.split(' ').map((splitValue, index) => {
+          return String(val).split(' ').map((splitValue, index) => {
             const shorthandProp = shorthandProps[index]
             const themeKeys = VALUES[shorthandProp as keyof typeof VALUES] as (keyof CssInternalTheme)[] ?? []
             const themeValue = themeKeys.map((themeKey) => get(props?.theme[themeKey], splitValue)).find((value) => value !== undefined)
