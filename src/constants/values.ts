@@ -31,7 +31,7 @@ export const VALUES = {
   paddingRight: ['space', 'sizes'],
   background: ['colors'],
   backgroundColor: ['colors'],
-  border: ['borders'],
+  border: ['borders', 'colors'],
   borderTop: ['borders'],
   borderBottom: ['borders'],
   borderLeft: ['borders'],

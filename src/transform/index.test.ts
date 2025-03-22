@@ -61,7 +61,7 @@ describe('transform', () => {
         // test numeric value to pixel value
         t: 100,
         // test shorthand with mutation
-        bd: '1px solid {darken(primary,5)}',
+        bd: '1px solid {darken(primary, 1)}',
         // test property that will be overridden
         cur: 'auto',
 
@@ -123,7 +123,7 @@ describe('transform', () => {
       '  margin-bottom: 50px;\n' +
       '  margin-right: 5rem;\n' +
       '  top: 100px;\n' +
-      '  border: 1px solid rgb(0, 0, 0);\n' +
+      '  border: 1px solid rgb(250, 0, 250);\n' +
       '  cursor: pointer;\n' +
       '  -webkit-box-align: center;\n' +
       '  -webkit-box-pack: center;\n' +

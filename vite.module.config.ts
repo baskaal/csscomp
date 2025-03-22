@@ -28,12 +28,16 @@ export default defineConfig(() => ({
       '**/node_modules/**',
       '**/app/**',
       '**/dist/**',
+      '**/sheets/**',
+      '**/*.config.ts/**'
     ],
     coverage: {
       exclude: [
         '**/node_modules/**',
         '**/app/**',
         '**/dist/**',
+        '**/sheets/**',
+        '**/*.config.ts/**'
       ]
     }
   },
