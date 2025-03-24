@@ -12,7 +12,7 @@ export type CssComp<P = Record<string, unknown>, T extends keyof JSX.IntrinsicEl
     tag: T;
   }
 
-export type CssCompFunction<P = Record<string, unknown>, T extends keyof JSX.IntrinsicElements = 'div'> = ForwardRefExoticComponent<CssCompProps<P, T> & RefAttributes<unkown>>
+export type CssCompFunction<P = Record<string, unknown>, T extends keyof JSX.IntrinsicElements = 'div'> = ForwardRefExoticComponent<CssCompProps<P, T> & RefAttributes<unknown>>
 
 export type CssCompProps<P = Record<string, unknown>, T extends keyof JSX.IntrinsicElements = 'div'> =
   JSX.IntrinsicElements[T] &

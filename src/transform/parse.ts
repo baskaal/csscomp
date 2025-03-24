@@ -5,7 +5,7 @@ import type { CssCompProps, CssInternalTheme, CssStyleDef, CssStyleObject } from
 import { ABBREVIATIONS, SHORTHANDS, VALUES } from '../constants'
 import { mutateValue } from '../mutations/mutate'
 
-type CssParse = <Props>(style: CssStyleDef<Props>, props?: CssCompProps<Props, keyof JSX.IntrinsicElements>) => CssStyleObject
+type CssParse = <Props>(style: CssStyleDef<Props>, props: CssCompProps<Props, keyof JSX.IntrinsicElements>) => CssStyleObject
 
 export const parse: CssParse = (style, props) => {
   return Object.entries(style).reduce((acc, [prop, val]) => {
@@ -27,7 +27,7 @@ export const parse: CssParse = (style, props) => {
       const shorthandProps = SHORTHANDS[property as keyof typeof SHORTHANDS]
 
       // resolve theme values for shorthand property values
-      if (props?.theme && shorthandProps) {
+      if (shorthandProps) {
         values = values.map((val) => {
           // TODO:
           // - fix flexible order
@@ -48,7 +48,7 @@ export const parse: CssParse = (style, props) => {
         let mediaQuery = null
 
         // resolve theme value
-        const themeValue = props?.theme && themeKeys.map((themeKey) => get(props.theme[themeKey], value)).find((value) => value !== undefined)
+        const themeValue = props.theme && themeKeys.map((themeKey) => get(props.theme[themeKey], value)).find((value) => value !== undefined)
 
         if (typeof value === 'string' && /\{([^]*?)\}/.test(value)) {
           // mutate value when format matches
@@ -62,7 +62,7 @@ export const parse: CssParse = (style, props) => {
         }
 
         // define media query when index !== 0
-        if (!!index && !!props?.theme?.breakpoints?.[index - 1]) {
+        if (!!index && !!props.theme.breakpoints?.[index - 1]) {
           mediaQuery = `@media (min-width: ${props.theme.breakpoints[index - 1]})`
         }
 

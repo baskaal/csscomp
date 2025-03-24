@@ -13,7 +13,7 @@ export const FUNCTIONS: Record<string, { func: Function, themeKeys?: string[] }>
 }
 
 // example: {rgba(rgb(255, 0, 0), .25)}
-export const mutateValue = (value: string, props?: { theme: CssInternalTheme }): string => {
+export const mutateValue = (value: string, props: { theme: CssInternalTheme }): string => {
   // get function name: {<...>(rgb(255, 0, 0), .25)}
   const name = value.match(/\{([^]*?)\(/)?.[1]
   if (!name) return value
@@ -33,7 +33,7 @@ export const mutateValue = (value: string, props?: { theme: CssInternalTheme }):
   // map theme values
   const themeKeys = FUNCTIONS[name].themeKeys
   if (themeKeys?.length) {
-    params = params.map((param) => themeKeys.map((themeKey) => get(props?.theme[themeKey], param)).find((value) => value !== undefined) || param)
+    params = params.map((param) => themeKeys.map((themeKey) => get(props.theme[themeKey], param)).find((value) => value !== undefined) || param)
   }
 
   // call mutation with theme values

@@ -7,7 +7,7 @@ import { stringify } from './stringify'
 
 export const transform = <Props>(
   styles: CssStyleDefs,
-  props?: CssCompProps<Props, keyof JSX.IntrinsicElements>,
+  props: CssCompProps<Props, keyof JSX.IntrinsicElements>,
   id?: string
 ) => {
   const merged = merge(styles, props)

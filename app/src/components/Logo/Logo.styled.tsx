@@ -1,6 +1,6 @@
-import { comp, darken, lighten } from '@/core'
+import { comp } from '@/core'
 
-export const SLogo = comp.div(({ theme }) => ({
+export const SLogo = comp.div<{ animId: string }>(({ animId }) => ({
   fs: '4.4rem',
   ff: 'logo',
   lh: 0.75,
@@ -11,10 +11,10 @@ export const SLogo = comp.div(({ theme }) => ({
   },
 
   ':nth-of-type(1)': {
-    bgi: `linear-gradient(to bottom, ${lighten(theme.colors.secondaryDark, 10)} 25%, ${darken(theme.colors.secondaryDark, 40)} 100%)`
+    anim: `${animId} 2s ease-in-out infinite alternate`
   },
 
   ':nth-of-type(2)': {
-    bgi: `linear-gradient(to bottom, ${lighten(theme.colors.primary, 10)} 25%, ${darken(theme.colors.primary, 40)} 100%)`
+    anim: `${animId} 2s -2s ease-in-out infinite alternate`
   }
 }))
