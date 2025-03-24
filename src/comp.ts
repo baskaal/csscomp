@@ -1,8 +1,10 @@
+import { omit } from 'lodash'
 import { createElement, forwardRef } from 'react'
 import hash from 'string-hash'
 
 import {
   CssComp,
+  CssCompFunction,
   CssCompProps,
   CssStyleDef,
   CssStyleDefs,
@@ -13,31 +15,35 @@ import {
   useCSS
 } from '@/core'
 
-export const create = <P, T extends keyof JSX.IntrinsicElements>(styles: CssStyleDefs, tag: T) => {
-  return forwardRef<T, CssCompProps<P, T>>((props, ref) => {
+export const create = (styles: CssStyleDefs, tag: keyof JSX.IntrinsicElements): CssCompFunction<any, any> => {
+  return forwardRef((props: CssCompProps<any, any>, ref) => {
     const { theme } = useCSS()
-    const { children, className, ...restProps } = props
-
-    const id = `cssc-${hash(JSON.stringify({ styles, props: restProps }))}`
-    const css = transform(styles, { ...restProps, theme }, id)
-
+    const hashProps = omit(props, ['children', 'className'])
+    const id = `cssc-${hash(JSON.stringify({ styles, props: hashProps }))}`
+    const css = transform(styles, { ...props, theme }, id)
     inject(css)
 
-    return createElement(props.as || tag, { ...props, ref, className: [id, className].filter(Boolean).join(' ') })
+    return createElement(props.as || tag, { ...props, ref, className: [id, props.className].filter(Boolean).join(' ') })
   })
 }
 
-const extend = <P, T extends keyof JSX.IntrinsicElements>(baseComp: CssComp<unknown, keyof JSX.IntrinsicElements>) => (style: CssStyleDef<P>): CssComp<P, T> => {
+const extend = <P>(baseComp: CssComp<any, any>) => (style: CssStyleDef<P>): CssComp<P> => {
   const { styles, tag } = baseComp
 
-  return Object.assign(create<P, T>([...styles, style], tag), { styles: [...styles, style], tag }) as CssComp<P, T>
+  return Object.assign(
+    create([...styles, style], tag),
+    { styles: [...styles, style], tag }
+  )
 }
 
 const tags: CssTags = TAGS.reduce((acc, tag) => ({
   ...acc,
-  [tag]: <P>(style: CssStyleDef<P>) => {
-    return Object.assign(create<P, typeof tag>([style], tag), { styles: [style], tag })
-  }
+  [tag]: ((style) => {
+    return Object.assign(
+      create([style], tag),
+      { styles: [style], tag }
+    )
+  }) as CssTags[typeof tag]
 }), {} as CssTags)
 
 export const comp = Object.assign(extend, tags)

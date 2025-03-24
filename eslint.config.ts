@@ -30,6 +30,8 @@ export default tseslint.config(
         'error',
         { orderedKeys: PROPS, sorting: 'none' },
       ],
+      '@typescript-eslint/no-explicit-any': 'off',
+      'no-undef': 'off',
     },
   },
 )

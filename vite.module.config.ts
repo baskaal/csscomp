@@ -18,6 +18,11 @@ export default defineConfig(() => ({
       include: [
         './src',
       ],
+      exclude: [
+        '**/*.test.ts',
+        '**/*.test.tsx',
+        '**/test-setup.ts',
+      ],
     })
   ],
   test: {

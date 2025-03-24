@@ -17,7 +17,7 @@ const CSSContext = createContext<ThemeContextProps>({
 
 export const CSSProvider = ({ children, theme }: PropsWithChildren & { theme?: CssTheme }) => {
   const initialTheme = deepmerge(DefaultTheme, theme || {}, {
-    arrayMerge: (dest, target) => target
+    arrayMerge: (_dest, target) => target
   })
   const [themeState, setTheme] = useState(initialTheme)
 

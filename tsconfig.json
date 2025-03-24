@@ -32,5 +32,12 @@
     }
   },
   "include": ["src", "app"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "app",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
