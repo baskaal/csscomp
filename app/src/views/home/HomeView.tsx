@@ -56,8 +56,8 @@ export const HomeView = () => {
 
   return (
     <Box css={{ d: 'flex', ai: 'center', jc: 'center', w: '100%', mih: '100%', py: 10 }}>
-      <Spacer css={{ d: 'flex', ai: 'center', w: '100%', maw: '27rem', px: 5 }} gutter={8}>
-        <Spacer css={{ ai: 'center' }} gutter={4}>
+      <Spacer css={{ d: 'flex', ai: 'center', w: '100%', maw: '27rem', px: 5 }} gap={8}>
+        <Spacer css={{ ai: 'center' }}>
           <Logo />
           <p><strong>another CSS-in-JS framework</strong></p>
         </Spacer>

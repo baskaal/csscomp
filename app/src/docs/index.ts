@@ -13,5 +13,5 @@ export default {
   'Use components': Section4,
   'Extend components': Section5,
   'Global styling': Section6,
-  Keyframes: Section7,
+  Keyframes: Section7
 }

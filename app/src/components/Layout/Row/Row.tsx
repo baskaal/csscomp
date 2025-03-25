@@ -1,15 +1,15 @@
 import { comp } from '@/core'
 
-export const Row = comp.div<{ gutter: string }>(({ theme, css, gutter = 4 }) => ({
+export const Row = comp.div<{ gap: string }>(({ gap = 4, theme, css }) => ({
   d: 'flex',
   fxd: 'row',
   fxw: css.flexWrap || 'wrap',
   jc: 'center',
-  w: gutter && `calc(100% + ${theme.space[gutter]})`,
-  mx: gutter && `calc(-${theme.space[gutter]} / 2)`,
+  w: gap && `calc(100% + ${theme.space[gap]})`,
+  mx: gap && `calc(-${theme.space[gap]} / 2)`,
 
   '> *': {
-    mb: css.flexWrap === 'wrap' && gutter && `calc(${theme.space[gutter]})`,
-    px: gutter && `calc(${theme.space[gutter]} / 2)`
+    mb: css.flexWrap === 'wrap' && gap && `calc(${theme.space[gap]})`,
+    px: gap && `calc(${theme.space[gap]} / 2)`
   }
 }))

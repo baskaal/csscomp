@@ -2,10 +2,10 @@
 
 Create components by calling a method matching the name of the element you want to create, pass styles to it in object format, or use the callback function to interact with props. These components support some pretty cool features under the hood.
 
-- **Property abbreviations** are supported
+- **Property abbreviations** are supported (mostly based on [emmet.io](https://docs.emmet.io/cheat-sheet))
 - **Theme variables** are accessible by passing keys as string values
 - **Responsive styles** are defined by passing arrays of values
-- **Color manipulation** can be done by passing strings that follow a certain pattern
+- **Template functions** are available for color manipulation and spacings
 
 Use plain objects:
 
@@ -35,7 +35,7 @@ export const Button = comp.button({
   trs: 'all .4s ease',
 
   '&:hover': {
-    bgc: 'primaryDark',
+    bgc: '{darken(primary, 5)}',
   }
 })
 
@@ -48,7 +48,7 @@ export const Input = comp.input({
 
   '&:focus': {
     bd: 'thick',
-    bdc: 'primaryDark',
+    bdc: '{darken(primary, 5)}',
   }
 })
 ```
@@ -58,24 +58,17 @@ Use functions when interacting with props:
 ```tsx
 import { comp } from 'csscomp'
 
-export const Spacer = comp.div<{ gutter?: number; direction?: 'column' | 'row' }>(
-  ({ gutter = 4, direction = 'column' }) => ({
+export const Spacer = comp.div<{ gap?: number; direction?: 'column' | 'row' }>(
+  ({ gap = 4, direction = 'column' }) => ({
     d: 'flex',
     fxd: direction,
+    gap,
   
     ...(direction === 'column' ? {
       jc: 'center'
     } : {
       ai: 'center'
-    }),
-
-    '> :not(:last-child)': {
-      ...(direction === 'column' ? {
-        mb: gutter
-      } : {
-        mr: gutter
-      })
-    }
+    })
   })
 )
 

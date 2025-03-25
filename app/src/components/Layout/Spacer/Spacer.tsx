@@ -1,6 +1,6 @@
 import { comp } from '@/core'
 
-export const Spacer = comp.div<{ direction?: 'column' | 'row'; gutter: number, }>(({ direction = 'column', gutter = 4 }) => ({
+export const Spacer = comp.div<{ direction?: 'column' | 'row'; gap: number, }>(({ gap = 4, direction = 'column' }) => ({
   d: 'flex',
   fxd: direction,
   ...(direction === 'column'
@@ -14,10 +14,10 @@ export const Spacer = comp.div<{ direction?: 'column' | 'row'; gutter: number, }
   '> :not(:last-child)': {
     ...(direction === 'column'
       ? {
-          mb: gutter
+          mb: gap
         }
       : {
-          mr: gutter
+          mr: gap
         })
   }
 }))

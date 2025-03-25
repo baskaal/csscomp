@@ -111,10 +111,10 @@ export default function App () {
 
 Create components by calling a method matching the name of the element you want to create, pass styles to it in object format, or use the callback function to interact with props. These components support some pretty cool features under the hood.
 
-- **Property abbreviations** are supported
+- **Property abbreviations** are supported (mostly based on [emmet.io](https://docs.emmet.io/cheat-sheet))
 - **Theme variables** are accessible by passing keys as string values
 - **Responsive styles** are defined by passing arrays of values
-- **Color manipulation** can be done by passing strings that follow a certain pattern
+- **Template functions** are available for color manipulation and spacings
 
 Use plain objects:
 
@@ -144,7 +144,7 @@ export const Button = comp.button({
   trs: 'all .4s ease',
 
   '&:hover': {
-    bgc: 'primaryDark',
+    bgc: '{darken(primary, 5)}',
   }
 })
 
@@ -157,7 +157,7 @@ export const Input = comp.input({
 
   '&:focus': {
     bd: 'thick',
-    bdc: 'primaryDark',
+    bdc: '{darken(primary, 5)}',
   }
 })
 ```
@@ -167,24 +167,17 @@ Use functions when interacting with props:
 ```tsx
 import { comp } from 'csscomp'
 
-export const Spacer = comp.div<{ gutter?: number; direction?: 'column' | 'row' }>(
-  ({ gutter = 4, direction = 'column' }) => ({
+export const Spacer = comp.div<{ gap?: number; direction?: 'column' | 'row' }>(
+  ({ gap = 4, direction = 'column' }) => ({
     d: 'flex',
     fxd: direction,
+    gap,
   
     ...(direction === 'column' ? {
       jc: 'center'
     } : {
       ai: 'center'
-    }),
-
-    '> :not(:last-child)': {
-      ...(direction === 'column' ? {
-        mb: gutter
-      } : {
-        mr: gutter
-      })
-    }
+    })
   })
 )
 
@@ -230,35 +223,29 @@ export const ButtonCta = comp.button(({ theme }) => ({
 
 ## Using Components
 
-Components are exposed with a `css` prop for inline styling, this prop works the same way as you define your components. You can also change the element type of any component with the `as` prop.
+Components are exposed with a `css` prop for inline styling, you can pass the same objects here as when defining the component. You can also change the element type of any component with the `as` prop.
 
 Here is an example of a register form component built with the components defined in the previous section.
 
 ```tsx
 import { useState } from 'react'
-import {
-  Box,
-  Spacer,
-  Checkbox,
-  Input,
-  Button
-} from './components'
+import { Box, Spacer, Checkbox, Input, Button } from './components'
 
 export const Register = () => {
-  const [registerData, setRegisterData] = useState({})
+  const [formData, setFormData] = useState({})
 
-  const updateRegisterData = (event) => {
-    setRegisterData({ ...registerData, [event.target.name]: event.target.value })
+  const updateFormData = (event) => {
+    setFormData({ ...formData, [event.target.name]: event.target.value })
   }
 
-  const register = () => {
-    // TODO: submit form
+  const handleRegister = () => {
+    // TODO: submit register form
   }
 
   return (
     <Box
       as='form'
-      onSubmit={register}
+      onSubmit={handleRegister}
       css={{
         w: '100%',
         p: 5,
@@ -268,36 +255,30 @@ export const Register = () => {
       }}
     >
       <Spacer>
-        <Spacer gutter={2}>
+        <Spacer gap={2}>
           <p>Username</p>
-          <Input type='text' name='username' onChange={updateRegisterData} />
+          <Input type='text' name='username' onChange={updateFormData} />
         </Spacer>
-        <Spacer gutter={2}>
+        <Spacer gap={2}>
           <p>Email</p>
-          <Input type='text' name='email' onChange={updateRegisterData} />
+          <Input type='text' name='email' onChange={updateFormData} />
         </Spacer>
-        <Spacer gutter={2}>
+        <Spacer gap={2}>
           <p>Password</p>
-          <Input type='password' name='password' onChange={updateRegisterData} />
+          <Input type='password' name='password' onChange={updateFormData} />
         </Spacer>
         <Spacer
           as='label'
-          gutter={2}
+          gap={2}
           direction='row'
-          css={{
-            d: 'flex',
-            ai: 'center',
-            cur: 'pointer'
-          }}
+          css={{ cur: 'pointer' }}
         >
           <Box
             as='input'
             type='checkbox'
             name='stayUpdated'
-            onChange={updateRegisterData}
-            css={{
-              d: 'none'
-            }}
+            onChange={updateFormData}
+            css={{ d: 'none' }}
           />
           <Checkbox checked={new Boolean(formData.stayUpdated)} />
           <p>Stay updated</p>
@@ -359,7 +340,7 @@ You can create global stylesheet components with the `css` constructor. Which ha
 import { CSSProvider, css } from 'csscomp'
 import { Theme } from './theme'
 
-export const RootStyle = css<{ rootFontSizes: string[] }>(
+const RootStyle = css<{ rootFontSizes: string[] }>(
   ({ rootFontSizes }) => ({
     '*': {
       boxs: 'border-box'
@@ -387,22 +368,32 @@ const App = () => {
 ```
 ## Keyframes
 
-You can create `keyframes` definitions to use in animations. The keyframes helper injects the definition into the page and returns a generated ID which you can use to set the `animationName` property.
+You can use the `useKeyframes` hook to create keyframes animations. The hook injects the definition into the page and returns a generated `name` variable which you can use to set the `animationName` property.
 
 ```tsx
-import { comp, keyframes } from 'csscomp'
+import { comp, useKeyframes } from 'csscomp'
 
-const Spin = keyframes({
-  '0%': { tf: 'rotate(0deg)' },
-  '100%': { tf: 'rotate(360deg)' }
-})
-
-export const Spinner = comp.div({
+const SSpinner = comp.div(({ animn }) => ({
   size: '5rem',
   bd: '.5rem solid',
   bdc: 'primary',
   bdbc: 'transparent',
   bdr: '100%',
-  anim: `${Spin} 1s linear infinite`,
-})
+  anim: `${animn} 1s linear infinite`,
+}))
+
+export const Spinner = () => {
+  const { name } = useKeyframes({
+    '0%': {
+      tf: 'rotate(0deg)'
+    },
+    '100%': {
+      tf: 'rotate(360deg)'
+     }
+  })
+
+  return (
+    <SSpinner animn={name} />
+  )
+}
 ```

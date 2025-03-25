@@ -5,7 +5,7 @@ import { useKeyframes } from '@/core'
 import { SLogo } from './Logo.styled'
 
 export const Logo = () => {
-  const { id } = useKeyframes({
+  const { name } = useKeyframes({
     from: {
       bgc: 'primary'
     },
@@ -15,7 +15,7 @@ export const Logo = () => {
   })
 
   return (
-    <SLogo animId={id}>
+    <SLogo animId={name}>
       <span>css</span>
       <span>comp</span>
     </SLogo>

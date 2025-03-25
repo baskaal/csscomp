@@ -117,7 +117,7 @@ export const Code: FC<CodeProps> = ({ children, lang = 'tsx', err, onFocus, ...p
       )}
       {false && !props.inline && !props.noAbbr && containsAbbreviations && !err && (
         <SCodeShortcutsToggle as='label' onClick={toggleAbbreviations}>
-          <Spacer direction='row' gutter={2}>
+          <Spacer direction='row' gap={2}>
             <SCodeShortcutsCheckbox checked={showAbbreviations} />
             <small>Abbreviations</small>
           </Spacer>

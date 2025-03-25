@@ -1,34 +1,28 @@
 ## Using Components
 
-Components are exposed with a `css` prop for inline styling, this prop works the same way as you define your components. You can also change the element type of any component with the `as` prop.
+Components are exposed with a `css` prop for inline styling, you can pass the same objects here as when defining the component. You can also change the element type of any component with the `as` prop.
 
 Here is an example of a register form component built with the components defined in the previous section.
 
 ```tsx
 import { useState } from 'react'
-import {
-  Box,
-  Spacer,
-  Checkbox,
-  Input,
-  Button
-} from './components'
+import { Box, Spacer, Checkbox, Input, Button } from './components'
 
 export const Register = () => {
-  const [registerData, setRegisterData] = useState({})
+  const [formData, setFormData] = useState({})
 
-  const updateRegisterData = (event) => {
-    setRegisterData({ ...registerData, [event.target.name]: event.target.value })
+  const updateFormData = (event) => {
+    setFormData({ ...formData, [event.target.name]: event.target.value })
   }
 
-  const register = () => {
-    // TODO: submit form
+  const handleRegister = () => {
+    // TODO: submit register form
   }
 
   return (
     <Box
       as='form'
-      onSubmit={register}
+      onSubmit={handleRegister}
       css={{
         w: '100%',
         p: 5,
@@ -38,36 +32,30 @@ export const Register = () => {
       }}
     >
       <Spacer>
-        <Spacer gutter={2}>
+        <Spacer gap={2}>
           <p>Username</p>
-          <Input type='text' name='username' onChange={updateRegisterData} />
+          <Input type='text' name='username' onChange={updateFormData} />
         </Spacer>
-        <Spacer gutter={2}>
+        <Spacer gap={2}>
           <p>Email</p>
-          <Input type='text' name='email' onChange={updateRegisterData} />
+          <Input type='text' name='email' onChange={updateFormData} />
         </Spacer>
-        <Spacer gutter={2}>
+        <Spacer gap={2}>
           <p>Password</p>
-          <Input type='password' name='password' onChange={updateRegisterData} />
+          <Input type='password' name='password' onChange={updateFormData} />
         </Spacer>
         <Spacer
           as='label'
-          gutter={2}
+          gap={2}
           direction='row'
-          css={{
-            d: 'flex',
-            ai: 'center',
-            cur: 'pointer'
-          }}
+          css={{ cur: 'pointer' }}
         >
           <Box
             as='input'
             type='checkbox'
             name='stayUpdated'
-            onChange={updateRegisterData}
-            css={{
-              d: 'none'
-            }}
+            onChange={updateFormData}
+            css={{ d: 'none' }}
           />
           <Checkbox checked={new Boolean(formData.stayUpdated)} />
           <p>Stay updated</p>

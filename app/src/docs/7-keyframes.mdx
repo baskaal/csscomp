@@ -1,21 +1,31 @@
 ## Keyframes
 
-You can create `keyframes` definitions to use in animations. The keyframes helper injects the definition into the page and returns a generated ID which you can use to set the `animationName` property.
+You can use the `useKeyframes` hook to create keyframes animations. The hook injects the definition into the page and returns a generated `name` variable which you can use to set the `animationName` property.
 
 ```tsx
-import { comp, keyframes } from 'csscomp'
+import { comp, useKeyframes } from 'csscomp'
 
-const Spin = keyframes({
-  '0%': { tf: 'rotate(0deg)' },
-  '100%': { tf: 'rotate(360deg)' }
-})
-
-export const Spinner = comp.div({
+const SSpinner = comp.div(({ animn }) => ({
   size: '5rem',
   bd: '.5rem solid',
   bdc: 'primary',
   bdbc: 'transparent',
   bdr: '100%',
-  anim: `${Spin} 1s linear infinite`,
-})
+  anim: `${animn} 1s linear infinite`,
+}))
+
+export const Spinner = () => {
+  const { name } = useKeyframes({
+    '0%': {
+      tf: 'rotate(0deg)'
+    },
+    '100%': {
+      tf: 'rotate(360deg)'
+     }
+  })
+
+  return (
+    <SSpinner animn={name} />
+  )
+}
 ```

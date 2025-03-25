@@ -6,7 +6,7 @@ You can create global stylesheet components with the `css` constructor. Which ha
 import { CSSProvider, css } from 'csscomp'
 import { Theme } from './theme'
 
-export const RootStyle = css<{ rootFontSizes: string[] }>(
+const RootStyle = css<{ rootFontSizes: string[] }>(
   ({ rootFontSizes }) => ({
     '*': {
       boxs: 'border-box'
