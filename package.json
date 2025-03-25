@@ -30,7 +30,7 @@
   "scripts": {
     "build": "vite build",
     "build:module": "npm run concat:docs && vite build --config vite.module.config.ts",
-    "concat:docs": "npx concat-cli -f ./app/src/docs/*.mdx -o README.md",
+    "concat:docs": "npx tsx scripts/concat-docs.ts",
     "dev": "vite",
     "lint": "eslint -c eslint.config.ts --fix",
     "preview": "vite preview",

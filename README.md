@@ -4,6 +4,8 @@
 npm install csscomp
 ```
 
+---
+
 ## Theming
 
 Start by creating a theme for your application and define your design system in here. The theme you define will be merged with the default theme which comes with a set of default values for the `colors`, `space`, `radii`, `durations` and `breakpoints` properties. Read more about how this works below.
@@ -107,6 +109,9 @@ export default function App () {
   )
 }
 ```
+
+---
+
 ## Creating Components
 
 Create components by calling a method matching the name of the element you want to create, pass styles to it in object format, or use the callback function to interact with props. These components support some pretty cool features under the hood.
@@ -221,6 +226,8 @@ export const ButtonCta = comp.button(({ theme }) => ({
 }))
 ```
 
+---
+
 ## Using Components
 
 Components are exposed with a `css` prop for inline styling, you can pass the same objects here as when defining the component. You can also change the element type of any component with the `as` prop.
@@ -288,6 +295,9 @@ export const Register = () => {
     </Box>
   )
 ```
+
+---
+
 ## Extending components
 
 Components are extendable, just wrap an existing component in the `comp` constructor and use the return function to add more styling to the extended component.
@@ -332,6 +342,9 @@ export const CheckboxSecondary = comp(Checkbox)(({ checked }) => ({
   }
 }))
 ```
+
+---
+
 ## Global styling
 
 You can create global stylesheet components with the `css` constructor. Which has the same capabilities as the component constructor.
@@ -366,6 +379,9 @@ const App = () => {
   )
 }
 ```
+
+---
+
 ## Keyframes
 
 You can use the `useKeyframes` hook to create keyframes animations. The hook injects the definition into the page and returns a generated `name` variable which you can use to set the `animationName` property.

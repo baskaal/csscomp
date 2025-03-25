@@ -1,0 +1,43 @@
+import { ABBREVIATIONS } from '../../../src/constants/abbreviations'
+import { VALUES } from '../../../src/constants/values'
+import { Table } from '../components'
+
+## Reference
+
+### Abbreviations
+
+<Table>
+  <thead>
+    <tr>
+      <th>Abbreviation</th>
+      <th>Properties</th>
+    </tr>
+  </thead>
+  <tbody>
+    {Object.entries(ABBREVIATIONS).map(([key, val]) => (
+      <tr key={key}>
+        <td>{key}</td>
+        <td>{val.join(', ')}</td>
+      </tr>
+    ))}
+  </tbody>
+</Table>
+
+### Theme values
+
+<Table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Theme keys</th>
+    </tr>
+  </thead>
+  <tbody>
+    {Object.entries(VALUES).map(([key, val]) => (
+      <tr key={key}>
+        <td>{key}</td>
+        <td>{val.join(', ')}</td>
+      </tr>
+    ))}
+  </tbody>
+</Table>

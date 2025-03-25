@@ -5,6 +5,7 @@ import Section4 from './4-use-components.mdx'
 import Section5 from './5-extending-components.mdx'
 import Section6 from './6-global-styling.mdx'
 import Section7 from './7-keyframes.mdx'
+import Section8 from './8-reference.mdx'
 
 export default {
   Installation: Section1,
@@ -13,5 +14,6 @@ export default {
   'Use components': Section4,
   'Extend components': Section5,
   'Global styling': Section6,
-  Keyframes: Section7
+  Keyframes: Section7,
+  Reference: Section8,
 }
