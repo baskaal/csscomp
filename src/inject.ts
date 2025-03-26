@@ -1,4 +1,5 @@
 const tags: HTMLStyleElement[] = []
+const injected: string[] = []
 let ruleCount = 0
 
 const createTag = () => {
@@ -34,9 +35,11 @@ const insertRules = (cssString: string) => {
   }
 }
 
-export const inject = (cssString: string) => {
+export const inject = (cssString: string, id: string) => {
   if (typeof window === 'undefined') return
+  if (injected.includes(id)) return
   if (ruleCount % 50000 === 0) insertTag()
 
+  injected.push(id)
   insertRules(cssString)
 }

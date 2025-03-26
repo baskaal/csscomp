@@ -21,7 +21,7 @@ export const create = (styles: CssStyleDefs, tag: keyof JSX.IntrinsicElements): 
     const hashProps = omit(props, ['children', 'className'])
     const id = `cssc-${hash(JSON.stringify({ styles, props: hashProps }))}`
     const css = transform(styles, { ...props, theme }, id)
-    inject(css)
+    inject(css, id)
 
     return createElement(props.as || tag, { ...props, ref, className: [id, props.className].filter(Boolean).join(' ') })
   })

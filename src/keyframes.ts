@@ -10,7 +10,7 @@ export const useKeyframes = (keyframes: CssKeyframes): { name: string } => {
     // Note: removing newlines prevents injection error
     .replaceAll('\n', '')
 
-  inject(css)
+  inject(css, name)
 
   return {
     name
