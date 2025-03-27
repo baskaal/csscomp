@@ -1,4 +1,4 @@
-import { isArray, isObject, merge } from 'lodash'
+import { isArray, isObject, merge } from 'lodash-es'
 
 import { CssKeyframes, CssStyleObject } from '@/core'
 

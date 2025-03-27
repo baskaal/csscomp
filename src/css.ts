@@ -1,4 +1,4 @@
-import { omit } from 'lodash'
+import { omit } from 'lodash-es'
 import hash from 'string-hash'
 
 import { CssStyleDef, inject, transform, useCSS } from '@/core'

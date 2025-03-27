@@ -1,4 +1,4 @@
-import { omit } from 'lodash'
+import { omit } from 'lodash-es'
 import { createElement, forwardRef } from 'react'
 import hash from 'string-hash'
 

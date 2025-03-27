@@ -1,4 +1,4 @@
-import { get, isArray, isObject, merge } from 'lodash'
+import { get, isArray, isObject, merge } from 'lodash-es'
 
 import type { CssCompProps, CssInternalTheme, CssStyleDef, CssStyleObject } from '..'
 

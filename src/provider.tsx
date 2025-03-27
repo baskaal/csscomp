@@ -15,14 +15,15 @@ const CSSContext = createContext<ThemeContextProps>({
   setTheme: () => {}
 })
 
-export const CSSProvider = ({ children, theme }: PropsWithChildren & { theme?: CssTheme }) => {
-  const initialTheme = deepmerge(DefaultTheme, theme || {}, {
-    arrayMerge: (_dest, target) => target
-  })
-  const [themeState, setTheme] = useState(initialTheme)
+export const CSSProvider = ({ children, theme: inputTheme = {} }: PropsWithChildren & { theme?: CssTheme }) => {
+  const [theme, setTheme] = useState(
+    deepmerge(DefaultTheme, inputTheme, {
+      arrayMerge: (_dest, target) => target
+    })
+  )
 
   return (
-    <CSSContext.Provider value={{ theme: themeState, setTheme }}>
+    <CSSContext.Provider value={{ theme, setTheme }}>
       {children}
     </CSSContext.Provider>
   )

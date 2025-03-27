@@ -1,83 +1,16 @@
+import { Code } from '../components'
+import { getDocsTheme } from '../config/theme'
+
 ## Theming
 
 Start by creating a theme for your application and define your design system in here. The theme you define will be merged with the default theme which comes with a set of default values for the `colors`, `space`, `radii`, `durations` and `breakpoints` properties. Read more about how this works below.
 
-```tsx
-import { lighten, darken } from 'csscomp'
+<Code css={{ mb: 10 }}>{`import { lighten, darken } from 'csscomp'
 
-const Theme = {
-  breakpoints: ['768px', '1024px'],
-  fonts: {
-    base: '"Noto Sans", sans-serif',
-    title: '"Noto Sans", sans-serif',
-    code: '"Fira Code", sans-serif',
-  },
-  fontSizes: {
-    xs: '0.75em',
-    s: '0.9em',
-    m: '1em',
-    l: '1.1em'
-  },
-  colors: {
-    white: darken('white', 5),
-    black: lighten('black', 5),
-    primary: 'springgreen',
-    primaryLight: lighten('springgreen', 10),
-    primaryDark: darken('springgreen', 10),
-    secondary: darken('plum', 10),
-    secondaryLight: lighten('plum', 0),
-    secondaryDark: darken('plum', 10)
-  },
-  space: {
-    1: '0.25rem',
-    2: '0.5rem',
-    3: '0.75rem',
-    4: '1rem',
-    5: '1.25rem',
-    6: '1.5rem',
-    7: '1.75rem',
-    8: '2rem',
-    9: '2.25rem',
-    10: '2.5rem',
-    11: '2.75rem',
-    12: '3rem',
-    13: '3.25rem',
-    14: '3.5rem',
-    15: '3.75rem',
-    16: '4rem',
-    17: '4.25rem',
-    18: '4.5rem',
-    19: '4.75rem',
-    20: '5rem'
-  },
-  borders: {
-    main: '1px solid',
-    thick: '2px solid',
-  },
-  radii: {
-    1: '0.1rem',
-    2: '0.2rem',
-    3: '0.3rem',
-    4: '0.4rem',
-    5: '0.5rem',
-    6: '0.6rem',
-    7: '0.7rem',
-    8: '0.8rem',
-  },
-  durations: {
-    1: '0.25s',
-    2: '0.5s',
-    3: '0.75s',
-    4: '1s',
-    5: '1.25s',
-    6: '1.5s',
-    7: '1.75s',
-    8: '2s',
-  }
-}
-```
+const theme = ${getDocsTheme()}
+`}
+</Code>
 
-- **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach. The default theme provides the values shown in the example above
 - **fonts** affects the `fontFamily` property. The default theme doesn't provide any values for this property.
 - **fontSizes** affects the `fontSize` property. The default theme doesn't provide any values for this property.
 - **colors** affects `color`, `backgroundColor`, `borderColor` etc. The default theme only comes with a `grey` property which is a scale of greytones from `0` to `100`, accessible like `'grey.25'` or `'grey[25]'`.
@@ -86,16 +19,17 @@ const Theme = {
 - **borders** affects only the `border` property. The default theme provides the values shown in the example above.
 - **radii** affects only the `borderRadius` property. The default theme provides the values shown in the example above
 - **durations** affects `transition`, `animation` etc. The default theme provides the values shown in the example above
+- **breakpoints** are used to create responsive styles together with array values, each value in the array will be defined in a media query based on the defined `breakpoints`, with exception to the first item to keep a mobile first approach. The default theme provides the values shown in the example above
 
 After defining your theme wrap your application in a `<CSSProvider />` and pass your theme to it.
 
 ```tsx
 import { CSSProvider } from 'csscomp'
-import { Theme } from './theme'
+import { theme } from './theme'
 
 export default function App () {
   return (
-    <CSSProvider theme={Theme}>
+    <CSSProvider theme={theme}>
       ...
     </CSSProvider>
   )

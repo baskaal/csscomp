@@ -4,6 +4,7 @@ export const SLogo = comp.div<{ animId: string }>(({ animId }) => ({
   fs: '4.4rem',
   ff: 'logo',
   lh: 0.75,
+  letterSpacing: '-3px',
 
   span: {
     WebkitBackgroundClip: 'text',
@@ -11,6 +12,7 @@ export const SLogo = comp.div<{ animId: string }>(({ animId }) => ({
   },
 
   ':nth-of-type(1)': {
+    fw: 'bold',
     anim: `${animId} 2s ease-in-out infinite alternate`
   },
 

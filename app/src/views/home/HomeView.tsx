@@ -12,28 +12,25 @@ const initialCode = `css={{
   ai: 'center',
   jc: 'center',
   gap: '{space(2.5)}',
-  w: ['100%', 'auto'],
-  p: '4 16',
+  miw: 200,
+  p: [2, 3, 4],
   fw: 500,
   ttf: 'uppercase',
   c: 'primary',
-  bgc: '{darken(primary,40)}',
+  bgc: '{rgba(primary, .1)}',
   bd: '1px solid primary',
   bdrs: 4,
   tsh: '0 0 5px {rgba(primary, .25)}',
   bsh: '0 0 10px {rgba(primary, .25)}',
-  cur: 'pointer',
   trns: 'all .4s ease',
 
   '&:hover': {
-    c: '{darken(primary,40)}',
-    tsh: '0 0 5px {rgba(black, .25)}',
-    bgc: 'primary',
+    bgc: '{rgba(primary, .2)}',
     bdrs: '50px'
   }
 }}`
 
-const Comp = comp.button({})
+const Comp = comp.div({})
 
 export const HomeView = () => {
   const [code, setCode] = useState(initialCode)
@@ -56,10 +53,9 @@ export const HomeView = () => {
 
   return (
     <Box css={{ d: 'flex', ai: 'center', jc: 'center', w: '100%', mih: '100%', py: 10 }}>
-      <Spacer css={{ d: 'flex', ai: 'center', w: '100%', maw: '27rem', px: 5 }} gap={8}>
+      <Spacer css={{ d: 'flex', ai: 'center', w: '100%', maw: '27rem', px: 5 }} gap={12}>
         <Spacer css={{ ai: 'center' }}>
           <Logo />
-          <p><strong>another CSS-in-JS framework</strong></p>
         </Spacer>
         <Code
           css={{ w: '100%', fs: '.75em' }}

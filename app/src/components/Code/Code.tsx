@@ -1,4 +1,4 @@
-import { isArray, isObject } from 'lodash'
+import { isArray, isObject } from 'lodash-es'
 import { Highlight } from 'prism-react-renderer'
 import { ChangeEventHandler, FC, FocusEventHandler, MutableRefObject, PropsWithChildren, useEffect, useState } from 'react'
 import { AlertCircle } from 'react-feather'

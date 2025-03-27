@@ -1,5 +1,5 @@
 /* eslint sort-keys-custom-order/object-keys: off */
-import { times } from 'lodash'
+import { times } from 'lodash-es'
 
 import { type CssInternalTheme, space } from '@/core'
 

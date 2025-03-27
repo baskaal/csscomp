@@ -1,4 +1,4 @@
-import { merge as _merge, isFunction } from 'lodash'
+import { merge as _merge, isFunction } from 'lodash-es'
 
 import { CssCompProps, CssStyleDefs, CssStyleObject } from '..'
 import { parse } from './parse'

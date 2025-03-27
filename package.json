@@ -1,6 +1,6 @@
 {
   "name": "csscomp",
-  "version": "2.0.11",
+  "version": "2.1.0",
   "keywords": [
     "react"
   ],
@@ -30,8 +30,8 @@
   "scripts": {
     "build": "vite build",
     "build:module": "npm run concat:docs && vite build --config vite.module.config.ts",
-    "concat:docs": "npx tsx scripts/concat-docs.ts",
     "dev": "vite",
+    "docs:concat": "npx tsx scripts/docs/concat.ts",
     "lint": "eslint -c eslint.config.ts --fix",
     "preview": "vite preview",
     "test": "vitest --config vite.module.config.ts",
@@ -47,8 +47,9 @@
     "@testing-library/react": "^16.3.0",
     "@types/deepmerge": "^2.2.0",
     "@types/inline-style-prefixer": "^5.0.3",
-    "@types/lodash": "^4.14.202",
+    "@types/lodash-es": "^4.17.12",
     "@types/node": "^20.11.24",
+    "@types/randomcolor": "^0.5.9",
     "@types/string-hash": "^1.1.3",
     "@types/tinycolor2": "^1.4.6",
     "@vitejs/plugin-react": "^4.2.1",
@@ -61,9 +62,10 @@
     "inline-style-prefixer": "^7.0.1",
     "jiti": "^2.4.2",
     "jsdom": "^24.1.3",
-    "lodash": "^4.17.21",
+    "lodash-es": "^4.17.21",
     "neostandard": "^0.12.2",
     "prism-react-renderer": "^2.4.1",
+    "randomcolor": "^0.6.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-feather": "^2.0.10",

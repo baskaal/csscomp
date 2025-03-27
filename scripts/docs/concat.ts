@@ -1,15 +1,15 @@
-#!/usr/bin/env node
-
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+
+import { fix } from './fix'
 
 (() => {
   const __filename = fileURLToPath(import.meta.url)
   const __dirname = path.dirname(__filename)
 
-  const docsDir = path.join(__dirname, '../app/src/docs')
-  const outputFile = path.join(__dirname, '../README.md')
+  const docsDir = path.join(__dirname, '../../app/src/docs')
+  const outputFile = path.join(__dirname, '../../README.md')
   const allFiles = fs.readdirSync(docsDir)
   const mdxFiles = allFiles.filter(file => file.endsWith('.mdx'))
 
@@ -23,23 +23,22 @@ import { fileURLToPath } from 'url'
 
   mdxFiles.forEach((file, index) => {
     const filePath = path.join(docsDir, file)
-    const content = fs.readFileSync(filePath, 'utf8')
+    let content = fs.readFileSync(filePath, 'utf8')
 
-    // TODO: transform mdx tables into md tables
-    if (!content.includes('<Table>')) {
-      if (index) {
-        concatenatedContent += '\n\n---\n\n'
-      }
-
-      concatenatedContent += content
+    if (index) {
+      concatenatedContent += '\n\n---\n\n'
     }
+
+    if (file === '2-theming.mdx') {
+      content = fix(content, 'theming')
+    }
+
+    if (file === '8-reference.mdx') {
+      content = fix(content, 'reference')
+    }
+
+    concatenatedContent += content
   })
 
   fs.writeFileSync(outputFile, concatenatedContent)
-
-  return {
-    files: mdxFiles,
-    outputFile,
-    contentLength: concatenatedContent.length
-  }
 })()

@@ -7,10 +7,10 @@ import { SLogo } from './Logo.styled'
 export const Logo = () => {
   const { name } = useKeyframes({
     from: {
-      bgc: 'primary'
+      bgc: 'secondary'
     },
     to: {
-      bgc: 'secondary'
+      bgc: 'primary'
     }
   })
 

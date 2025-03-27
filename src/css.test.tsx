@@ -8,6 +8,10 @@ import { inject, transform } from './index'
 
 const theme = { colors: { primary: 'magenta' } }
 
+vi.mock('string-hash', () => ({
+  default: vi.fn(() => '12345')
+}))
+
 vi.mock('./index', () => ({
   inject: vi.fn(),
   transform: vi.fn(() => '.cssc-12345 { ... }'),
@@ -25,6 +29,6 @@ describe('css', () => {
     render(<TestSheet />)
 
     expect(transform).toHaveBeenCalledWith([style], { theme })
-    expect(inject).toHaveBeenCalledWith('.cssc-12345 { ... }')
+    expect(inject).toHaveBeenCalledWith('.cssc-12345 { ... }', '12345')
   })
 })
