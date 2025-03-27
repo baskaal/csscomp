@@ -1,7 +1,8 @@
-import { merge as _merge, isFunction } from 'lodash-es'
+import { merge as _merge, isArray, isFunction } from 'lodash-es'
 
 import { CssCompProps, CssStyleDefs, CssStyleObject } from '..'
 import { parse } from './parse'
+import { joinTemplate, parseTemplate } from './template'
 
 export const merge = <Props>(
   styles: CssStyleDefs,
@@ -9,13 +10,23 @@ export const merge = <Props>(
 ): CssStyleObject => {
   let newStyle = {}
 
-  for (const style of [...styles, props.css]) {
-    if (style) {
-      const styleObj = isFunction(style) ? style(props) : style
+  for (let style of [...styles, props.css]) {
+    if (!style) continue
 
-      if (styleObj) {
-        newStyle = _merge(newStyle, parse(styleObj, props))
+    if (isArray(style) && 'raw' in style) {
+      try {
+        style = parseTemplate(joinTemplate(style as TemplateStringsArray))
+      } catch {
+        throw new Error(`[csscomp] Invalid CSS string: ${style[0]}`)
       }
+    }
+
+    if (isFunction(style)) {
+      style = style(props)
+    }
+
+    if (style) {
+      newStyle = _merge(newStyle, parse(style, props))
     }
   }
 

@@ -11,5 +11,6 @@ const TitleSizes = {
 
 export const Title = comp.h1<{ as: keyof typeof TitleSizes }>(({ as = 'h1' }) => ({
   fs: TitleSizes[as],
+  ff: 'logo',
   fw: 'bold'
 }))

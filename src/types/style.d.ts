@@ -5,7 +5,7 @@ import type * as CSS from 'csstype'
 
 import { ABBREVIATIONS, CssInternalTheme, CssKeyframes } from '@/core'
 
-export type CssStyleDef<Props> = CssKeyframes | CssStyleFunction<Props> | CssStyleObject
+export type CssStyleDef<Props> = CssKeyframes | CssStyleFunction<Props> | CssStyleObject | TemplateStringsArray
 
 export type CssStyleDefs = CssStyleDef[]
 

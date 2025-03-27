@@ -6,6 +6,7 @@ import { SApp } from './App.styled'
 import { Theme } from './config'
 import { NavProvider } from './context'
 import { DocsView, HomeView } from './views'
+import { PlaygroundView } from './views/playground/PlaygroundView'
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
           <Routes>
             <Route element={<HomeView />} path='/' />
             <Route element={<DocsView />} path='docs' />
+            <Route element={<PlaygroundView />} path='playground' />
           </Routes>
         </SApp>
       </CSSProvider>

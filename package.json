@@ -1,6 +1,6 @@
 {
   "name": "csscomp",
-  "version": "2.1.0",
+  "version": "4.0.0",
   "keywords": [
     "react"
   ],
@@ -29,7 +29,7 @@
   ],
   "scripts": {
     "build": "vite build",
-    "build:module": "npm run concat:docs && vite build --config vite.module.config.ts",
+    "build:module": "npm run docs:concat && vite build --config vite.module.config.ts",
     "dev": "vite",
     "docs:concat": "npx tsx scripts/docs/concat.ts",
     "lint": "eslint -c eslint.config.ts --fix",

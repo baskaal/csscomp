@@ -35,7 +35,7 @@ export const parse: CssParse = (style, props) => {
           return String(val).split(' ').map((splitValue, index) => {
             const shorthandProp = shorthandProps[index]
             const themeKeys = VALUES[shorthandProp as keyof typeof VALUES] as (keyof CssInternalTheme)[] ?? []
-            const themeValue = themeKeys.map((themeKey) => get(props.theme[themeKey], splitValue)).find(Boolean)
+            const themeValue = themeKeys.map((themeKey) => get(props.theme?.[themeKey], splitValue)).find(Boolean)
             return themeValue || splitValue
           }).join(' ')
         })
@@ -48,7 +48,7 @@ export const parse: CssParse = (style, props) => {
         let mediaQuery = null
 
         // resolve theme value
-        const themeValue = props.theme && themeKeys.map((themeKey) => get(props.theme[themeKey], value)).find((value) => value !== undefined)
+        const themeValue = props.theme && themeKeys.map((themeKey) => get(props.theme?.[themeKey], value)).find((value) => value !== undefined)
 
         if (typeof value === 'string' && /\{([^]*?)\}/.test(value)) {
           // mutate value when format matches
@@ -62,8 +62,8 @@ export const parse: CssParse = (style, props) => {
         }
 
         // define media query when index !== 0
-        if (!!index && !!props.theme.breakpoints?.[index - 1]) {
-          mediaQuery = `@media (min-width: ${props.theme.breakpoints[index - 1]})`
+        if (!!index && !!props.theme?.breakpoints?.[index - 1]) {
+          mediaQuery = `@media (min-width: ${props.theme?.breakpoints[index - 1]})`
         }
 
         return {

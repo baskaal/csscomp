@@ -1,82 +1,43 @@
-import { isArray, isObject } from 'lodash-es'
 import { Highlight } from 'prism-react-renderer'
-import { ChangeEventHandler, FC, FocusEventHandler, MutableRefObject, PropsWithChildren, useEffect, useState } from 'react'
+import { ChangeEvent, FC, FocusEventHandler, KeyboardEvent, MutableRefObject, PropsWithChildren, useEffect, useState } from 'react'
 import { AlertCircle } from 'react-feather'
 
-import { ABBREVIATIONS } from '@/core'
-
-import { Spacer } from '../Layout'
-import { SCode, SCodeEditor, SCodeErr, SCodeShortcutsCheckbox, SCodeShortcutsToggle } from './Code.styled'
-import { CodeTheme } from './Code.theme'
+import { SCode, SCodeEditor, SCodeErr } from './Code.styled'
+import { controls } from './controls'
+import { CodeTheme } from './theme'
 
 type CodeProps = PropsWithChildren & {
   err?: string
   focusRef?: MutableRefObject<HTMLElement>
   inline?: boolean
   lang?: string
-  noAbbr?: boolean
-  onChange?: ChangeEventHandler<HTMLInputElement>
-  onFocus?: FocusEventHandler<HTMLInputElement>
+  onChange?: (value: string) => void
+  onFocus?: FocusEventHandler<HTMLTextAreaElement>
+  value?: string
 }
 
-const transform = (obj: any, abbr?: boolean, parentKey?: string) => {
-  return Object.entries(obj).reduce((acc1, [key1, value1]) => {
-    if (isObject(value1) && !isArray(value1)) {
-      return { ...acc1, ...transform(value1, abbr, key1) }
-    }
-
-    const props: string[] = !abbr
-      ? [Object.entries(ABBREVIATIONS)
-          .find(([key, value]) => value.includes(key1))]
-          .map(([key]) => key)
-      : ABBREVIATIONS[key1]
-
-    return props?.reduce((acc2, newProp) => ({
-      ...acc2,
-      ...(parentKey
-        ? {
-            [parentKey]: { ...acc2[parentKey], [newProp]: value1 }
-          }
-        : {
-            [newProp]: value1,
-          })
-    }), acc1)
-  }, {})
-}
-
-// TODO: Figure out how to split objects from function components with conditions
-const transformCode = (code: string, abbr: boolean) => {
-  const attrMatch = code.matchAll(/(?<=\{)\{(.|\n)*?\}(?=\})/g)
-  const funcMatch = code.matchAll(/(?<=\()\{[^\}][^\)]*/g)
-  const object = JSON.parse(match?.[0].replaceAll(/(\w+):/g, '"$1":').replaceAll("'", '"'))
-  const transformed = transform(object, abbr)
-  const stringified = JSON.stringify(transformed, null, 2)
-    .replaceAll(/"(\w+)":/g, '$1:')
-    .replaceAll(/(\n\s+?")/g, '\n$1')
-
-  return `css={${stringified}}`
-}
-
-export const Code: FC<CodeProps> = ({ children, lang = 'tsx', err, onFocus, ...props }) => {
+export const Code: FC<CodeProps> = ({ children, lang = 'tsx', err, onFocus, onChange, ...props }) => {
   const language = children?.props?.className.split('-')[1] || lang
   const code = props.value || children?.props?.children || children || ''
-  const containsAbbreviations = ['comp.', 'comp(', 'css(', 'css<', 'css={{'].some((val) => code?.includes(val))
-  const [showAbbreviations, setShowAbbreviations] = useState(true)
   const [currentCode, setCurrentCode] = useState('')
 
   useEffect(() => {
     setCurrentCode(code)
   }, [])
 
-  const toggleAbbreviations = () => {
-    setShowAbbreviations(!showAbbreviations)
-    setCurrentCode(transformCode(currentCode, showAbbreviations))
+  const handleOnChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    if (!onChange) return
+
+    setCurrentCode(event.target.value)
+    onChange(event.target.value)
   }
 
-  const handleOnChange = (event) => {
-    const value = event.target.value
-    setCurrentCode(value)
-    props.onChange(event.target.value)
+  const handleOnKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!onChange) return
+
+    controls(event.currentTarget, event)
+    setCurrentCode(event.currentTarget.value)
+    onChange(event.currentTarget.value)
   }
 
   return (
@@ -94,18 +55,11 @@ export const Code: FC<CodeProps> = ({ children, lang = 'tsx', err, onFocus, ...p
           )}
         </Highlight>
       )}
-      {props.onChange && (
+      {onChange && (
         <SCodeEditor
           onChange={handleOnChange}
           onFocus={onFocus}
-          onKeyDown={(event) => {
-            const textArea = event.currentTarget
-
-            if (event.key === 'Tab') {
-              event.preventDefault()
-              textArea.setRangeText(' '.repeat(2), textArea.selectionStart, textArea.selectionEnd, 'end')
-            }
-          }}
+          onKeyDown={handleOnKeyDown}
           value={currentCode}
         />
       )}
@@ -114,14 +68,6 @@ export const Code: FC<CodeProps> = ({ children, lang = 'tsx', err, onFocus, ...p
           <AlertCircle size='1em' />
           <span>{err}</span>
         </SCodeErr>
-      )}
-      {false && !props.inline && !props.noAbbr && containsAbbreviations && !err && (
-        <SCodeShortcutsToggle as='label' onClick={toggleAbbreviations}>
-          <Spacer direction='row' gap={2}>
-            <SCodeShortcutsCheckbox checked={showAbbreviations} />
-            <small>Abbreviations</small>
-          </Spacer>
-        </SCodeShortcutsToggle>
       )}
     </SCode>
   )

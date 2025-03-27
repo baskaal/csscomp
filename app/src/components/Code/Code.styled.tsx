@@ -23,48 +23,6 @@ export const SCode = comp.div(({ inline }) => ({
   })
 }))
 
-export const SCodeShortcutsToggle = comp.div({
-  pos: 'absolute',
-  d: 'flex',
-  ai: 'center',
-  t: '2px',
-  r: '2px',
-  p: 4,
-  bgc: '{rgba(grey.90, .8)}',
-  bdrs: 4,
-  cur: 'pointer',
-
-  '@media (hover: hover)': {
-    '&:hover': {
-      'span:after': {
-        bgc: '{rgba(grey.25, .5)}',
-      }
-    }
-  }
-})
-
-export const SCodeShortcutsCheckbox = comp.span<{ checked?: boolean }>(
-  ({ checked }) => ({
-    pos: 'relative',
-    d: 'flex',
-    ai: 'center',
-    jc: 'center',
-    size: '1rem',
-    bd: 'main',
-    bdc: 'grey.25',
-    bdrs: 2,
-    cur: 'pointer',
-
-    '&:after': {
-      pos: 'absolute',
-      size: '66%',
-      bgc: checked ? 'grey.25' : 'transparent',
-      bdrs: 0,
-      cont: "''"
-    }
-  })
-)
-
 export const SCodeEditor = comp.textarea({
   pos: 'absolute',
   t: 0,
@@ -91,6 +49,9 @@ export const SCodeEditor = comp.textarea({
 
 export const SCodeErr = comp.p(({ theme }) => ({
   pos: 'absolute',
+  d: 'flex',
+  ai: 'center',
+  gap: 2,
   b: 0,
   r: 0,
   maw: '60%',
@@ -100,10 +61,6 @@ export const SCodeErr = comp.p(({ theme }) => ({
   ff: 'code',
   ta: 'right',
   verticalAlign: 'middle',
-
-  '> :not(:last-child)': {
-    mr: 2,
-  },
 
   svg: {
     mt: '-.25em'

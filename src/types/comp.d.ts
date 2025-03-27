@@ -21,7 +21,7 @@ export type CssCompProps<P = Record<string, unknown>, T extends keyof JSX.Intrin
     as?: keyof JSX.IntrinsicElements;
     children?: ReactNode;
     css?: CssStyleDef<P>;
-    theme: CssInternalTheme;
+    theme?: CssInternalTheme;
   }
 
 export type CssExtend = <P = Record<string, unknown>>(baseComp: CssComp<any, any>) => (style: CssStyleDef<P>) => CssComp<P>

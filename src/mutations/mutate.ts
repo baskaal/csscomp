@@ -1,6 +1,6 @@
 import { get } from 'lodash-es'
 
-import { CssInternalTheme, darken, desaturate, lighten, mix, rgba, saturate, space } from '@/core'
+import { CssCompProps, darken, desaturate, lighten, mix, rgba, saturate, space } from '@/core'
 
 export const FUNCTIONS: Record<string, { func: Function, themeKeys?: string[] }> = {
   lighten: { func: lighten, themeKeys: ['colors'] },
@@ -12,7 +12,7 @@ export const FUNCTIONS: Record<string, { func: Function, themeKeys?: string[] }>
   space: { func: space }
 }
 
-export const mutateValue = (value: string, props: { theme: CssInternalTheme }): string => {
+export const mutateValue = (value: string, props: CssCompProps<any, any>): string => {
   const name = value.match(/\{([^]*?)\(/)?.[1]
   if (!name) return value
 
@@ -27,7 +27,7 @@ export const mutateValue = (value: string, props: { theme: CssInternalTheme }): 
 
   const themeKeys = FUNCTIONS[name].themeKeys
   if (themeKeys?.length) {
-    params = params.map((param) => themeKeys.map((themeKey) => get(props.theme[themeKey], param)).find((value) => value !== undefined) || param)
+    params = params.map((param) => themeKeys.map((themeKey) => get(props.theme?.[themeKey], param)).find((value) => value !== undefined) || param)
   }
 
   return value.replace(/\{([^]*?)\}/, func(...params)) || value

@@ -28,7 +28,7 @@ const theme = {
       "2": "#fafafa",
       "3": "#f7f7f7",
       "4": "#f5f5f5",
-      "5": "#f2f2f2"
+      "5": "#f2f2f2",
       ...
     }
   },
@@ -48,7 +48,7 @@ const theme = {
     "2": "0.5rem",
     "3": "0.75rem",
     "4": "1rem",
-    "5": "1.25rem"
+    "5": "1.25rem",
     ...
   },
   "radii": {
@@ -56,7 +56,7 @@ const theme = {
     "2": "0.2rem",
     "3": "0.3rem",
     "4": "0.4rem",
-    "5": "0.5rem"
+    "5": "0.5rem",
     ...
   },
   "durations": {
@@ -64,7 +64,7 @@ const theme = {
     "2": "0.5s",
     "3": "0.75s",
     "4": "1s",
-    "5": "1.25s"
+    "5": "1.25s",
     ...
   },
   "breakpoints": [
@@ -396,6 +396,7 @@ export const Spinner = () => {
 ### Abbreviations
 
 | Abbreviation | Properties |
+| --- | --- |
 | pos | position |
 | d | display |
 | fx | flex |
@@ -535,9 +536,12 @@ export const Spinner = () => {
 | cont | content |
 | boxs | boxSizing |
 
-### Theme values
+### Theme key usage
+
+The theme keys that can be used per property. This set is defined because different instances of the theme can have the same keys.
 
 | Property | Theme keys |
+| --- | --- |
 | flexBasis | sizes |
 | gridGap | space, sizes |
 | gridRowGap | space, sizes |
