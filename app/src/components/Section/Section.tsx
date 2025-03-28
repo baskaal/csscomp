@@ -6,16 +6,15 @@ import { Box } from '../Layout'
 import { SSection } from './Section.styled'
 
 type SectionProps = PropsWithChildren & {
-  index?: number;
-  title?: string;
+  index: number;
 }
 
-export const Section: FC<SectionProps> = ({ children, index, ...props }) => {
-  const sectionRef = useRef()
+export const Section: FC<SectionProps> = ({ children, index }) => {
+  const sectionRef = useRef<HTMLDivElement>(null)
   const { addDocRefToNav, setActiveNavItem } = useContext(NavContext)
   const { isIntersecting, ref } = useIntersectionObserver({
-    threshold: 0.25,
-    rootMargin: '-10% 0% -10% 0%',
+    threshold: 0,
+    rootMargin: '0% 0% -75% 0%',
   })
 
   useEffect(() => {
@@ -27,7 +26,7 @@ export const Section: FC<SectionProps> = ({ children, index, ...props }) => {
   }, [isIntersecting])
 
   return (
-    <SSection {...props} ref={sectionRef}>
+    <SSection ref={sectionRef}>
       <Box ref={ref}>{children}</Box>
     </SSection>
   )

@@ -2,7 +2,7 @@ import { comp } from '@/core'
 
 export const SLogo = comp.div<{ animId: string }>(({ animId }) => ({
   fs: '4.4rem',
-  ff: 'logo',
+  ff: 'title',
   lh: 0.75,
   letterSpacing: '-3px',
 

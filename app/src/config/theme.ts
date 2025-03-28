@@ -16,7 +16,7 @@ export const Theme: CssTheme = {
   fonts: {
     base: "'Noto Sans', sans-serif",
     code: "'Fira Code', sans-serif",
-    logo: "'Quantico', sans-serif"
+    title: "'Quantico', sans-serif"
   },
   colors: {
     white: darken('white', 4),

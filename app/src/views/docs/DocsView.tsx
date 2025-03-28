@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 
 import { Box, Container, Sidebar } from '../../components'
-import { NavContext } from '../../context/NavContext'
+import { NavContext } from '../../context'
 
 export const DocsView = () => {
   const { docs } = useContext(NavContext)
@@ -11,7 +11,7 @@ export const DocsView = () => {
       <Sidebar />
       <Box css={{ d: 'flex', jc: 'center', h: '100%', ml: [0, 'sidebar'], px: [5, 8], of: 'hidden' }}>
         <Container css={{ maw: '800px', py: 20 }}>
-          {docs.map(({ section: DocSection }) => DocSection)}
+          {docs.map(({ section }) => section)}
         </Container>
       </Box>
     </>

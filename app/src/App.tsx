@@ -5,8 +5,7 @@ import { CSSProvider, ResetStyle, RootStyle } from '@/core'
 import { SApp } from './App.styled'
 import { Theme } from './config'
 import { NavProvider } from './context'
-import { DocsView, HomeView } from './views'
-import { PlaygroundView } from './views/playground/PlaygroundView'
+import { DocsView, HomeView, PlaygroundView } from './views'
 
 const App = () => {
   return (
