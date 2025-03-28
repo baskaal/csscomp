@@ -1,6 +1,6 @@
 import { comp } from '@/core'
 
-export const SLogo = comp.div<{ animId: string }>(({ animId }) => ({
+export const SLogo = comp.div({
   fs: '4.4rem',
   ff: 'title',
   lh: 0.75,
@@ -12,11 +12,11 @@ export const SLogo = comp.div<{ animId: string }>(({ animId }) => ({
   },
 
   ':nth-of-type(1)': {
-    fw: 'bold',
-    anim: `${animId} 2s ease-in-out infinite alternate`
+    bgc: 'secondary',
+    fw: 'bold'
   },
 
   ':nth-of-type(2)': {
-    anim: `${animId} 2s -2s ease-in-out infinite alternate`
+    bgc: 'primary'
   }
-}))
+})

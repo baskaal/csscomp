@@ -10,8 +10,12 @@ export const joinTemplate = (strings: TemplateStringsArray, ...values: any[]) =>
 
 export const parseTemplate = (template: string) => {
   const cleaned = template
-    // remove newlines and add semicolons if needed
+    // add missing semicolons to end of lines
     .replaceAll(/(?<=[^;{}\s])\n/g, ';\n')
+    // remove lines with missing values
+    .replaceAll(/(?<=\n)\s*[^:]+:\s*\n/g, '')
+    // remove lines with missing properties
+    .replaceAll(/(?<=\n)\s*:.+\n/g, '')
     // remove whitespace except between : and ;
     .replaceAll(/\s+(?![^:]*[;])/g, '')
     // replace { with :{
@@ -24,8 +28,10 @@ export const parseTemplate = (template: string) => {
     .replaceAll(/\s*(?=["])|(?<=")\s*/g, '')
     // replace semicolons with commas
     .replaceAll(/;/g, ',')
-    // remove ending comma
+    // remove block ending comma
     .replaceAll(/,}/g, '}')
+    // remove ending comma
+    .replaceAll(/,$/g, '')
 
   return JSON.parse(`{${cleaned}}`)
 }

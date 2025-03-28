@@ -13,6 +13,14 @@ export const merge = <Props>(
   for (let style of [...styles, props.css]) {
     if (!style) continue
 
+    if (typeof style === 'string') {
+      try {
+        style = parseTemplate(style)
+      } catch {
+        throw new Error(`[csscomp] Invalid CSS string: ${style}`)
+      }
+    }
+
     if (isArray(style) && 'raw' in style) {
       try {
         style = parseTemplate(joinTemplate(style as TemplateStringsArray))

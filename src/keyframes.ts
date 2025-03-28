@@ -2,7 +2,7 @@ import hash from 'string-hash'
 
 import { CssKeyframes, inject, transform, useCSS } from '@/core'
 
-export const useKeyframes = (keyframes: CssKeyframes): { name: string } => {
+export const useKeyframes = (keyframes: CssKeyframes): string => {
   const { theme } = useCSS()
   const name = `cssc-${hash(JSON.stringify({ keyframes }))}`
 
@@ -12,7 +12,5 @@ export const useKeyframes = (keyframes: CssKeyframes): { name: string } => {
 
   inject(css, name)
 
-  return {
-    name
-  }
+  return name
 }

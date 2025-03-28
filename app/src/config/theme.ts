@@ -15,8 +15,8 @@ const secondary = randomColor({ hue: randomHues[1], luminosity: 'light' })
 export const Theme: CssTheme = {
   fonts: {
     base: "'Noto Sans', sans-serif",
-    code: "'Fira Code', sans-serif",
-    title: "'Quantico', sans-serif"
+    title: "'Quantico', sans-serif",
+    code: "'Fira Code', sans-serif"
   },
   colors: {
     white: darken('white', 4),

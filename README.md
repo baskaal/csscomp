@@ -15,8 +15,8 @@ Start by creating a theme for your application and define your design system in 
 const theme = {
   "fonts": {
     "base": "'Noto Sans', sans-serif",
-    "code": "'Fira Code', sans-serif",
-    "logo": "'Quantico', sans-serif"
+    "title": "'Quantico', sans-serif",
+    "code": "'Fira Code', sans-serif"
   },
   "colors": {
     "white": "#f5f5f5",
@@ -373,7 +373,7 @@ const SSpinner = comp.div(({ animn }) => ({
 }))
 
 export const Spinner = () => {
-  const { name } = useKeyframes({
+  const name = useKeyframes({
     '0%': {
       tf: 'rotate(0deg)'
     },
