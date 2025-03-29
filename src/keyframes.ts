@@ -1,16 +1,17 @@
 import hash from 'string-hash'
 
-import { CssKeyframes, inject, transform, useCSS } from '@/core'
+import { CssKeyframes, inject, merge, transform, useCSS } from '@/core'
 
 export const useKeyframes = (keyframes: CssKeyframes): string => {
   const { theme } = useCSS()
-  const name = `cssc-${hash(JSON.stringify({ keyframes }))}`
+  const merged = merge([keyframes], { theme })
+  const id = `cssc-${hash(JSON.stringify(merged))}`
 
-  const css = `@keyframes ${name} {${transform([keyframes], { theme })}}`
+  const css = `@keyframes ${id} {${transform(merged, id)}}`
     // Note: removing newlines prevents injection error
     .replaceAll('\n', '')
 
-  inject(css, name)
+  inject(css, id)
 
-  return name
+  return id
 }

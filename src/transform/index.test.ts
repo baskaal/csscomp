@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { CssCompProps } from '../types'
 
-import { transform } from './index'
+import { merge, transform } from './index'
 
 const mockTheme = {
   breakpoints: [
@@ -102,7 +102,8 @@ describe('transform', () => {
       0,
     ]
 
-    const result = transform(styles, mockProps, 'test')
+    const style = merge([styles], mockProps)
+    const result = transform(style, 'test')
 
     expect(result).toEqual(
       '.test {\n' +

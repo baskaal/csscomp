@@ -1,17 +1,15 @@
 import { prefix } from 'inline-style-prefixer'
 
-import { CssCompProps, CssStyleDefs } from '../types'
+import { CssStyleObject } from '../types'
 import { flatten } from './flatten'
-import { merge } from './merge'
 import { stringify } from './stringify'
 
-export const transform = <Props>(
-  styles: CssStyleDefs,
-  props: CssCompProps<Props, keyof JSX.IntrinsicElements>,
-  id?: string
-) => {
-  const merged = merge(styles, props)
-  const flattened = flatten(merged, id && `.${id}`)
+export * from './merge'
+
+export const transform = (style: CssStyleObject, id?: string) => {
+  const flattened = flatten(style, id && `.${id}`)
   const prefixed = prefix(flattened)
-  return stringify(prefixed)
+  const stringified = stringify(prefixed)
+
+  return stringified
 }

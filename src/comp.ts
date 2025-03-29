@@ -1,4 +1,3 @@
-import { omit } from 'lodash-es'
 import { createElement, forwardRef } from 'react'
 import hash from 'string-hash'
 
@@ -10,17 +9,18 @@ import {
   CssStyleDefs,
   CssTags,
   inject,
+  merge,
   TAGS,
   transform,
   useCSS
 } from '@/core'
 
-export const create = (styles: CssStyleDefs, tag: keyof JSX.IntrinsicElements): CssCompFunction<any, any> => {
+export const create = (style: CssStyleDefs, tag: keyof JSX.IntrinsicElements): CssCompFunction<any, any> => {
   return forwardRef((props: CssCompProps<any, any>, ref) => {
     const { theme } = useCSS()
-    const hashProps = omit(props, ['children', 'className'])
-    const id = `cssc-${hash(JSON.stringify({ styles, props: hashProps }))}`
-    const css = transform(styles, { ...props, theme }, id)
+    const merged = merge(style, { ...props, theme })
+    const id = `cssc-${hash(JSON.stringify(merged))}`
+    const css = transform(merged, id)
     inject(css, id)
 
     return createElement(props.as || tag, { ...props, ref, className: [id, props.className].filter(Boolean).join(' ') })
