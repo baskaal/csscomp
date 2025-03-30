@@ -1,5 +1,5 @@
 const tags: HTMLStyleElement[] = []
-const injected: string[] = []
+const injected = new Set<string>()
 let ruleCount = 0
 
 const createTag = () => {
@@ -37,9 +37,9 @@ const insertRules = (cssString: string) => {
 
 export const inject = (cssString: string, id: string) => {
   if (typeof window === 'undefined') return
-  if (injected.includes(id)) return
+  if (injected.has(id)) return
   if (ruleCount % 50000 === 0) insertTag()
 
-  injected.push(id)
+  injected.add(id)
   insertRules(cssString)
 }
