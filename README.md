@@ -321,7 +321,7 @@ export const Register = () => {
 
 ## Global styling
 
-You can create global stylesheet components with the `css` constructor. Which has the same capabilities as the component constructor.
+You can create global stylesheet components with the `css` constructor. These are defined as components so they can use the theme stored in the `CSSProvider`. These components do not render anything but do inject styles into the document.
 
 ```tsx
 import { CSSProvider, css } from 'csscomp'
@@ -358,32 +358,34 @@ const App = () => {
 
 ## Keyframes
 
-You can use the `useKeyframes` hook to create keyframes animations. The hook injects the definition into the page and returns a generated `name` variable which you can use to set the `animationName` property.
+You can create keyframes stylesheet components with the `keyframes` constructor. These are defined as components so they can use the theme stored in the `CSSProvider`. These components do not render anything but do inject styles into the document.
 
 ```tsx
-import { comp, useKeyframes } from 'csscomp'
+import { comp, keyframes } from 'csscomp'
 
-const SSpinner = comp.div(({ animn }) => ({
+const SpinKeyframes = keyframes('spin', {
+  '0%': {
+    tf: 'rotate(0deg)'
+  },
+  '100%': {
+    tf: 'rotate(360deg)'
+  }
+})
+
+const SSpinner = comp.div({
   size: '5rem',
   bd: '.5rem solid',
-  bdc: 'primary',
   bdbc: 'transparent',
   bdr: '100%',
-  anim: `${animn} 1s linear infinite`,
-}))
+  anim: `spin 1s linear infinite`,
+})
 
 export const Spinner = () => {
-  const name = useKeyframes({
-    '0%': {
-      tf: 'rotate(0deg)'
-    },
-    '100%': {
-      tf: 'rotate(360deg)'
-     }
-  })
-
   return (
-    <SSpinner animn={name} />
+    <>
+      <SpinKeyframes />
+      <SSpinner />
+    </>
   )
 }
 ```

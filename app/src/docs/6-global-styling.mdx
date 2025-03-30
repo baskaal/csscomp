@@ -1,6 +1,6 @@
 ## Global styling
 
-You can create global stylesheet components with the `css` constructor. Which has the same capabilities as the component constructor.
+You can create global stylesheet components with the `css` constructor. These are defined as components so they can use the theme stored in the `CSSProvider`. These components do not render anything but do inject styles into the document.
 
 ```tsx
 import { CSSProvider, css } from 'csscomp'
