@@ -1,33 +1,30 @@
 ## Keyframes
 
-You can create keyframes stylesheet components with the `keyframes` constructor. These are defined as components so they can use the theme stored in the `CSSProvider`. These components do not render anything but do inject styles into the document.
+You can create keyframes definitions with the `useKeyframes` hook. When passed a function the hook will return a another function that accepts props and returns the animation name, when passed an object or string the hook will return the animation name directly.
 
 ```tsx
-import { comp, keyframes } from 'csscomp'
+import { comp, useKeyframes } from 'csscomp'
 
-const SpinKeyframes = keyframes('spin', {
-  '0%': {
-    tf: 'rotate(0deg)'
-  },
-  '100%': {
-    tf: 'rotate(360deg)'
-  }
-})
-
-const SSpinner = comp.div({
+const SSpinner = comp.div<{ animName: string }>(({ animName }) => ({
   size: '5rem',
   bd: '.5rem solid',
   bdbc: 'transparent',
   bdr: '100%',
-  anim: `spin 1s linear infinite`,
-})
+  anim: `${animName} 1s linear infinite`,
+}))
 
 export const Spinner = () => {
+  const animName = useKeyframes({
+    '0%': {
+      tf: 'rotate(0deg)'
+    },
+    '100%': {
+      tf: 'rotate(360deg)'
+    }
+  })
+
   return (
-    <>
-      <SpinKeyframes />
-      <SSpinner />
-    </>
+    <SSpinner animName={animName} />
   )
 }
 ```

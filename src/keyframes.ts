@@ -1,14 +1,25 @@
-import { CssKeyframes, inject, merge, transform, useCSS } from '@/core'
+import hash from 'string-hash'
 
-export const keyframes = <Props>(name: string, keyframes: CssKeyframes): (props: Props) => null => {
-  return (props): null => {
-    const { theme } = useCSS()
-    const merged = merge([keyframes], { ...props, theme })
-    const id = `cssc-${name}`
-    // Note: removing newlines prevents injection error
-    const css = `@keyframes ${name} {${transform(merged)}}`.replaceAll('\n', '')
-    inject(css, id)
+import { CssStyleDef, CssStyleFunction, inject, merge, transform, useCSS } from '@/core'
 
-    return null
+type UseKeyframesReturn<Props, T> = T extends CssStyleFunction<Props>
+  ? (props: Props) => string
+  : string
+
+export const useKeyframes = <Props>(styleDef: CssStyleDef<Props>): UseKeyframesReturn<Props, typeof styleDef> => {
+  const { theme } = useCSS()
+
+  if (typeof styleDef === 'function') {
+    return (props: Props) => useKeyframes(styleDef({ ...props, theme })) as string
   }
+
+  const merged = merge([styleDef], { theme })
+  const id = `cssk-${hash(JSON.stringify(merged))}`
+
+  // Note: removing newlines prevents injection error
+  const css = `@keyframes ${id} {${transform(merged)}}`.replaceAll('\n', '')
+
+  inject(css, id)
+
+  return id
 }
